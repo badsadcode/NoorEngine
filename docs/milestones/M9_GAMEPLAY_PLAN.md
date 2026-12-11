@@ -502,6 +502,24 @@ Navigation: navmeshes baked from the static world, paths, agents in crowds with 
 tilemaps (square, isometric, hexagonal), and the navmesh baked and shown in the editor; Lua and C#, editor's Play and
 built games. Next: part 10.
 
+## Part 10: how it's split (2026-12-12)
+- **10a NoorPlatformer**: respawn at checkpoints, a pause menu (a UI document), a second level (a door changes scene,
+  the run's coins and time carried), a best time saved between runs.
+  **Result (2026-12-12): done.** Two levels, the hero kept between them with the run (coins, time); checkpoints that
+  spikes and pits send you back to; a pause menu (Esc / Start: Resume, Restart run, the best run); the best time saved
+  and shown at the end. Proved by `sample.noorplatformer_run`: the autopilot finishes both levels, a second run reads the
+  best back, and a simulated pad falls into a pit (back at the Start), pauses (the clock stops for exactly the pause) and
+  resumes from the menu; the golden picture, the gamepad test and the built game playing the same still pass. Found on
+  the way: the old autopilot only finished Level 1 because spikes bounced it back to try again; with checkpoints it
+  looped forever, so it now looks ahead with raycasts. And my first cave had a pit just where a leap off the shelf
+  lands, and a checkpoint the hero flew over (checkpoints are now tall gates). Not here: a Quit button (no
+  `noor.quit` yet).
+- **10b NoorIsometric**: enemies that find their way to Coth with grid paths, a door to a second room.
+- **10c Alden on Hillside** (the open question below, decided for Alden: it also exercises water, animation and the big
+  world): a menu, saving, and a companion who follows by navmesh.
+- **10d Templates**: First-Person and Third-Person (spec 24.1), made from those samples.
+- **10e The gate**: the milestone reviewed against its table, docs and numbers checked, what's left written down.
+
 ## Highest risks (settle early)
 
 1. **UI: our own or a library.** A retained UI with layout, focus, gamepad navigation, text input and themes is a big

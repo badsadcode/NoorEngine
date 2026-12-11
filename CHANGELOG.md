@@ -4,6 +4,24 @@ Technical, honest, newest first. "Works" means tested; anything else says what i
 
 ## [Unreleased] — Milestone 8 done (8A sky and environments, 8B particles and sprites, 8C skeletal animation, 8D water)
 
+### 2026-12-12 — Gameplay foundations, part 10a: NoorPlatformer, a small game
+**Added**
+- NoorPlatformer: a second level (a cave: three pits, spikes, a shelf, a dimmed back wall), reached by the first
+  level's door (`noor.change_scene` with a fade; the hero has `keep` and the `player` tag, so the run's coins and time
+  go along and it arrives at the level's `Start`); checkpoints (tall trigger gates with a torch) that spikes and pits send
+  the hero back to (`e:teleport`); a pause menu (`Scripts/Pause.luau`, `UI/pause.noorui`: Esc or Start, Resume,
+  Restart run, the best run shown); the best time saved (`noor.save("records", ...)`) and shown when you finish.
+- The autopilot looks ahead with `noor.raycast` (past triggers): it jumps pits and spikes at their edge and hops up
+  steps just high enough, slowing in the air. It no longer needs a list of take-off points per level.
+
+**Changed**
+- Spikes send you back to the last checkpoint (they used to knock you back).
+- `tests/golden/NoorPlatformer.png`: the new autopilot is further along five seconds in (4 coins, mid-jump past the block).
+
+**Tests:** `sample.noorplatformer_run` replaces `sample.noorplatformer_finishes`: both levels finished by the
+autopilot, a new best saved and read back by a second run, and a simulated pad that runs into a pit (back at the Start)
+and pauses (the game's clock stops for exactly the pause) and resumes from the menu.
+
 ### 2026-12-11 — Gameplay foundations, part 9d: the navmesh in the editor
 **Added**
 - The Inspector's Navmesh card: **Bake** (the scene as it is now, saved or not, written where games read it, as

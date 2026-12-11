@@ -667,7 +667,9 @@
       "id": "eac8c703-4685-50bd-a545-00c8013d75e6",
       "name": "Coin 1",
       "layer": "default",
-      "tags": [],
+      "tags": [
+        "coin"
+      ],
       "parent": null,
       "transform": {
         "position": [
@@ -710,7 +712,9 @@
       "id": "b6766b06-ba49-5e20-a1f1-4524e96e59f4",
       "name": "Coin 2",
       "layer": "default",
-      "tags": [],
+      "tags": [
+        "coin"
+      ],
       "parent": null,
       "transform": {
         "position": [
@@ -753,7 +757,9 @@
       "id": "e67dd3dd-5dc9-5b7d-b541-08b8b0362d69",
       "name": "Coin 3",
       "layer": "default",
-      "tags": [],
+      "tags": [
+        "coin"
+      ],
       "parent": null,
       "transform": {
         "position": [
@@ -796,7 +802,9 @@
       "id": "4efe2239-bb47-5350-8ff5-685c4d15a33f",
       "name": "Coin 4",
       "layer": "default",
-      "tags": [],
+      "tags": [
+        "coin"
+      ],
       "parent": null,
       "transform": {
         "position": [
@@ -839,7 +847,9 @@
       "id": "c5be8b0b-e6d7-5ba8-8351-e6b93167c58e",
       "name": "Coin 5",
       "layer": "default",
-      "tags": [],
+      "tags": [
+        "coin"
+      ],
       "parent": null,
       "transform": {
         "position": [
@@ -882,7 +892,9 @@
       "id": "0e49b1ad-b555-5c3f-8db5-d302e83ffd0c",
       "name": "Coin 6",
       "layer": "default",
-      "tags": [],
+      "tags": [
+        "coin"
+      ],
       "parent": null,
       "transform": {
         "position": [
@@ -925,7 +937,9 @@
       "id": "e5646e51-1974-5584-81db-b594e34c0c19",
       "name": "Coin 7",
       "layer": "default",
-      "tags": [],
+      "tags": [
+        "coin"
+      ],
       "parent": null,
       "transform": {
         "position": [
@@ -968,7 +982,9 @@
       "id": "17d75cf2-824b-5915-a893-d09803cbb5c9",
       "name": "Coin 8",
       "layer": "default",
-      "tags": [],
+      "tags": [
+        "coin"
+      ],
       "parent": null,
       "transform": {
         "position": [
@@ -1011,7 +1027,9 @@
       "id": "00cc35d6-6bd8-5bb4-995d-408636eb44bf",
       "name": "Spikes 1",
       "layer": "default",
-      "tags": [],
+      "tags": [
+        "spikes"
+      ],
       "parent": null,
       "transform": {
         "position": [
@@ -1046,7 +1064,9 @@
       "id": "2f617c4a-5692-5f56-b230-7dfd64c3cc44",
       "name": "Spikes 2",
       "layer": "default",
-      "tags": [],
+      "tags": [
+        "spikes"
+      ],
       "parent": null,
       "transform": {
         "position": [
@@ -1113,10 +1133,84 @@
       }
     },
     {
+      "id": "d5779cc3-a539-5458-9e1c-5b8384af0607",
+      "name": "Checkpoint 1",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          52,
+          2.01,
+          0.02
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "715e1cac-a726-5ed3-8f34-f3faa4a4eadd",
+          "billboard": "none",
+          "cast_shadows": false,
+          "unlit": true,
+          "frame": 16
+        },
+        "collider": {
+          "shape": "rectangle",
+          "size": [
+            0.8,
+            8
+          ],
+          "trigger": true
+        }
+      }
+    },
+    {
+      "id": "5d8cb83c-0ef2-5d1b-9491-e3f23a20c04c",
+      "name": "Start",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          3.0,
+          1.51,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "marker": {
+          "kind": "spawn"
+        }
+      }
+    },
+    {
       "id": "9cc20322-7862-55d0-9f28-def5f78825af",
       "name": "Hero",
       "layer": "default",
-      "tags": [],
+      "tags": [
+        "player"
+      ],
       "parent": null,
       "transform": {
         "position": [
@@ -1168,6 +1262,38 @@
         },
         "script": {
           "file": "Scripts/Hero.luau"
+        },
+        "keep": {}
+      }
+    },
+    {
+      "id": "8c9406f6-d106-5981-9e2b-dd42353040a1",
+      "name": "Game",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "script": {
+          "file": "Scripts/Pause.luau",
+          "pause": "always"
         }
       }
     }

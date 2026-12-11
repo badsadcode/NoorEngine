@@ -1035,11 +1035,12 @@ if(WIN32)
                 -P ${CMAKE_CURRENT_SOURCE_DIR}/render_golden.cmake)
         set_tests_properties(render.golden_${name} PROPERTIES LABELS "gpu;render;sample" TIMEOUT 120)
     endforeach()
-    add_test(NAME sample.noorplatformer_finishes
+    # Gameplay foundations part 10a: both levels finished by the autopilot, the best time saved and read back, a fall back
+    # to the checkpoint, the pause menu from a pad.
+    add_test(NAME sample.noorplatformer_run
         COMMAND ${CMAKE_COMMAND} -DPLAYER=$<TARGET_FILE:noor_player> -DPROJECT=${PROJECT_SOURCE_DIR}/samples/NoorPlatformer
-            -DSCENE=Scenes/Level.noorscene -DFRAMES=900 "-DEXPECT=You made it!"
-            -DWORK=${CMAKE_CURRENT_BINARY_DIR}/sample_noorplatformer_finishes -P ${CMAKE_CURRENT_SOURCE_DIR}/sample_finish_check.cmake)
-    set_tests_properties(sample.noorplatformer_finishes PROPERTIES LABELS "gpu;player;sample" TIMEOUT 120)
+            -DWORK=${CMAKE_CURRENT_BINARY_DIR}/sample_noorplatformer_run -P ${CMAKE_CURRENT_SOURCE_DIR}/platformer_check.cmake)
+    set_tests_properties(sample.noorplatformer_run PROPERTIES LABELS "gpu;player;sample" TIMEOUT 240)
     # ...and each plays exactly the same in a built game (the hero's place and the HUD, to the bit, eight seconds in).
     foreach(entry IN ITEMS "NoorPlatformer|Hero" "NoorIsometric|Coth")
         string(REPLACE "|" ";" parts "${entry}")

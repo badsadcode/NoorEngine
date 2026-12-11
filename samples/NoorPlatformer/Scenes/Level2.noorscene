@@ -1,0 +1,750 @@
+{
+  "noor_scene": 2,
+  "id": "6334cd55-1a93-53b6-a56b-a8b2cdc5b83f",
+  "name": "Level2",
+  "entities": [
+    {
+      "id": "b5f9a521-5ad9-5812-b2c5-aa4ffc8fa99d",
+      "name": "Camera",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          9.0,
+          6.125,
+          20
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "camera": {
+          "projection": "orthographic",
+          "height": 11.25,
+          "near": 0.1,
+          "far": 60,
+          "ev100": 14,
+          "pixel_snap": true
+        },
+        "camera_follow": {
+          "target": "Hero",
+          "offset": [
+            2,
+            2
+          ],
+          "dead_zone": [
+            3,
+            2
+          ],
+          "smoothing": 0.15,
+          "bounds": [
+            -0.5,
+            -3.5,
+            55.5,
+            13.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "bbda14b1-b4f8-594c-82d3-3f7ced9a02f8",
+      "name": "Sky",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          -10
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          60,
+          30,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "eb6bc6fe-756c-5523-b8ba-827f9d341e2f",
+          "billboard": "none",
+          "cast_shadows": false,
+          "unlit": true,
+          "layer": -3
+        },
+        "parallax": {
+          "factor": [
+            0,
+            0
+          ],
+          "anchor": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "c8d0a6a0-c8c8-5443-99aa-151660b4901e",
+      "name": "Back wall",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          -1
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "tilemap": {
+          "tileset": "1cebb7b2-ddf0-5cf0-869a-18ac86dbdce9",
+          "rows": [
+            ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+            ". 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 .",
+            ". 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 .",
+            ". 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 .",
+            ". 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 .",
+            ". 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 .",
+            ". 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 .",
+            ". 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 .",
+            ". 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 .",
+            ". 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 .",
+            ". 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 .",
+            ". 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 .",
+            ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+          ],
+          "unlit": true,
+          "collision": false,
+          "color": "#8F86B0",
+          "layer": -1
+        }
+      }
+    },
+    {
+      "id": "59bc3c2c-2939-5ec5-900d-53794af77cf6",
+      "name": "Level",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "tilemap": {
+          "tileset": "1cebb7b2-ddf0-5cf0-869a-18ac86dbdce9",
+          "rows": [
+            "8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8",
+            "8 13 . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13 . . . . . . . . . . . . . . . . . . . . . . . 13 8",
+            "8 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8",
+            "8 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8",
+            "8 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8",
+            "8 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8",
+            "8 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8",
+            "8 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8",
+            "8 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8",
+            "8 16 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16 8",
+            "8 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14 14 14 14 14 . . . . . . . . . . . . . . . . . 8",
+            "8 . . . . . . . . . . . . . . . . . . . 17 17 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18 . 8",
+            "4 3 4 3 4 3 4 3 4 3 4 3 . . . 3 4 3 4 3 4 3 4 3 4 3 4 . . . 4 3 4 3 4 3 4 3 4 3 4 3 4 3 . . . 3 4 3 4 3 4 3 4 3",
+            "5 5 5 5 5 5 5 5 5 5 5 5 . . . 5 5 5 5 5 5 5 5 5 5 5 5 . . . 5 5 5 5 5 5 5 5 5 5 5 5 5 5 . . . 5 5 5 5 5 5 5 5 5"
+          ],
+          "unlit": true
+        }
+      }
+    },
+    {
+      "id": "72acc3d5-0618-59a4-b86b-92306023097a",
+      "name": "Coin 1",
+      "layer": "default",
+      "tags": [
+        "coin"
+      ],
+      "parent": null,
+      "transform": {
+        "position": [
+          13,
+          4.0,
+          0.05
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "3020794c-05f3-5089-b565-94a5764d7156",
+          "billboard": "none",
+          "cast_shadows": false,
+          "unlit": true,
+          "animation": "spin",
+          "order": 1
+        },
+        "collider": {
+          "shape": "rectangle",
+          "size": [
+            0.6,
+            0.8
+          ],
+          "trigger": true
+        }
+      }
+    },
+    {
+      "id": "216c2ea8-ccfe-5830-a9f8-6f442c203b2c",
+      "name": "Coin 2",
+      "layer": "default",
+      "tags": [
+        "coin"
+      ],
+      "parent": null,
+      "transform": {
+        "position": [
+          20.5,
+          4.6,
+          0.05
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "3020794c-05f3-5089-b565-94a5764d7156",
+          "billboard": "none",
+          "cast_shadows": false,
+          "unlit": true,
+          "animation": "spin",
+          "order": 1
+        },
+        "collider": {
+          "shape": "rectangle",
+          "size": [
+            0.6,
+            0.8
+          ],
+          "trigger": true
+        }
+      }
+    },
+    {
+      "id": "ddf0f4eb-487e-5498-a49c-e1c5f9f98441",
+      "name": "Coin 3",
+      "layer": "default",
+      "tags": [
+        "coin"
+      ],
+      "parent": null,
+      "transform": {
+        "position": [
+          28,
+          4.0,
+          0.05
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "3020794c-05f3-5089-b565-94a5764d7156",
+          "billboard": "none",
+          "cast_shadows": false,
+          "unlit": true,
+          "animation": "spin",
+          "order": 1
+        },
+        "collider": {
+          "shape": "rectangle",
+          "size": [
+            0.6,
+            0.8
+          ],
+          "trigger": true
+        }
+      }
+    },
+    {
+      "id": "aa95b9d1-e624-528b-9dc9-0e1637dfb18c",
+      "name": "Coin 4",
+      "layer": "default",
+      "tags": [
+        "coin"
+      ],
+      "parent": null,
+      "transform": {
+        "position": [
+          35,
+          4.6,
+          0.05
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "3020794c-05f3-5089-b565-94a5764d7156",
+          "billboard": "none",
+          "cast_shadows": false,
+          "unlit": true,
+          "animation": "spin",
+          "order": 1
+        },
+        "collider": {
+          "shape": "rectangle",
+          "size": [
+            0.6,
+            0.8
+          ],
+          "trigger": true
+        }
+      }
+    },
+    {
+      "id": "e4079a15-595a-5e8a-a880-7688b06e074e",
+      "name": "Coin 5",
+      "layer": "default",
+      "tags": [
+        "coin"
+      ],
+      "parent": null,
+      "transform": {
+        "position": [
+          45,
+          4.0,
+          0.05
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "3020794c-05f3-5089-b565-94a5764d7156",
+          "billboard": "none",
+          "cast_shadows": false,
+          "unlit": true,
+          "animation": "spin",
+          "order": 1
+        },
+        "collider": {
+          "shape": "rectangle",
+          "size": [
+            0.6,
+            0.8
+          ],
+          "trigger": true
+        }
+      }
+    },
+    {
+      "id": "b50526a6-a843-5b61-b082-0d210031a581",
+      "name": "Coin 6",
+      "layer": "default",
+      "tags": [
+        "coin"
+      ],
+      "parent": null,
+      "transform": {
+        "position": [
+          49,
+          2.6,
+          0.05
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "3020794c-05f3-5089-b565-94a5764d7156",
+          "billboard": "none",
+          "cast_shadows": false,
+          "unlit": true,
+          "animation": "spin",
+          "order": 1
+        },
+        "collider": {
+          "shape": "rectangle",
+          "size": [
+            0.6,
+            0.8
+          ],
+          "trigger": true
+        }
+      }
+    },
+    {
+      "id": "a705edc6-3a31-5052-a320-69010df42d4b",
+      "name": "Spikes 1",
+      "layer": "default",
+      "tags": [
+        "spikes"
+      ],
+      "parent": null,
+      "transform": {
+        "position": [
+          20.5,
+          2.2,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "collider": {
+          "shape": "rectangle",
+          "size": [
+            2.8,
+            0.5
+          ],
+          "trigger": true
+        }
+      }
+    },
+    {
+      "id": "01dbad2a-d825-59e3-b5e8-f98590545869",
+      "name": "Checkpoint 1",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          24,
+          2.01,
+          0.02
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "715e1cac-a726-5ed3-8f34-f3faa4a4eadd",
+          "billboard": "none",
+          "cast_shadows": false,
+          "unlit": true,
+          "frame": 16
+        },
+        "collider": {
+          "shape": "rectangle",
+          "size": [
+            0.8,
+            8
+          ],
+          "trigger": true
+        }
+      }
+    },
+    {
+      "id": "f74069e8-b155-5a57-a742-10bae00fa334",
+      "name": "Checkpoint 2",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          40,
+          2.01,
+          0.02
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "715e1cac-a726-5ed3-8f34-f3faa4a4eadd",
+          "billboard": "none",
+          "cast_shadows": false,
+          "unlit": true,
+          "frame": 16
+        },
+        "collider": {
+          "shape": "rectangle",
+          "size": [
+            0.8,
+            8
+          ],
+          "trigger": true
+        }
+      }
+    },
+    {
+      "id": "3d5a6aff-10c7-5610-88ac-bb772c77cb57",
+      "name": "Exit",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          53,
+          2,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "collider": {
+          "shape": "rectangle",
+          "size": [
+            0.8,
+            1
+          ],
+          "trigger": true
+        }
+      }
+    },
+    {
+      "id": "fba3330a-3318-5acf-8223-c226b3bb62a7",
+      "name": "Start",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          3.0,
+          1.51,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "marker": {
+          "kind": "spawn"
+        }
+      }
+    },
+    {
+      "id": "bb931aa1-3a65-5a36-b877-af6d39561bad",
+      "name": "Hero",
+      "layer": "default",
+      "tags": [
+        "player"
+      ],
+      "parent": null,
+      "transform": {
+        "position": [
+          3.0,
+          1.51,
+          0.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "326eea1a-5a59-5aba-9105-36693b7dc65f",
+          "billboard": "none",
+          "cast_shadows": false,
+          "unlit": true,
+          "animation": "idle",
+          "order": 2
+        },
+        "character": {
+          "radius": 0.3,
+          "height": 1.05,
+          "plane": "xy",
+          "gravity_scale": 3,
+          "acceleration": 40,
+          "deceleration": 50,
+          "air_acceleration": 25,
+          "coyote_time": 0.1,
+          "jump_buffer": 0.1
+        },
+        "platformer": {
+          "speed": 6.5,
+          "jump_height": 2.2,
+          "animations": {
+            "idle": "idle",
+            "run": "run",
+            "jump": "jump",
+            "fall": "fall"
+          }
+        },
+        "script": {
+          "file": "Scripts/Hero.luau"
+        },
+        "keep": {}
+      }
+    },
+    {
+      "id": "969912ed-4ce4-5f66-880a-890177df56fa",
+      "name": "Game",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "script": {
+          "file": "Scripts/Pause.luau",
+          "pause": "always"
+        }
+      }
+    }
+  ]
+}

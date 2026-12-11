@@ -2,9 +2,10 @@
 
     python tools/samples/make_noorplatformer.py      (needs Pillow)
 
-Writes samples/NoorPlatformer: a short pixel-art level to run and jump through, built only from public engine features:
-a tilemap level, the built-in `platformer` character, coins and spikes as triggers, a door, a HUD, a pixel-perfect
-320 x 180 display, a follow camera and parallax layers. One Lua script (on the hero) is the whole game.
+Writes samples/NoorPlatformer: a short pixel-art game to run and jump through, built only from public engine features:
+two tilemap levels, the built-in `platformer` character, coins, spikes, pits and checkpoints, a door to the next level
+(the hero kept between them), a saved best time, a pause menu, a HUD, a pixel-perfect 320 x 180 display, a follow camera
+and parallax layers (part 10a). Two Lua scripts: the run (on the hero) and the pause menu.
 
 The art is Tom's own (hand-drawn for an old game of his, used here with his permission, 2026-11-21). This script cuts
 from his original files once, by a local script outside this repository; the committed PNGs are the sample's art. This
@@ -17,8 +18,9 @@ script writes everything else (the level, the scene, the script, the settings) a
   Assets/Sprites/tiles.png        16 x 16 tiles: stone, brick, grass, planks, a crate, torches, spikes, a door
   Assets/Sprites/mountains.png, pine.png, sky.png   the backdrop (sky.png is one pixel, drawn here)
   Assets/Tiles/level.noortileset  which tiles are solid and which are one-way
-  Scripts/Hero.luau               the game: coins, spikes, the door, the HUD, and an autopilot until a key is pressed
-  Scenes/Level.noorscene          the level
+  Scripts/Hero.luau               the run: coins, checkpoints, respawns, the door, the best time, the HUD, an autopilot
+  Scripts/Pause.luau, UI/pause.noorui   the pause menu
+  Scenes/Level.noorscene, Level2.noorscene   the levels
 """
 import hashlib
 import json
@@ -148,10 +150,11 @@ for y in range(H - 1, -1, -1):
     rows.append(" ".join(str(grid[(x, y)]) if (x, y) in grid else "." for x in range(W)))
 
 ents = []
+PREFIX = ""  # Level 2's entities get ids of their own ("L2 " before the name)
 
 
-def entity(name, pos, comps, parent=None, scale=(1, 1, 1)):
-    e = {"id": gid("e " + name), "name": name, "layer": "default", "tags": [], "parent": parent,
+def entity(name, pos, comps, parent=None, scale=(1, 1, 1), tags=()):
+    e = {"id": gid(PREFIX + "e " + name), "name": name, "layer": "default", "tags": list(tags), "parent": parent,
          "transform": {"position": list(pos), "rotation": [0, 0, 0, 1], "scale": list(scale)}, "components": comps}
     ents.append(e)
     return e
@@ -180,69 +183,191 @@ entity("Level", (0, 0, 0), {"tilemap": {"tileset": TILESET, "rows": rows, "unlit
 COINS = [(8, 3.5), (12.5, 4.6), (23, 5.5), (29, 4.6), (36, 4.6), (42, 6.6), (48, 4.6), (55.5, 3.6)]
 for i, (x, y) in enumerate(COINS):
     entity(f"Coin {i + 1}", (x, y, 0.05), dict(sprite(coin_sheet, animation="spin", order=1),
-                                               collider={"shape": "rectangle", "size": [0.6, 0.8], "trigger": True}))
+                                               collider={"shape": "rectangle", "size": [0.6, 0.8], "trigger": True}), tags=["coin"])
 for name, (x0, x1) in {"Spikes 1": (25, 27), "Spikes 2": (46, 50)}.items():
-    entity(name, ((x0 + x1) / 2, 2.2, 0), {"collider": {"shape": "rectangle", "size": [x1 - x0 + 0.8, 0.5], "trigger": True}})
+    entity(name, ((x0 + x1) / 2, 2.2, 0), {"collider": {"shape": "rectangle", "size": [x1 - x0 + 0.8, 0.5], "trigger": True}}, tags=["spikes"])
 entity("Door", (60, 2, 0), {"collider": {"shape": "rectangle", "size": [0.8, 1], "trigger": True}})
-entity("Hero", (START[0], START[1], 0.1), dict(sprite(hero_sheet, animation="idle", order=2), **{
-    "character": {"radius": 0.3, "height": 1.05, "plane": "xy", "gravity_scale": 3, "acceleration": 40, "deceleration": 50,
-                  "air_acceleration": 25, "coyote_time": 0.1, "jump_buffer": 0.1},
-    "platformer": {"speed": 6.5, "jump_height": 2.2, "animations": {"idle": "idle", "run": "run", "jump": "jump", "fall": "fall"}},
-    "script": {"file": "Scripts/Hero.luau"}}))
+def hero_and_game(start):
+    """The hero (kept between levels, tagged player: it arrives at the next level's Start), the spawn point, and the
+    pause menu's entity (its script runs while paused)."""
+    entity("Start", (start[0], start[1], 0), {"marker": {"kind": "spawn"}})
+    entity("Hero", (start[0], start[1], 0.1), dict(sprite(hero_sheet, animation="idle", order=2), **{
+        "character": {"radius": 0.3, "height": 1.05, "plane": "xy", "gravity_scale": 3, "acceleration": 40, "deceleration": 50,
+                      "air_acceleration": 25, "coyote_time": 0.1, "jump_buffer": 0.1},
+        "platformer": {"speed": 6.5, "jump_height": 2.2, "animations": {"idle": "idle", "run": "run", "jump": "jump", "fall": "fall"}},
+        "script": {"file": "Scripts/Hero.luau"}, "keep": {}}), tags=["player"])
+    entity("Game", (0, 0, 0), {"script": {"file": "Scripts/Pause.luau", "pause": "always"}})
 
-write("Scripts/Hero.luau", r'''-- NoorPlatformer: the whole game, on the hero. The built-in `platformer` component runs and jumps (A/D or the arrows,
--- Space); this script keeps score, knocks the hero back off spikes, opens the door and draws the HUD. Until a key is
--- pressed an autopilot plays (the sample runs by itself, and tests can check the level can be finished).
+
+def checkpoint(name, x, y=1.51):
+    """A torch on the ground that's also a tall gate (8 m of trigger): passed over in a jump, it still counts."""
+    entity(name, (x, y + 0.5, 0.02), dict(sprite(tiles_sheet, frame=T["TORCH"]),
+                                          collider={"shape": "rectangle", "size": [0.8, 8], "trigger": True}))
+
+
+checkpoint("Checkpoint 1", 52)  # past the second spikes (out of the picture the golden test takes)
+hero_and_game(START)
+write("Scenes/Level.noorscene", json.dumps({"noor_scene": 2, "id": gid("scene"), "name": "Level", "entities": ents}, indent=2) + "\n")
+
+# ---- Level 2: the cave ------------------------------------------------------------------------------------------------
+# Three pits to jump (fall in: back to the last checkpoint), spikes, a plank shelf, two checkpoints, the exit.
+W2, H2 = 56, 14
+grid = {}
+PITS = [(12, 14), (27, 29), (44, 46)]
+for x in range(W2):
+    if any(a <= x <= b for a, b in PITS):
+        continue
+    put(x, 0, T["DEEP"])
+    put(x, 1, T["DARK"] if x % 2 else T["DARK2"])
+box(0, 0, 2, H2 - 1, T["DARK_BRICK"])
+box(W2 - 1, W2 - 1, 2, H2 - 1, T["DARK_BRICK"])
+box(0, W2 - 1, H2 - 1, H2 - 1, T["DARK_BRICK"])   # a cave: a ceiling
+box(20, 21, 2, 2, T["SPIKES"])
+box(33, 37, 3, 3, T["PLANK"])                     # a shelf (2 m up: within a jump) with a coin on it
+put(53, 2, T["DOOR"])
+for x in (1, W2 - 2):
+    put(x, 4, T["TORCH"])
+for x, y in [(1, H2 - 2), (30, H2 - 2), (W2 - 2, H2 - 2)]:
+    put(x, y, T["COBWEB"])
+rows2 = []
+for y in range(H2 - 1, -1, -1):
+    rows2.append(" ".join(str(grid[(x, y)]) if (x, y) in grid else "." for x in range(W2)))
+
+ents = []
+PREFIX = "L2 "
+START2 = (3.0, 1.51)
+entity("Camera", (START2[0] + 6, 6.125, 20), {
+    "camera": {"projection": "orthographic", "height": CAMERA_HEIGHT, "near": 0.1, "far": 60, "ev100": 14, "pixel_snap": True},
+    "camera_follow": {"target": "Hero", "offset": [2, 2], "dead_zone": [3, 2], "smoothing": 0.15, "bounds": [-0.5, -3.5, W2 - 0.5, H2 - 0.5]}})
+entity("Sky", (0, 0, -10), dict(sprite(sky_sheet, layer=-3), parallax={"factor": [0, 0], "anchor": [0, 0]}), scale=(60, 30, 1))
+# The cave's back wall: dark brick, dimmed, behind everything, no collision.
+back = [" ".join(str(T["DARK_BRICK"]) if 1 <= x <= W2 - 2 and 2 <= y <= H2 - 2 else "." for x in range(W2)) for y in range(H2 - 1, -1, -1)]
+entity("Back wall", (0, 0, -1), {"tilemap": {"tileset": TILESET, "rows": back, "unlit": True, "collision": False, "color": "#8F86B0", "layer": -1}})
+entity("Level", (0, 0, 0), {"tilemap": {"tileset": TILESET, "rows": rows2, "unlit": True}})
+COINS2 = [(13, 4.0), (20.5, 4.6), (28, 4.0), (35, 4.6), (45, 4.0), (49, 2.6)]
+for i, (x, y) in enumerate(COINS2):
+    entity(f"Coin {i + 1}", (x, y, 0.05), dict(sprite(coin_sheet, animation="spin", order=1),
+                                               collider={"shape": "rectangle", "size": [0.6, 0.8], "trigger": True}), tags=["coin"])
+entity("Spikes 1", (20.5, 2.2, 0), {"collider": {"shape": "rectangle", "size": [2.8, 0.5], "trigger": True}}, tags=["spikes"])
+checkpoint("Checkpoint 1", 24)
+checkpoint("Checkpoint 2", 40)
+entity("Exit", (53, 2, 0), {"collider": {"shape": "rectangle", "size": [0.8, 1], "trigger": True}})
+hero_and_game(START2)
+write("Scenes/Level2.noorscene", json.dumps({"noor_scene": 2, "id": gid("scene 2"), "name": "Level2", "entities": ents}, indent=2) + "\n")
+
+write("Scripts/Hero.luau", r'''-- NoorPlatformer: the run, on the hero. The built-in `platformer` component runs and jumps (A/D or the arrows,
+-- Space); this script keeps the run's coins and time, sends the hero back to the last checkpoint after spikes or a fall,
+-- takes the door to the next level and saves the best time. The hero is kept between levels (its `keep` component), so
+-- the run goes with it, and it arrives at each level's Start. Until a key is pressed an autopilot plays (the sample runs
+-- by itself, and tests can check both levels can be finished). Pause.luau is the pause menu.
 local Hero = {}
 
--- The autopilot's jumps: where to take off (metres along the level), always running right.
-local JUMPS = { 6.9, 9.6, 16.8, 18.8, 20.8, 23.0, 32.6, 38.4, 44.4, 53.4 }
-local JUMP_SPEED = 11.4  -- sqrt(2 * 9.81 * 3 * 2.2): the platformer's full 2.2 m jump
+-- Where each level's door leads.
+local NEXT = { ["Scenes/Level.noorscene"] = "Scenes/Level2.noorscene" }
+local GRAVITY = 9.81 * 3 -- the hero's gravity_scale is 3
+local JUMP_SPEED = 11.4  -- sqrt(2 * GRAVITY * 2.2): the platformer's full 2.2 m jump
+local FALL_Y = -3       -- below this, the hero fell into a pit
 
 function Hero:on_start()
-    self.coins = 0
-    self.total = 8
-    self.hits = 0
-    self.time = 0
-    self.won = false
-    self.player = false  -- someone pressed a key: the autopilot stops for good
-    self.next_jump = 1
+    self:reset()
+    self.player = false -- someone pressed a key: the autopilot stops for good
+    local records = noor.load("records", false)
+    self.best = records and records.best
+    self.entity:on("restart", function() self:reset() end) -- the pause menu's Restart run
 end
 
+function Hero:reset()
+    self.coins, self.total, self.hits, self.time = 0, 0, 0, 0
+    self.won, self.new_best, self.changing = false, false, false
+    self.level = nil -- counted again when the level (re)starts
+end
+
+-- A level started (the first, or the hero just arrived through a door): its coins, its checkpoint, its spikes.
+function Hero:arrive(level)
+    self.level = level
+    self.changing = false
+    self.checkpoint = self.entity:world_position()
+    self.total += #noor.find_all("coin")
+    self.spikes = {} -- where they start and end along x (the autopilot jumps them)
+    for _, s in ipairs(noor.find_all("spikes")) do
+        local x, half = s:world_position().x, s:get("collider").size[1] / 2
+        table.insert(self.spikes, { x - half, x + half })
+    end
+end
+
+function Hero:respawn()
+    self.hits += 1
+    self.entity:teleport(self.checkpoint)
+end
+
+-- The ground at x: the height of the first solid thing below `top` (within `depth`), looking past triggers (coins,
+-- spikes, checkpoints); nil if there's nothing (a pit).
+function Hero:ground(x, top, depth)
+    local ignore = self.entity
+    for _ = 1, 4 do
+        local hit = noor.raycast(vector.create(x, top, 0), vector.create(0, -1, 0), depth, ignore)
+        if not hit then return nil end
+        local c = hit.entity:get("collider")
+        if not (c and c.trigger) then return hit.point.y end
+        ignore = hit.entity -- look again past it (the hero is behind the ray, not under it)
+    end
+    return nil
+end
+
+-- The autopilot runs right. On the ground it looks ahead: at the edge of a pit or a drop, or just before spikes, it
+-- jumps as far as it can; at a step up it hops just high enough, slowing to a walk in the air so a short step isn't
+-- jumped clean over.
 function Hero:autopilot()
     local e = self.entity
-    local x = e:world_position().x
+    local p = e:world_position()
+    if not e:is_grounded() then
+        e:character_move(vector.create(self.hopping and 3 or 6.5, 0, 0))
+        return
+    end
+    self.hopping = false
     e:character_move(vector.create(6.5, 0, 0))
-    -- Knocked back past a jump already taken (spikes): take it again.
-    while self.next_jump > 1 and JUMPS[self.next_jump - 1] > x + 0.5 do self.next_jump -= 1 end
-    local at = JUMPS[self.next_jump]
-    if at and x >= at then
-        if e:is_grounded() then  -- in the air at the take-off point: jump on landing, if still close
-            e:character_jump(JUMP_SPEED)
-            self.next_jump += 1
-        elseif x > at + 1.5 then
-            self.next_jump += 1
-        end
-    elseif e:is_grounded() and e:is_on_wall() then
-        e:character_jump(JUMP_SPEED)  -- something in the way: hop
+    local edge = self:ground(p.x + 0.35, p.y + 2.4, 4.0)
+    local step = self:ground(p.x + 0.9, p.y + 2.4, 4.0)
+    local spikes = false
+    for _, s in ipairs(self.spikes) do
+        if s[1] > p.x and s[1] < p.x + 1.0 then spikes = true end
+    end
+    if spikes or not edge or edge < p.y - 1.2 then
+        e:character_jump(JUMP_SPEED)
+    elseif step and step > p.y + 0.3 then
+        e:character_jump(math.sqrt(2 * GRAVITY * math.min(2.2, step - p.y + 0.3)))
+        self.hopping = true
+    end
+end
+
+function Hero:finish()
+    self.won = true
+    if not self.best or self.time < self.best then
+        self.best, self.new_best = self.time, true
+        noor.save("records", { best = self.time })
     end
 end
 
 function Hero:on_update(dt)
+    local level = noor.scene()
+    if level ~= self.level then self:arrive(level) end
     if noor.input.axis("move_x") ~= 0 or noor.input.down("jump") then self.player = true end
     if not self.won then
         self.time += dt
-        if not self.player then self:autopilot() end
+        if not self.player and not self.changing then self:autopilot() end
+        if self.entity:world_position().y < FALL_Y then self:respawn() end
     end
     -- The HUD: 720 units tall whatever the resolution (here 4 units a game pixel), inside the game's picture.
     noor.ui.text("Coins " .. self.coins .. " / " .. self.total, 24, 16, { size = 44 })
     noor.ui.text(string.format("%.1f s", self.time), -24, 16, { size = 44, anchor = "top_right" })
     if self.won then
-        noor.ui.rect(0, 0, 760, 180, { color = "#000000B0", anchor = "center" })
-        noor.ui.text("You made it!", 0, -30, { size = 64, anchor = "center", color = "#FFC857" })
-        noor.ui.text(self.coins .. " coins, " .. self.hits .. " ouch", 0, 40, { size = 44, anchor = "center" })
+        noor.ui.rect(0, 0, 760, 240, { color = "#000000B0", anchor = "center" })
+        noor.ui.text("You made it!", 0, -50, { size = 64, anchor = "center", color = "#FFC857" })
+        noor.ui.text(self.coins .. " coins, " .. self.hits .. " ouch", 0, 20, { size = 44, anchor = "center" })
+        noor.ui.text(self.new_best and string.format("New best: %.1f s", self.best) or string.format("Best: %.1f s", self.best),
+            0, 80, { size = 40, anchor = "center", color = self.new_best and "#5FD3A8" or "#EDE8F7" })
     elseif self.time < 4 and not self.player then
-        noor.ui.text("A / D or arrows to run, Space to jump", 0, -24, { size = 36, anchor = "bottom" })
+        noor.ui.text("A / D or arrows to run, Space to jump, Esc to pause", 0, -24, { size = 36, anchor = "bottom" })
     end
 end
 
@@ -252,15 +377,81 @@ function Hero:on_trigger_enter(other)
         other:destroy()
         self.coins += 1
     elseif string.sub(name, 1, 6) == "Spikes" then
-        self.hits += 1
-        self.entity:set_velocity(vector.create(-5, 10, 0))  -- ouch: knocked up and back
-    elseif name == "Door" then
-        self.won = true
+        self:respawn()
+    elseif string.sub(name, 1, 10) == "Checkpoint" then
+        self.checkpoint = vector.create(other:world_position().x, 1.51, 0.1)
+    elseif name == "Door" and not self.changing then
+        self.changing = true
+        noor.change_scene(NEXT[self.level], { fade = 0.4, spawn = "Start" })
+    elseif name == "Exit" and not self.won then
+        self:finish()
     end
 end
 
 return Hero
 ''')
+
+write("Scripts/Pause.luau", r'''-- NoorPlatformer's pause menu (UI/pause.noorui). Escape or the pad's Start opens it and pauses the game: its clock,
+-- physics and the hero's script stop. This script runs while paused ("pause": "always" on its script component).
+-- Resume (or Escape / Start again) carries on; Restart run goes back to the first level with nothing collected.
+local Pause = {}
+
+function Pause:on_start()
+    self.menu = noor.ui.open("UI/pause.noorui")
+    self.menu:hide()
+    self.menu:on("click", "resume", function() self:close() end)
+    self.menu:on("click", "restart", function()
+        self:close()
+        noor.find("Hero"):emit("restart")
+        noor.change_scene("Scenes/Level.noorscene", { fade = 0.3, spawn = "Start" })
+    end)
+end
+
+function Pause:open()
+    noor.set_paused(true)
+    local records = noor.load("records", false)
+    self.menu:set_text("best", records and string.format("Best run: %.1f s", records.best) or "No best run yet")
+    self.menu:show()
+    self.menu:focus("resume")
+end
+
+function Pause:close()
+    self.menu:hide()
+    noor.set_paused(false)
+end
+
+function Pause:on_update()
+    if noor.input.pressed("pause") then
+        if self.menu:visible() then self:close() else self:open() end
+    end
+end
+
+return Pause
+''')
+
+write("UI/pause.noorui", """<rml>
+<head>
+    <title>Paused</title>
+    <style>
+        body { width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; background-color: #0000008C; }
+        #menu { width: 300dp; padding: 20dp; background-color: #191623F2; border-radius: 10dp; }
+        h1 { font-size: 36dp; color: #FFC857; text-align: center; }
+        p { text-align: center; color: #B8B0D8; margin-top: 6dp; }
+        .button { display: block; margin-top: 12dp; padding: 10dp; text-align: center; background-color: #2A2140; border-radius: 8dp;
+                  tab-index: auto; focus: auto; nav: auto; }
+        .button:focus, .button:hover { background-color: #4B1AF2; }
+    </style>
+</head>
+<body>
+    <div id="menu">
+        <h1>Paused</h1>
+        <p id="best">No best run yet</p>
+        <div id="resume" class="button">Resume</div>
+        <div id="restart" class="button">Restart run</div>
+    </div>
+</body>
+</rml>
+""")
 
 write("Settings/display.json", json.dumps({"window": {"width": 1280, "height": 720, "mode": "windowed"},
                                            "base_resolution": [320, 180], "stretch": "viewport", "aspect": "keep",
@@ -268,29 +459,37 @@ write("Settings/display.json", json.dumps({"window": {"width": 1280, "height": 7
 write("NoorPlatformer.noorproj", json.dumps({"noor_project": 1, "id": gid("project"), "name": "NoorPlatformer",
                                              "engine": "0.0.1", "created": "2026-11-21T12:00:00Z"}, indent=2) + "\n")
 write(".gitignore", "# Derived data, rebuilt on demand\n.noor/\n*.tmp\n")
-write("Scenes/Level.noorscene", json.dumps({"noor_scene": 2, "id": gid("scene"), "name": "Level", "entities": ents}, indent=2) + "\n")
 write("README.md", """# NoorPlatformer
 
-A short pixel-art platformer: the 2D foundations' sample ([plan](../../docs/milestones/M9_2D_PLAN.md)). Run, jump, collect
-the eight coins, mind the spikes, and reach the door.
+A short pixel-art platformer: the 2D foundations' sample ([plan](../../docs/milestones/M9_2D_PLAN.md)), grown into a
+small game in gameplay foundations part 10a. Run, jump, collect the coins, mind the spikes and the pits, and get through
+both levels as fast as you can: your best time is kept.
 
     noor_player samples/NoorPlatformer
 
-**A / D** or **← / →** run, **Space** jumps (hold for higher), **↓ + Space** drops through a plank. Until you press
-a key, an autopilot plays.
+**A / D** or **← / →** run, **Space** jumps (hold for higher), **↓ + Space** drops through a plank, **Esc** pauses. A
+gamepad works too (the left stick, South jumps, Start pauses). Until you press a key, an autopilot plays.
 
 What it's made of, all public features you can use in your own game:
 
-- A **tilemap** level (`Scenes/Level.noorscene`, tileset `Assets/Tiles/level.noortileset`): solid stone and brick,
-  one-way planks, decoration. Edit it in the editor's 2D view with the Tilemaps panel.
+- **Two levels** (`Scenes/Level.noorscene`, `Scenes/Level2.noorscene`), **tilemaps** with tileset
+  `Assets/Tiles/level.noortileset`: solid stone and brick, one-way planks, decoration; the cave's back wall is a second
+  tilemap, dimmed, that nothing collides with. Edit them in the editor's 2D view with the Tilemaps panel.
 - The built-in **`platformer`** character (speed, jump height, coyote time, jump buffering, animations).
-- **Triggers**: coins, spikes and the door are trigger colliders; `Scripts/Hero.luau` reacts in `on_trigger_enter`.
+- **The run** (`Scripts/Hero.luau`): coins, spikes, pits and checkpoints are trigger colliders (`on_trigger_enter`);
+  spikes and falls send the hero back to the last checkpoint (`e:teleport`). The door changes level
+  (`noor.change_scene`, with a fade): the hero has a **`keep`** component and the `player` tag, so it goes along, run and
+  all, and arrives at the next level's `Start`. The best time is saved (`noor.save("records", ...)`) and read back.
+- **A pause menu** (`Scripts/Pause.luau`, `UI/pause.noorui`): a UI document opened by Esc or Start, while the game is
+  paused (`noor.set_paused`); its script runs while paused. Resume, or Restart run.
 - A **HUD** (`noor.ui.text`, `noor.ui.rect`), laid out in the game's 320 × 180 pixels.
 - **Display settings** (`Settings/display.json`): drawn at 320 × 180 and scaled up in whole steps (4 × 4 screen pixels
   per game pixel at 1280 × 720), black bars where the shape differs ([Display](../../docs/rendering/DISPLAY.md)).
 - A **follow camera** (dead zone, smoothing, the level's bounds, snapped to pixels) and **parallax** mountains and pines.
+- **The autopilot** looks ahead with `noor.raycast` (past triggers): it jumps pits and spikes and hops up steps.
 
-The art is Tom's own, hand-drawn for an old game of his and used here with his permission. The level, scene and script
-are written by `tools/samples/make_noorplatformer.py`.
+The art is Tom's own, hand-drawn for an old game of his and used here with his permission. The levels, scenes, scripts
+and the menu are written by `tools/samples/make_noorplatformer.py`.
 """)
+
 print("NoorPlatformer written to", PROJECT)
