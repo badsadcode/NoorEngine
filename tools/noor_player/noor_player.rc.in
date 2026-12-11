@@ -1,0 +1,3 @@
+// noor_player's Windows resources (CMake fills in the path): Sparky's player icon (art/icons/app), which built games
+// show in Explorer and the taskbar.
+1 ICON "@NOOR_PLAYER_ICON@"

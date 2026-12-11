@@ -144,7 +144,9 @@ public sealed class ContentPanel : DockPanel
     {
         Children =
         {
-            new TextBlock { Text = icon, Width = 18, FontSize = 11, Foreground = NoorTheme.Brush(color), VerticalAlignment = VerticalAlignment.Center },
+            (Control?)Icons.Image(IconFor.Asset(text), 16) is { } image
+                ? new Border { Child = image, Width = 22, HorizontalAlignment = HorizontalAlignment.Left }
+                : new TextBlock { Text = icon, Width = 18, FontSize = 11, Foreground = NoorTheme.Brush(color), VerticalAlignment = VerticalAlignment.Center },
             new TextBlock { Text = kind, FontSize = 11, Classes = { "muted" }, Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center,
                             [DockPanel.DockProperty] = Avalonia.Controls.Dock.Right },
             new TextBlock { Text = text, FontSize = 12, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis },

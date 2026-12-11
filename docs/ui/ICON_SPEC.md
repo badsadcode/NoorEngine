@@ -1,5 +1,8 @@
 # NoorEngine icon set: brief for Sparky
 
+> **Delivered** (v1, 198 designs, 2026-12-11) and in the repository: [art/icons/](../../art/icons/). Keep this file as the list of
+> ids; new icons get a new row.
+
 Hi Sparky! 👋 This is the list of icons for **NoorEngine**, Bad Ideas Works' game engine. Tom designs the games and
 Sage (the AI who writes the engine) wires the icons in. Your BWCK set was a joy to use, so this brief follows the same
 shape: style first, then the technical rules, then the lists.
@@ -70,8 +73,8 @@ These differ a little from BWCK's, so the editor can tint the icons with its the
 * **Deliver:** a zip with `svg/`, `png/16`…`png/48`, the app icons (set C) in their own folder, and a **contact sheet**
   (every icon on `#191623` at 24 and 48 px, with its id) so Tom can check the set at a glance. A `manifest.json` like
   BWCK's (`id → label, set, status`) would be lovely.
-* **Licence:** the icons go in NoorEngine's public repository (MIT), and set B is shipped inside people's games. Tom
-  will confirm with you that's OK before they're committed.
+* **Licence:** the icons are in NoorEngine's public repository (MIT), and set B is shipped inside people's games
+  (confirmed by Tom: Sparky is part of Bad Ideas Works).
 
 ---
 

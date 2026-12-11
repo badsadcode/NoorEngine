@@ -23,6 +23,7 @@ public sealed class ProjectHub : Window
     public ProjectHub(EditorSettings settings)
     {
         _settings = settings;
+        Icon = Shell.Icons.Window();
         Title = "NoorEditor — Projects";
         Width = 880;
         Height = 560;

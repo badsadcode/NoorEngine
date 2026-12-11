@@ -525,9 +525,15 @@ public sealed class ComponentsEditor : StackPanel
     {
         var title = new TextBlock { Text = type, FontWeight = FontWeight.SemiBold, FontSize = 12, VerticalAlignment = VerticalAlignment.Center };
         var header = new DockPanel { Children = { title } };
+        if (Icons.Image(IconFor.Component(type, value), 16) is { } cardIcon)
+        {
+            cardIcon.Margin = new Thickness(0, 0, 8, 0);
+            DockPanel.SetDock(cardIcon, Avalonia.Controls.Dock.Left);
+            header.Children.Insert(0, cardIcon);
+        }
         if (editable)
         {
-            var remove = new Button { Content = "✕", Classes = { "tool" }, Padding = new Thickness(6, 0) };
+            var remove = new Button { Content = Icons.Content("ui-close", null, 12), Classes = { "tool" }, Padding = new Thickness(6, 0) };
             ToolTip.SetTip(remove, $"Remove {type}");
             remove.Click += (_, _) => SetComponent(type, null);
             DockPanel.SetDock(remove, Avalonia.Controls.Dock.Right);
@@ -1001,10 +1007,10 @@ public sealed class ComponentsEditor : StackPanel
 
     private Control AddComponentButton()
     {
-        var button = new Button { Content = "+ Add component", Classes = { "tool" }, HorizontalAlignment = HorizontalAlignment.Left };
-        var marker = new MenuItem { Header = "Marker", IsEnabled = _entity?.Components.ContainsKey("marker") == false };
+        var button = new Button { Content = Icons.Content("create-add", "Add component"), Classes = { "tool" }, HorizontalAlignment = HorizontalAlignment.Left };
+        var marker = new MenuItem { Header = "Marker", Icon = Icons.Menu("comp-marker"), IsEnabled = _entity?.Components.ContainsKey("marker") == false };
         marker.Click += (_, _) => SetComponent("marker", new JsonObject { ["kind"] = "spawn" });
-        var custom = new MenuItem { Header = "Custom…" };
+        var custom = new MenuItem { Header = "Custom…", Icon = Icons.Menu("create-empty") };
         custom.Click += async (_, _) =>
         {
             if (TopLevel.GetTopLevel(this) is not Window owner) return;
@@ -1017,7 +1023,7 @@ public sealed class ComponentsEditor : StackPanel
             }
             SetComponent(name, new JsonObject());
         };
-        var lua = new MenuItem { Header = "Lua script…", IsEnabled = _entity?.Components.ContainsKey("script") == false };
+        var lua = new MenuItem { Header = "Lua script…", Icon = Icons.Menu("comp-script-lua"), IsEnabled = _entity?.Components.ContainsKey("script") == false };
         lua.Click += async (_, _) =>
         {
             if (TopLevel.GetTopLevel(this) is not Window owner) return;
@@ -1030,16 +1036,16 @@ public sealed class ComponentsEditor : StackPanel
             }
             AddLuaScript(name);
         };
-        var physics = new MenuItem { Header = "Physics" };
-        var shapes = new MenuItem { Header = "Shape" };
-        var sound = new MenuItem { Header = "Sound" };
+        var physics = new MenuItem { Header = "Physics", Icon = Icons.Menu("comp-rigidbody") };
+        var shapes = new MenuItem { Header = "Shape", Icon = Icons.Menu("comp-primitive") };
+        var sound = new MenuItem { Header = "Sound", Icon = Icons.Menu("comp-audio-source") };
         foreach (var (type, label, value) in EntityTemplates.ComponentPresets)
         {
-            var item = new MenuItem { Header = label, IsEnabled = _entity?.Components.ContainsKey(type) == false };
+            var item = new MenuItem { Header = label, Icon = Icons.Menu(IconFor.Component(type)), IsEnabled = _entity?.Components.ContainsKey(type) == false };
             item.Click += (_, _) => SetComponent(type, value());
             (type == "primitive" ? shapes : type.StartsWith("audio") ? sound : physics).Items.Add(item);
         }
-        var csharp = new MenuItem { Header = "C# script…", IsEnabled = _entity?.Components.ContainsKey("script") == false };
+        var csharp = new MenuItem { Header = "C# script…", Icon = Icons.Menu("comp-script-csharp"), IsEnabled = _entity?.Components.ContainsKey("script") == false };
         csharp.Click += async (_, _) =>
         {
             if (TopLevel.GetTopLevel(this) is not Window owner) return;
@@ -1053,7 +1059,7 @@ public sealed class ComponentsEditor : StackPanel
             AddCSharpScript(name);
         };
         // A UI page shown in the game (gameplay foundations part 6d; the UI tab builds them).
-        var page = new MenuItem { Header = "UI document…", IsEnabled = _entity?.Components.ContainsKey("ui_document") == false };
+        var page = new MenuItem { Header = "UI document…", Icon = Icons.Menu("comp-ui-document"), IsEnabled = _entity?.Components.ContainsKey("ui_document") == false };
         page.Click += async (_, _) =>
         {
             if (TopLevel.GetTopLevel(this) is not Window owner) return;
@@ -1065,13 +1071,13 @@ public sealed class ComponentsEditor : StackPanel
             SetComponent("ui_document", new JsonObject { ["document"] = path.Trim(), ["visible"] = true });
         };
         // Saved with the game (gameplay foundations part 7b): the entity and everything under it come back as saved.
-        var persist = new MenuItem { Header = "Saved with the game (persist)", IsEnabled = _entity?.Components.ContainsKey("persist") == false };
+        var persist = new MenuItem { Header = "Saved with the game (persist)", Icon = Icons.Menu("comp-persist"), IsEnabled = _entity?.Components.ContainsKey("persist") == false };
         persist.Click += (_, _) => SetComponent("persist", new JsonObject());
         // Kept between levels (gameplay foundations part 8): the entity and everything under it stay through a change.
-        var keep = new MenuItem { Header = "Kept between levels (keep)", IsEnabled = _entity?.Components.ContainsKey("keep") == false };
+        var keep = new MenuItem { Header = "Kept between levels (keep)", Icon = Icons.Menu("comp-keep"), IsEnabled = _entity?.Components.ContainsKey("keep") == false };
         keep.Click += (_, _) => SetComponent("keep", new JsonObject());
         // A room: another scene inside this one, under this entity (gameplay foundations part 8b).
-        var room = new MenuItem { Header = "Room (another scene)…", IsEnabled = _entity?.Components.ContainsKey("room") == false };
+        var room = new MenuItem { Header = "Room (another scene)…", Icon = Icons.Menu("create-room"), IsEnabled = _entity?.Components.ContainsKey("room") == false };
         room.Click += async (_, _) =>
         {
             if (TopLevel.GetTopLevel(this) is not Window owner) return;

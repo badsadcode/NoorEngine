@@ -26,6 +26,7 @@ The **UI tab** (in the bottom row, beside Timeline) builds pages without markup:
    colours, font size, rounded corners, alignment). Enter or leaving the field applies it.
 4. **Add inside it** from the palette: Panel, Title, Label, Button, Image, Slider, Checkbox, Text box. Each gets an id of
    its own (`button`, `button-2`...), ready for scripts. **Move up**, **Move down** and **Delete** arrange them.
+   **Icon…** opens the game UI kit (below).
 5. **Undo** and **Redo** step through the page's changes.
 6. **Put in the scene** adds an entity with the page as its `ui_document`, and **Play** shows it in the game. (Or use
    the Inspector: **+ Add component ▸ UI document…**.)
@@ -205,6 +206,22 @@ low clocks (so these are on the high side; a busy game's GPU runs faster): the p
 effects page **1.7 ms**. Every effect costs a few passes over the element's own area, so a menu with one frosted panel
 costs much less than the test page. The UI is multisampled 2x (smooth rounded and rotated edges); the environment
 variable `NOOR_UI_MSAA` (1, 2 or 4) changes that, for comparing: 4x cost the menu 0.67 ms, 1x 0.30 ms.
+
+## The game UI kit
+
+Sparky's icons for games ([art/icons](../../art/icons), the brief's set B): **gamepad prompts** (the face buttons by
+position, as letters and as shapes; the d-pad, sticks, bumpers, triggers, Start and Back), **keyboard and mouse
+prompts** (key caps, arrows, WASD, the mouse's buttons), **menu icons** (play, new game, save, load, settings,
+controls, volume, display, back, quit, pause, save slots) and a **starter HUD** (hearts, coin, key, star, timer, map pin,
+crosshairs, interact, checkpoint).
+
+In the UI tab, **Icon…** shows them all; pick one and it's copied into the project's `UI/icons/` (once) and an image
+showing it goes into the page, like the palette's Image. Only the icons a game uses are in it, and they're ordinary
+files: replace or redraw any of them.
+
+They're white lines on transparent PNGs (128 px), so they take any colour: `image-color: #FFC857;` on the image (a
+style in the page or in the tab's style fields). Size them in `dp` like everything else (`width: 32dp; height: 32dp;`).
+They're under NoorEngine's MIT licence, made to ship inside your games.
 
 ## Licences
 

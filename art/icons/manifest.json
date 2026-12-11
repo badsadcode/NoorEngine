@@ -1,0 +1,2942 @@
+{
+  "tool-select": {
+    "label": "Select (Q)",
+    "set": "A",
+    "section": "A1",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/tool-select.svg",
+    "png": {
+      "16": "png/16/tool-select@16.png",
+      "24": "png/24/tool-select@24.png",
+      "32": "png/32/tool-select@32.png",
+      "48": "png/48/tool-select@48.png"
+    }
+  },
+  "tool-move": {
+    "label": "Move (W)",
+    "set": "A",
+    "section": "A1",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/tool-move.svg",
+    "png": {
+      "16": "png/16/tool-move@16.png",
+      "24": "png/24/tool-move@24.png",
+      "32": "png/32/tool-move@32.png",
+      "48": "png/48/tool-move@48.png"
+    }
+  },
+  "tool-rotate": {
+    "label": "Rotate (E)",
+    "set": "A",
+    "section": "A1",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/tool-rotate.svg",
+    "png": {
+      "16": "png/16/tool-rotate@16.png",
+      "24": "png/24/tool-rotate@24.png",
+      "32": "png/32/tool-rotate@32.png",
+      "48": "png/48/tool-rotate@48.png"
+    }
+  },
+  "tool-scale": {
+    "label": "Scale (R)",
+    "set": "A",
+    "section": "A1",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/tool-scale.svg",
+    "png": {
+      "16": "png/16/tool-scale@16.png",
+      "24": "png/24/tool-scale@24.png",
+      "32": "png/32/tool-scale@32.png",
+      "48": "png/48/tool-scale@48.png"
+    }
+  },
+  "play-play": {
+    "label": "Play (Ctrl+P)",
+    "set": "A",
+    "section": "A1",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/play-play.svg",
+    "png": {
+      "16": "png/16/play-play@16.png",
+      "24": "png/24/play-play@24.png",
+      "32": "png/32/play-play@32.png",
+      "48": "png/48/play-play@48.png"
+    }
+  },
+  "play-stop": {
+    "label": "Stop",
+    "set": "A",
+    "section": "A1",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/play-stop.svg",
+    "png": {
+      "16": "png/16/play-stop@16.png",
+      "24": "png/24/play-stop@24.png",
+      "32": "png/32/play-stop@32.png",
+      "48": "png/48/play-stop@48.png"
+    }
+  },
+  "file-save": {
+    "label": "Save scene (Ctrl+S)",
+    "set": "A",
+    "section": "A1",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/file-save.svg",
+    "png": {
+      "16": "png/16/file-save@16.png",
+      "24": "png/24/file-save@24.png",
+      "32": "png/32/file-save@32.png",
+      "48": "png/48/file-save@48.png"
+    }
+  },
+  "file-open": {
+    "label": "Open scene",
+    "set": "A",
+    "section": "A1",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/file-open.svg",
+    "png": {
+      "16": "png/16/file-open@16.png",
+      "24": "png/24/file-open@24.png",
+      "32": "png/32/file-open@32.png",
+      "48": "png/48/file-open@48.png"
+    }
+  },
+  "file-new-scene": {
+    "label": "New scene",
+    "set": "A",
+    "section": "A1",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/file-new-scene.svg",
+    "png": {
+      "16": "png/16/file-new-scene@16.png",
+      "24": "png/24/file-new-scene@24.png",
+      "32": "png/32/file-new-scene@32.png",
+      "48": "png/48/file-new-scene@48.png"
+    }
+  },
+  "file-build": {
+    "label": "Build game",
+    "set": "A",
+    "section": "A1",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/file-build.svg",
+    "png": {
+      "16": "png/16/file-build@16.png",
+      "24": "png/24/file-build@24.png",
+      "32": "png/32/file-build@32.png",
+      "48": "png/48/file-build@48.png"
+    }
+  },
+  "edit-undo": {
+    "label": "Undo (Ctrl+Z)",
+    "set": "A",
+    "section": "A1",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/edit-undo.svg",
+    "png": {
+      "16": "png/16/edit-undo@16.png",
+      "24": "png/24/edit-undo@24.png",
+      "32": "png/32/edit-undo@32.png",
+      "48": "png/48/edit-undo@48.png"
+    }
+  },
+  "edit-redo": {
+    "label": "Redo (Ctrl+Y)",
+    "set": "A",
+    "section": "A1",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/edit-redo.svg",
+    "png": {
+      "16": "png/16/edit-redo@16.png",
+      "24": "png/24/edit-redo@24.png",
+      "32": "png/32/edit-redo@32.png",
+      "48": "png/48/edit-redo@48.png"
+    }
+  },
+  "edit-delete": {
+    "label": "Delete",
+    "set": "A",
+    "section": "A1",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/edit-delete.svg",
+    "png": {
+      "16": "png/16/edit-delete@16.png",
+      "24": "png/24/edit-delete@24.png",
+      "32": "png/32/edit-delete@32.png",
+      "48": "png/48/edit-delete@48.png"
+    }
+  },
+  "view-frame": {
+    "label": "Frame selected (F)",
+    "set": "A",
+    "section": "A1",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/view-frame.svg",
+    "png": {
+      "16": "png/16/view-frame@16.png",
+      "24": "png/24/view-frame@24.png",
+      "32": "png/32/view-frame@32.png",
+      "48": "png/48/view-frame@48.png"
+    }
+  },
+  "view-2d": {
+    "label": "2D view",
+    "set": "A",
+    "section": "A1",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/view-2d.svg",
+    "png": {
+      "16": "png/16/view-2d@16.png",
+      "24": "png/24/view-2d@24.png",
+      "32": "png/32/view-2d@32.png",
+      "48": "png/48/view-2d@48.png"
+    }
+  },
+  "view-3d": {
+    "label": "3D view",
+    "set": "A",
+    "section": "A1",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/view-3d.svg",
+    "png": {
+      "16": "png/16/view-3d@16.png",
+      "24": "png/24/view-3d@24.png",
+      "32": "png/32/view-3d@32.png",
+      "48": "png/48/view-3d@48.png"
+    }
+  },
+  "view-stats": {
+    "label": "Render stats",
+    "set": "A",
+    "section": "A1",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/view-stats.svg",
+    "png": {
+      "16": "png/16/view-stats@16.png",
+      "24": "png/24/view-stats@24.png",
+      "32": "png/32/view-stats@32.png",
+      "48": "png/48/view-stats@48.png"
+    }
+  },
+  "panel-scene": {
+    "label": "Scene",
+    "set": "A",
+    "section": "A2",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/panel-scene.svg",
+    "png": {
+      "16": "png/16/panel-scene@16.png",
+      "24": "png/24/panel-scene@24.png",
+      "32": "png/32/panel-scene@32.png",
+      "48": "png/48/panel-scene@48.png"
+    }
+  },
+  "panel-inspector": {
+    "label": "Inspector",
+    "set": "A",
+    "section": "A2",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/panel-inspector.svg",
+    "png": {
+      "16": "png/16/panel-inspector@16.png",
+      "24": "png/24/panel-inspector@24.png",
+      "32": "png/32/panel-inspector@32.png",
+      "48": "png/48/panel-inspector@48.png"
+    }
+  },
+  "panel-viewport": {
+    "label": "Viewport",
+    "set": "A",
+    "section": "A2",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/panel-viewport.svg",
+    "png": {
+      "16": "png/16/panel-viewport@16.png",
+      "24": "png/24/panel-viewport@24.png",
+      "32": "png/32/panel-viewport@32.png",
+      "48": "png/48/panel-viewport@48.png"
+    }
+  },
+  "panel-content": {
+    "label": "Content Browser",
+    "set": "A",
+    "section": "A2",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/panel-content.svg",
+    "png": {
+      "16": "png/16/panel-content@16.png",
+      "24": "png/24/panel-content@24.png",
+      "32": "png/32/panel-content@32.png",
+      "48": "png/48/panel-content@48.png"
+    }
+  },
+  "panel-console": {
+    "label": "Console",
+    "set": "A",
+    "section": "A2",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/panel-console.svg",
+    "png": {
+      "16": "png/16/panel-console@16.png",
+      "24": "png/24/panel-console@24.png",
+      "32": "png/32/panel-console@32.png",
+      "48": "png/48/panel-console@48.png"
+    }
+  },
+  "panel-code": {
+    "label": "Code",
+    "set": "A",
+    "section": "A2",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/panel-code.svg",
+    "png": {
+      "16": "png/16/panel-code@16.png",
+      "24": "png/24/panel-code@24.png",
+      "32": "png/32/panel-code@32.png",
+      "48": "png/48/panel-code@48.png"
+    }
+  },
+  "panel-animation": {
+    "label": "Animation",
+    "set": "A",
+    "section": "A2",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/panel-animation.svg",
+    "png": {
+      "16": "png/16/panel-animation@16.png",
+      "24": "png/24/panel-animation@24.png",
+      "32": "png/32/panel-animation@32.png",
+      "48": "png/48/panel-animation@48.png"
+    }
+  },
+  "panel-timeline": {
+    "label": "Timeline",
+    "set": "A",
+    "section": "A2",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/panel-timeline.svg",
+    "png": {
+      "16": "png/16/panel-timeline@16.png",
+      "24": "png/24/panel-timeline@24.png",
+      "32": "png/32/panel-timeline@32.png",
+      "48": "png/48/panel-timeline@48.png"
+    }
+  },
+  "panel-effects": {
+    "label": "Effects",
+    "set": "A",
+    "section": "A2",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/panel-effects.svg",
+    "png": {
+      "16": "png/16/panel-effects@16.png",
+      "24": "png/24/panel-effects@24.png",
+      "32": "png/32/panel-effects@32.png",
+      "48": "png/48/panel-effects@48.png"
+    }
+  },
+  "panel-environment": {
+    "label": "Environments",
+    "set": "A",
+    "section": "A2",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/panel-environment.svg",
+    "png": {
+      "16": "png/16/panel-environment@16.png",
+      "24": "png/24/panel-environment@24.png",
+      "32": "png/32/panel-environment@32.png",
+      "48": "png/48/panel-environment@48.png"
+    }
+  },
+  "panel-water": {
+    "label": "Water",
+    "set": "A",
+    "section": "A2",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/panel-water.svg",
+    "png": {
+      "16": "png/16/panel-water@16.png",
+      "24": "png/24/panel-water@24.png",
+      "32": "png/32/panel-water@32.png",
+      "48": "png/48/panel-water@48.png"
+    }
+  },
+  "panel-render": {
+    "label": "Render",
+    "set": "A",
+    "section": "A2",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/panel-render.svg",
+    "png": {
+      "16": "png/16/panel-render@16.png",
+      "24": "png/24/panel-render@24.png",
+      "32": "png/32/panel-render@32.png",
+      "48": "png/48/panel-render@48.png"
+    }
+  },
+  "panel-tilemap": {
+    "label": "Tilemaps",
+    "set": "A",
+    "section": "A2",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/panel-tilemap.svg",
+    "png": {
+      "16": "png/16/panel-tilemap@16.png",
+      "24": "png/24/panel-tilemap@24.png",
+      "32": "png/32/panel-tilemap@32.png",
+      "48": "png/48/panel-tilemap@48.png"
+    }
+  },
+  "panel-ui": {
+    "label": "UI",
+    "set": "A",
+    "section": "A2",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/panel-ui.svg",
+    "png": {
+      "16": "png/16/panel-ui@16.png",
+      "24": "png/24/panel-ui@24.png",
+      "32": "png/32/panel-ui@32.png",
+      "48": "png/48/panel-ui@48.png"
+    }
+  },
+  "panel-graph": {
+    "label": "Procedural graph",
+    "set": "A",
+    "section": "A2",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/panel-graph.svg",
+    "png": {
+      "16": "png/16/panel-graph@16.png",
+      "24": "png/24/panel-graph@24.png",
+      "32": "png/32/panel-graph@32.png",
+      "48": "png/48/panel-graph@48.png"
+    }
+  },
+  "panel-material": {
+    "label": "Material",
+    "set": "A",
+    "section": "A2",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/panel-material.svg",
+    "png": {
+      "16": "png/16/panel-material@16.png",
+      "24": "png/24/panel-material@24.png",
+      "32": "png/32/panel-material@32.png",
+      "48": "png/48/panel-material@48.png"
+    }
+  },
+  "panel-texture": {
+    "label": "Texture",
+    "set": "A",
+    "section": "A2",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/panel-texture.svg",
+    "png": {
+      "16": "png/16/panel-texture@16.png",
+      "24": "png/24/panel-texture@24.png",
+      "32": "png/32/panel-texture@32.png",
+      "48": "png/48/panel-texture@48.png"
+    }
+  },
+  "panel-sprite": {
+    "label": "Sprite",
+    "set": "A",
+    "section": "A2",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/panel-sprite.svg",
+    "png": {
+      "16": "png/16/panel-sprite@16.png",
+      "24": "png/24/panel-sprite@24.png",
+      "32": "png/32/panel-sprite@32.png",
+      "48": "png/48/panel-sprite@48.png"
+    }
+  },
+  "create-add": {
+    "label": "The Create button itself",
+    "set": "A",
+    "section": "A3",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/create-add.svg",
+    "png": {
+      "16": "png/16/create-add@16.png",
+      "24": "png/24/create-add@24.png",
+      "32": "png/32/create-add@32.png",
+      "48": "png/48/create-add@48.png"
+    }
+  },
+  "create-empty": {
+    "label": "An empty entity",
+    "set": "A",
+    "section": "A3",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/create-empty.svg",
+    "png": {
+      "16": "png/16/create-empty@16.png",
+      "24": "png/24/create-empty@24.png",
+      "32": "png/32/create-empty@32.png",
+      "48": "png/48/create-empty@48.png"
+    }
+  },
+  "create-box": {
+    "label": "Box shape",
+    "set": "A",
+    "section": "A3",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/create-box.svg",
+    "png": {
+      "16": "png/16/create-box@16.png",
+      "24": "png/24/create-box@24.png",
+      "32": "png/32/create-box@32.png",
+      "48": "png/48/create-box@48.png"
+    }
+  },
+  "create-sphere": {
+    "label": "Sphere shape",
+    "set": "A",
+    "section": "A3",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/create-sphere.svg",
+    "png": {
+      "16": "png/16/create-sphere@16.png",
+      "24": "png/24/create-sphere@24.png",
+      "32": "png/32/create-sphere@32.png",
+      "48": "png/48/create-sphere@48.png"
+    }
+  },
+  "create-capsule": {
+    "label": "Capsule shape",
+    "set": "A",
+    "section": "A3",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/create-capsule.svg",
+    "png": {
+      "16": "png/16/create-capsule@16.png",
+      "24": "png/24/create-capsule@24.png",
+      "32": "png/32/create-capsule@32.png",
+      "48": "png/48/create-capsule@48.png"
+    }
+  },
+  "create-plane": {
+    "label": "Plane (a floor)",
+    "set": "A",
+    "section": "A3",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/create-plane.svg",
+    "png": {
+      "16": "png/16/create-plane@16.png",
+      "24": "png/24/create-plane@24.png",
+      "32": "png/32/create-plane@32.png",
+      "48": "png/48/create-plane@48.png"
+    }
+  },
+  "create-brush": {
+    "label": "CSG brush (blocks you carve)",
+    "set": "A",
+    "section": "A3",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/create-brush.svg",
+    "png": {
+      "16": "png/16/create-brush@16.png",
+      "24": "png/24/create-brush@24.png",
+      "32": "png/32/create-brush@32.png",
+      "48": "png/48/create-brush@48.png"
+    }
+  },
+  "create-camera": {
+    "label": "Camera",
+    "set": "A",
+    "section": "A3",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/create-camera.svg",
+    "png": {
+      "16": "png/16/create-camera@16.png",
+      "24": "png/24/create-camera@24.png",
+      "32": "png/32/create-camera@32.png",
+      "48": "png/48/create-camera@48.png"
+    }
+  },
+  "create-light-point": {
+    "label": "Point light",
+    "set": "A",
+    "section": "A3",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/create-light-point.svg",
+    "png": {
+      "16": "png/16/create-light-point@16.png",
+      "24": "png/24/create-light-point@24.png",
+      "32": "png/32/create-light-point@32.png",
+      "48": "png/48/create-light-point@48.png"
+    }
+  },
+  "create-light-spot": {
+    "label": "Spot light",
+    "set": "A",
+    "section": "A3",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/create-light-spot.svg",
+    "png": {
+      "16": "png/16/create-light-spot@16.png",
+      "24": "png/24/create-light-spot@24.png",
+      "32": "png/32/create-light-spot@32.png",
+      "48": "png/48/create-light-spot@48.png"
+    }
+  },
+  "create-sun": {
+    "label": "Sun",
+    "set": "A",
+    "section": "A3",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/create-sun.svg",
+    "png": {
+      "16": "png/16/create-sun@16.png",
+      "24": "png/24/create-sun@24.png",
+      "32": "png/32/create-sun@32.png",
+      "48": "png/48/create-sun@48.png"
+    }
+  },
+  "create-player-first": {
+    "label": "Player (first person)",
+    "set": "A",
+    "section": "A3",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/create-player-first.svg",
+    "png": {
+      "16": "png/16/create-player-first@16.png",
+      "24": "png/24/create-player-first@24.png",
+      "32": "png/32/create-player-first@32.png",
+      "48": "png/48/create-player-first@48.png"
+    }
+  },
+  "create-player-third": {
+    "label": "Player (third person)",
+    "set": "A",
+    "section": "A3",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/create-player-third.svg",
+    "png": {
+      "16": "png/16/create-player-third@16.png",
+      "24": "png/24/create-player-third@24.png",
+      "32": "png/32/create-player-third@32.png",
+      "48": "png/48/create-player-third@48.png"
+    }
+  },
+  "create-terrain": {
+    "label": "Terrain",
+    "set": "A",
+    "section": "A3",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/create-terrain.svg",
+    "png": {
+      "16": "png/16/create-terrain@16.png",
+      "24": "png/24/create-terrain@24.png",
+      "32": "png/32/create-terrain@32.png",
+      "48": "png/48/create-terrain@48.png"
+    }
+  },
+  "create-water": {
+    "label": "Water",
+    "set": "A",
+    "section": "A3",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/create-water.svg",
+    "png": {
+      "16": "png/16/create-water@16.png",
+      "24": "png/24/create-water@24.png",
+      "32": "png/32/create-water@32.png",
+      "48": "png/48/create-water@48.png"
+    }
+  },
+  "create-scatter": {
+    "label": "Scatter (trees, rocks)",
+    "set": "A",
+    "section": "A3",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/create-scatter.svg",
+    "png": {
+      "16": "png/16/create-scatter@16.png",
+      "24": "png/24/create-scatter@24.png",
+      "32": "png/32/create-scatter@32.png",
+      "48": "png/48/create-scatter@48.png"
+    }
+  },
+  "create-weather": {
+    "label": "Weather zone",
+    "set": "A",
+    "section": "A3",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/create-weather.svg",
+    "png": {
+      "16": "png/16/create-weather@16.png",
+      "24": "png/24/create-weather@24.png",
+      "32": "png/32/create-weather@32.png",
+      "48": "png/48/create-weather@48.png"
+    }
+  },
+  "create-emitter": {
+    "label": "Particle emitter",
+    "set": "A",
+    "section": "A3",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/create-emitter.svg",
+    "png": {
+      "16": "png/16/create-emitter@16.png",
+      "24": "png/24/create-emitter@24.png",
+      "32": "png/32/create-emitter@32.png",
+      "48": "png/48/create-emitter@48.png"
+    }
+  },
+  "create-sound": {
+    "label": "Sound source",
+    "set": "A",
+    "section": "A3",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/create-sound.svg",
+    "png": {
+      "16": "png/16/create-sound@16.png",
+      "24": "png/24/create-sound@24.png",
+      "32": "png/32/create-sound@32.png",
+      "48": "png/48/create-sound@48.png"
+    }
+  },
+  "create-sprite": {
+    "label": "Sprite (2D)",
+    "set": "A",
+    "section": "A3",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/create-sprite.svg",
+    "png": {
+      "16": "png/16/create-sprite@16.png",
+      "24": "png/24/create-sprite@24.png",
+      "32": "png/32/create-sprite@32.png",
+      "48": "png/48/create-sprite@48.png"
+    }
+  },
+  "create-tilemap": {
+    "label": "Tilemap (2D)",
+    "set": "A",
+    "section": "A3",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/create-tilemap.svg",
+    "png": {
+      "16": "png/16/create-tilemap@16.png",
+      "24": "png/24/create-tilemap@24.png",
+      "32": "png/32/create-tilemap@32.png",
+      "48": "png/48/create-tilemap@48.png"
+    }
+  },
+  "create-spawn": {
+    "label": "Spawn point",
+    "set": "A",
+    "section": "A3",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/create-spawn.svg",
+    "png": {
+      "16": "png/16/create-spawn@16.png",
+      "24": "png/24/create-spawn@24.png",
+      "32": "png/32/create-spawn@32.png",
+      "48": "png/48/create-spawn@48.png"
+    }
+  },
+  "comp-transform": {
+    "label": "Transform",
+    "set": "A",
+    "section": "A4",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/comp-transform.svg",
+    "png": {
+      "16": "png/16/comp-transform@16.png",
+      "24": "png/24/comp-transform@24.png",
+      "32": "png/32/comp-transform@32.png",
+      "48": "png/48/comp-transform@48.png"
+    }
+  },
+  "comp-model": {
+    "label": "Model",
+    "set": "A",
+    "section": "A4",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/comp-model.svg",
+    "png": {
+      "16": "png/16/comp-model@16.png",
+      "24": "png/24/comp-model@24.png",
+      "32": "png/32/comp-model@32.png",
+      "48": "png/48/comp-model@48.png"
+    }
+  },
+  "comp-primitive": {
+    "label": "Shape",
+    "set": "A",
+    "section": "A4",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/comp-primitive.svg",
+    "png": {
+      "16": "png/16/comp-primitive@16.png",
+      "24": "png/24/comp-primitive@24.png",
+      "32": "png/32/comp-primitive@32.png",
+      "48": "png/48/comp-primitive@48.png"
+    }
+  },
+  "comp-rigidbody": {
+    "label": "Rigidbody (physics)",
+    "set": "A",
+    "section": "A4",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/comp-rigidbody.svg",
+    "png": {
+      "16": "png/16/comp-rigidbody@16.png",
+      "24": "png/24/comp-rigidbody@24.png",
+      "32": "png/32/comp-rigidbody@32.png",
+      "48": "png/48/comp-rigidbody@48.png"
+    }
+  },
+  "comp-collider": {
+    "label": "Collider",
+    "set": "A",
+    "section": "A4",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/comp-collider.svg",
+    "png": {
+      "16": "png/16/comp-collider@16.png",
+      "24": "png/24/comp-collider@24.png",
+      "32": "png/32/comp-collider@32.png",
+      "48": "png/48/comp-collider@48.png"
+    }
+  },
+  "comp-character": {
+    "label": "Character controller",
+    "set": "A",
+    "section": "A4",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/comp-character.svg",
+    "png": {
+      "16": "png/16/comp-character@16.png",
+      "24": "png/24/comp-character@24.png",
+      "32": "png/32/comp-character@32.png",
+      "48": "png/48/comp-character@48.png"
+    }
+  },
+  "comp-script-lua": {
+    "label": "Lua script",
+    "set": "A",
+    "section": "A4",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/comp-script-lua.svg",
+    "png": {
+      "16": "png/16/comp-script-lua@16.png",
+      "24": "png/24/comp-script-lua@24.png",
+      "32": "png/32/comp-script-lua@32.png",
+      "48": "png/48/comp-script-lua@48.png"
+    }
+  },
+  "comp-script-csharp": {
+    "label": "C# script",
+    "set": "A",
+    "section": "A4",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/comp-script-csharp.svg",
+    "png": {
+      "16": "png/16/comp-script-csharp@16.png",
+      "24": "png/24/comp-script-csharp@24.png",
+      "32": "png/32/comp-script-csharp@32.png",
+      "48": "png/48/comp-script-csharp@48.png"
+    }
+  },
+  "comp-light": {
+    "label": "Light",
+    "set": "A",
+    "section": "A4",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/comp-light.svg",
+    "png": {
+      "16": "png/16/comp-light@16.png",
+      "24": "png/24/comp-light@24.png",
+      "32": "png/32/comp-light@32.png",
+      "48": "png/48/comp-light@48.png"
+    }
+  },
+  "comp-camera": {
+    "label": "Camera",
+    "set": "A",
+    "section": "A4",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/comp-camera.svg",
+    "png": {
+      "16": "png/16/comp-camera@16.png",
+      "24": "png/24/comp-camera@24.png",
+      "32": "png/32/comp-camera@32.png",
+      "48": "png/48/comp-camera@48.png"
+    }
+  },
+  "comp-audio-source": {
+    "label": "Audio source",
+    "set": "A",
+    "section": "A4",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/comp-audio-source.svg",
+    "png": {
+      "16": "png/16/comp-audio-source@16.png",
+      "24": "png/24/comp-audio-source@24.png",
+      "32": "png/32/comp-audio-source@32.png",
+      "48": "png/48/comp-audio-source@48.png"
+    }
+  },
+  "comp-audio-listener": {
+    "label": "Audio listener",
+    "set": "A",
+    "section": "A4",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/comp-audio-listener.svg",
+    "png": {
+      "16": "png/16/comp-audio-listener@16.png",
+      "24": "png/24/comp-audio-listener@24.png",
+      "32": "png/32/comp-audio-listener@32.png",
+      "48": "png/48/comp-audio-listener@48.png"
+    }
+  },
+  "comp-animator": {
+    "label": "Animator",
+    "set": "A",
+    "section": "A4",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/comp-animator.svg",
+    "png": {
+      "16": "png/16/comp-animator@16.png",
+      "24": "png/24/comp-animator@24.png",
+      "32": "png/32/comp-animator@32.png",
+      "48": "png/48/comp-animator@48.png"
+    }
+  },
+  "comp-sprite": {
+    "label": "Sprite",
+    "set": "A",
+    "section": "A4",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/comp-sprite.svg",
+    "png": {
+      "16": "png/16/comp-sprite@16.png",
+      "24": "png/24/comp-sprite@24.png",
+      "32": "png/32/comp-sprite@32.png",
+      "48": "png/48/comp-sprite@48.png"
+    }
+  },
+  "comp-emitter": {
+    "label": "Particle emitter",
+    "set": "A",
+    "section": "A4",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/comp-emitter.svg",
+    "png": {
+      "16": "png/16/comp-emitter@16.png",
+      "24": "png/24/comp-emitter@24.png",
+      "32": "png/32/comp-emitter@32.png",
+      "48": "png/48/comp-emitter@48.png"
+    }
+  },
+  "comp-ui-document": {
+    "label": "UI document",
+    "set": "A",
+    "section": "A4",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/comp-ui-document.svg",
+    "png": {
+      "16": "png/16/comp-ui-document@16.png",
+      "24": "png/24/comp-ui-document@24.png",
+      "32": "png/32/comp-ui-document@32.png",
+      "48": "png/48/comp-ui-document@48.png"
+    }
+  },
+  "comp-marker": {
+    "label": "Marker",
+    "set": "A",
+    "section": "A4",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/comp-marker.svg",
+    "png": {
+      "16": "png/16/comp-marker@16.png",
+      "24": "png/24/comp-marker@24.png",
+      "32": "png/32/comp-marker@32.png",
+      "48": "png/48/comp-marker@48.png"
+    }
+  },
+  "comp-persist": {
+    "label": "Saved with the game",
+    "set": "A",
+    "section": "A4",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/comp-persist.svg",
+    "png": {
+      "16": "png/16/comp-persist@16.png",
+      "24": "png/24/comp-persist@24.png",
+      "32": "png/32/comp-persist@32.png",
+      "48": "png/48/comp-persist@48.png"
+    }
+  },
+  "asset-folder": {
+    "label": "Folder",
+    "set": "A",
+    "section": "A5",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/asset-folder.svg",
+    "png": {
+      "16": "png/16/asset-folder@16.png",
+      "24": "png/24/asset-folder@24.png",
+      "32": "png/32/asset-folder@32.png",
+      "48": "png/48/asset-folder@48.png"
+    }
+  },
+  "asset-scene": {
+    "label": "Scene (`.noorscene`)",
+    "set": "A",
+    "section": "A5",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/asset-scene.svg",
+    "png": {
+      "16": "png/16/asset-scene@16.png",
+      "24": "png/24/asset-scene@24.png",
+      "32": "png/32/asset-scene@32.png",
+      "48": "png/48/asset-scene@48.png"
+    }
+  },
+  "asset-prefab": {
+    "label": "Prefab (`.noorprefab`)",
+    "set": "A",
+    "section": "A5",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/asset-prefab.svg",
+    "png": {
+      "16": "png/16/asset-prefab@16.png",
+      "24": "png/24/asset-prefab@24.png",
+      "32": "png/32/asset-prefab@32.png",
+      "48": "png/48/asset-prefab@48.png"
+    }
+  },
+  "asset-model": {
+    "label": "Model (`.glb`, `.fbx`)",
+    "set": "A",
+    "section": "A5",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/asset-model.svg",
+    "png": {
+      "16": "png/16/asset-model@16.png",
+      "24": "png/24/asset-model@24.png",
+      "32": "png/32/asset-model@32.png",
+      "48": "png/48/asset-model@48.png"
+    }
+  },
+  "asset-texture": {
+    "label": "Texture (`.png`, `.jpg`)",
+    "set": "A",
+    "section": "A5",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/asset-texture.svg",
+    "png": {
+      "16": "png/16/asset-texture@16.png",
+      "24": "png/24/asset-texture@24.png",
+      "32": "png/32/asset-texture@32.png",
+      "48": "png/48/asset-texture@48.png"
+    }
+  },
+  "asset-material": {
+    "label": "Material (`.noormat`)",
+    "set": "A",
+    "section": "A5",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/asset-material.svg",
+    "png": {
+      "16": "png/16/asset-material@16.png",
+      "24": "png/24/asset-material@24.png",
+      "32": "png/32/asset-material@32.png",
+      "48": "png/48/asset-material@48.png"
+    }
+  },
+  "asset-lua": {
+    "label": "Lua script (`.luau`)",
+    "set": "A",
+    "section": "A5",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/asset-lua.svg",
+    "png": {
+      "16": "png/16/asset-lua@16.png",
+      "24": "png/24/asset-lua@24.png",
+      "32": "png/32/asset-lua@32.png",
+      "48": "png/48/asset-lua@48.png"
+    }
+  },
+  "asset-csharp": {
+    "label": "C# script (`.cs`)",
+    "set": "A",
+    "section": "A5",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/asset-csharp.svg",
+    "png": {
+      "16": "png/16/asset-csharp@16.png",
+      "24": "png/24/asset-csharp@24.png",
+      "32": "png/32/asset-csharp@32.png",
+      "48": "png/48/asset-csharp@48.png"
+    }
+  },
+  "asset-audio": {
+    "label": "Sound (`.wav`, `.ogg`, `.mp3`)",
+    "set": "A",
+    "section": "A5",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/asset-audio.svg",
+    "png": {
+      "16": "png/16/asset-audio@16.png",
+      "24": "png/24/asset-audio@24.png",
+      "32": "png/32/asset-audio@32.png",
+      "48": "png/48/asset-audio@48.png"
+    }
+  },
+  "asset-animation": {
+    "label": "Animation controller (`.nooranim`)",
+    "set": "A",
+    "section": "A5",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/asset-animation.svg",
+    "png": {
+      "16": "png/16/asset-animation@16.png",
+      "24": "png/24/asset-animation@24.png",
+      "32": "png/32/asset-animation@32.png",
+      "48": "png/48/asset-animation@48.png"
+    }
+  },
+  "asset-sprite": {
+    "label": "Sprite sheet",
+    "set": "A",
+    "section": "A5",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/asset-sprite.svg",
+    "png": {
+      "16": "png/16/asset-sprite@16.png",
+      "24": "png/24/asset-sprite@24.png",
+      "32": "png/32/asset-sprite@32.png",
+      "48": "png/48/asset-sprite@48.png"
+    }
+  },
+  "asset-tileset": {
+    "label": "Tileset",
+    "set": "A",
+    "section": "A5",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/asset-tileset.svg",
+    "png": {
+      "16": "png/16/asset-tileset@16.png",
+      "24": "png/24/asset-tileset@24.png",
+      "32": "png/32/asset-tileset@32.png",
+      "48": "png/48/asset-tileset@48.png"
+    }
+  },
+  "asset-ui": {
+    "label": "UI page (`.noorui`)",
+    "set": "A",
+    "section": "A5",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/asset-ui.svg",
+    "png": {
+      "16": "png/16/asset-ui@16.png",
+      "24": "png/24/asset-ui@24.png",
+      "32": "png/32/asset-ui@32.png",
+      "48": "png/48/asset-ui@48.png"
+    }
+  },
+  "asset-environment": {
+    "label": "Environment / sky (`.noorenv`, `.hdr`)",
+    "set": "A",
+    "section": "A5",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/asset-environment.svg",
+    "png": {
+      "16": "png/16/asset-environment@16.png",
+      "24": "png/24/asset-environment@24.png",
+      "32": "png/32/asset-environment@32.png",
+      "48": "png/48/asset-environment@48.png"
+    }
+  },
+  "asset-graph": {
+    "label": "Procedural graph (`.noorgraph`)",
+    "set": "A",
+    "section": "A5",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/asset-graph.svg",
+    "png": {
+      "16": "png/16/asset-graph@16.png",
+      "24": "png/24/asset-graph@24.png",
+      "32": "png/32/asset-graph@32.png",
+      "48": "png/48/asset-graph@48.png"
+    }
+  },
+  "asset-effect": {
+    "label": "Particle effect (`.noorfx`)",
+    "set": "A",
+    "section": "A5",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/asset-effect.svg",
+    "png": {
+      "16": "png/16/asset-effect@16.png",
+      "24": "png/24/asset-effect@24.png",
+      "32": "png/32/asset-effect@32.png",
+      "48": "png/48/asset-effect@48.png"
+    }
+  },
+  "asset-timeline": {
+    "label": "Timeline (`.noortimeline`)",
+    "set": "A",
+    "section": "A5",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/asset-timeline.svg",
+    "png": {
+      "16": "png/16/asset-timeline@16.png",
+      "24": "png/24/asset-timeline@24.png",
+      "32": "png/32/asset-timeline@32.png",
+      "48": "png/48/asset-timeline@48.png"
+    }
+  },
+  "asset-water": {
+    "label": "Water look (`.noorwater`)",
+    "set": "A",
+    "section": "A5",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/asset-water.svg",
+    "png": {
+      "16": "png/16/asset-water@16.png",
+      "24": "png/24/asset-water@24.png",
+      "32": "png/32/asset-water@32.png",
+      "48": "png/48/asset-water@48.png"
+    }
+  },
+  "asset-unknown": {
+    "label": "Anything else",
+    "set": "A",
+    "section": "A5",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/asset-unknown.svg",
+    "png": {
+      "16": "png/16/asset-unknown@16.png",
+      "24": "png/24/asset-unknown@24.png",
+      "32": "png/32/asset-unknown@32.png",
+      "48": "png/48/asset-unknown@48.png"
+    }
+  },
+  "asset-missing": {
+    "label": "A file that's gone or broken",
+    "set": "A",
+    "section": "A5",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/asset-missing.svg",
+    "png": {
+      "16": "png/16/asset-missing@16.png",
+      "24": "png/24/asset-missing@24.png",
+      "32": "png/32/asset-missing@32.png",
+      "48": "png/48/asset-missing@48.png"
+    }
+  },
+  "status-info": {
+    "label": "Information",
+    "set": "A",
+    "section": "A6",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/status-info.svg",
+    "png": {
+      "12": "png/12/status-info@12.png",
+      "16": "png/16/status-info@16.png",
+      "24": "png/24/status-info@24.png",
+      "32": "png/32/status-info@32.png",
+      "48": "png/48/status-info@48.png"
+    }
+  },
+  "status-warning": {
+    "label": "Warning",
+    "set": "A",
+    "section": "A6",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/status-warning.svg",
+    "png": {
+      "12": "png/12/status-warning@12.png",
+      "16": "png/16/status-warning@16.png",
+      "24": "png/24/status-warning@24.png",
+      "32": "png/32/status-warning@32.png",
+      "48": "png/48/status-warning@48.png"
+    }
+  },
+  "status-error": {
+    "label": "Error",
+    "set": "A",
+    "section": "A6",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/status-error.svg",
+    "png": {
+      "12": "png/12/status-error@12.png",
+      "16": "png/16/status-error@16.png",
+      "24": "png/24/status-error@24.png",
+      "32": "png/32/status-error@32.png",
+      "48": "png/48/status-error@48.png"
+    }
+  },
+  "status-ok": {
+    "label": "All good",
+    "set": "A",
+    "section": "A6",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/status-ok.svg",
+    "png": {
+      "12": "png/12/status-ok@12.png",
+      "16": "png/16/status-ok@16.png",
+      "24": "png/24/status-ok@24.png",
+      "32": "png/32/status-ok@32.png",
+      "48": "png/48/status-ok@48.png"
+    }
+  },
+  "status-busy": {
+    "label": "Working (cooking, building)",
+    "set": "A",
+    "section": "A6",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/status-busy.svg",
+    "png": {
+      "12": "png/12/status-busy@12.png",
+      "16": "png/16/status-busy@16.png",
+      "24": "png/24/status-busy@24.png",
+      "32": "png/32/status-busy@32.png",
+      "48": "png/48/status-busy@48.png"
+    }
+  },
+  "mark-visible": {
+    "label": "Shown or hidden in the viewport",
+    "set": "A",
+    "section": "A6",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/mark-visible.svg",
+    "png": {
+      "12": "png/12/mark-visible@12.png",
+      "16": "png/16/mark-visible@16.png",
+      "24": "png/24/mark-visible@24.png",
+      "32": "png/32/mark-visible@32.png",
+      "48": "png/48/mark-visible@48.png"
+    }
+  },
+  "mark-hidden": {
+    "label": "Shown or hidden in the viewport",
+    "set": "A",
+    "section": "A6",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/mark-hidden.svg",
+    "png": {
+      "12": "png/12/mark-hidden@12.png",
+      "16": "png/16/mark-hidden@16.png",
+      "24": "png/24/mark-hidden@24.png",
+      "32": "png/32/mark-hidden@32.png",
+      "48": "png/48/mark-hidden@48.png"
+    }
+  },
+  "mark-prefab-link": {
+    "label": "Part of a prefab",
+    "set": "A",
+    "section": "A6",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/mark-prefab-link.svg",
+    "png": {
+      "12": "png/12/mark-prefab-link@12.png",
+      "16": "png/16/mark-prefab-link@16.png",
+      "24": "png/24/mark-prefab-link@24.png",
+      "32": "png/32/mark-prefab-link@32.png",
+      "48": "png/48/mark-prefab-link@48.png"
+    }
+  },
+  "mark-modified": {
+    "label": "Changed from the prefab or not saved",
+    "set": "A",
+    "section": "A6",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/mark-modified.svg",
+    "png": {
+      "12": "png/12/mark-modified@12.png",
+      "16": "png/16/mark-modified@16.png",
+      "24": "png/24/mark-modified@24.png",
+      "32": "png/32/mark-modified@32.png",
+      "48": "png/48/mark-modified@48.png"
+    }
+  },
+  "ui-close": {
+    "label": "close",
+    "set": "A",
+    "section": "A6",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/ui-close.svg",
+    "png": {
+      "12": "png/12/ui-close@12.png",
+      "16": "png/16/ui-close@16.png",
+      "24": "png/24/ui-close@24.png",
+      "32": "png/32/ui-close@32.png",
+      "48": "png/48/ui-close@48.png"
+    }
+  },
+  "ui-dropdown": {
+    "label": "dropdown",
+    "set": "A",
+    "section": "A6",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/ui-dropdown.svg",
+    "png": {
+      "12": "png/12/ui-dropdown@12.png",
+      "16": "png/16/ui-dropdown@16.png",
+      "24": "png/24/ui-dropdown@24.png",
+      "32": "png/32/ui-dropdown@32.png",
+      "48": "png/48/ui-dropdown@48.png"
+    }
+  },
+  "ui-reset": {
+    "label": "reset",
+    "set": "A",
+    "section": "A6",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/ui-reset.svg",
+    "png": {
+      "12": "png/12/ui-reset@12.png",
+      "16": "png/16/ui-reset@16.png",
+      "24": "png/24/ui-reset@24.png",
+      "32": "png/32/ui-reset@32.png",
+      "48": "png/48/ui-reset@48.png"
+    }
+  },
+  "ui-first": {
+    "label": "first",
+    "set": "A",
+    "section": "A6",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/ui-first.svg",
+    "png": {
+      "12": "png/12/ui-first@12.png",
+      "16": "png/16/ui-first@16.png",
+      "24": "png/24/ui-first@24.png",
+      "32": "png/32/ui-first@32.png",
+      "48": "png/48/ui-first@48.png"
+    }
+  },
+  "ui-play-small": {
+    "label": "play small",
+    "set": "A",
+    "section": "A6",
+    "status": "core",
+    "stroke_width": 1.5,
+    "svg": "svg/ui-play-small.svg",
+    "png": {
+      "12": "png/12/ui-play-small@12.png",
+      "16": "png/16/ui-play-small@16.png",
+      "24": "png/24/ui-play-small@24.png",
+      "32": "png/32/ui-play-small@32.png",
+      "48": "png/48/ui-play-small@48.png"
+    }
+  },
+  "app-editor": {
+    "label": "NoorEditor (taskbar, desktop)",
+    "set": "C",
+    "section": "C",
+    "status": "core",
+    "stroke_width": null,
+    "svg": "app/svg/app-editor.svg",
+    "png": {
+      "16": "app/png/16/app-editor@16.png",
+      "24": "app/png/24/app-editor@24.png",
+      "32": "app/png/32/app-editor@32.png",
+      "48": "app/png/48/app-editor@48.png",
+      "64": "app/png/64/app-editor@64.png",
+      "128": "app/png/128/app-editor@128.png",
+      "256": "app/png/256/app-editor@256.png"
+    }
+  },
+  "app-player": {
+    "label": "noor_player and built games' default icon",
+    "set": "C",
+    "section": "C",
+    "status": "core",
+    "stroke_width": null,
+    "svg": "app/svg/app-player.svg",
+    "png": {
+      "16": "app/png/16/app-player@16.png",
+      "24": "app/png/24/app-player@24.png",
+      "32": "app/png/32/app-player@32.png",
+      "48": "app/png/48/app-player@48.png",
+      "64": "app/png/64/app-player@64.png",
+      "128": "app/png/128/app-player@128.png",
+      "256": "app/png/256/app-player@256.png"
+    }
+  },
+  "file-project": {
+    "label": "`.noorproj` (a project)",
+    "set": "C",
+    "section": "C",
+    "status": "core",
+    "stroke_width": null,
+    "svg": "app/svg/file-project.svg",
+    "png": {
+      "16": "app/png/16/file-project@16.png",
+      "24": "app/png/24/file-project@24.png",
+      "32": "app/png/32/file-project@32.png",
+      "48": "app/png/48/file-project@48.png",
+      "64": "app/png/64/file-project@64.png",
+      "128": "app/png/128/file-project@128.png",
+      "256": "app/png/256/file-project@256.png"
+    }
+  },
+  "file-scene": {
+    "label": "`.noorscene`",
+    "set": "C",
+    "section": "C",
+    "status": "planned",
+    "stroke_width": null,
+    "svg": "app/svg/file-scene.svg",
+    "png": {
+      "16": "app/png/16/file-scene@16.png",
+      "24": "app/png/24/file-scene@24.png",
+      "32": "app/png/32/file-scene@32.png",
+      "48": "app/png/48/file-scene@48.png",
+      "64": "app/png/64/file-scene@64.png",
+      "128": "app/png/128/file-scene@128.png",
+      "256": "app/png/256/file-scene@256.png"
+    }
+  },
+  "file-prefab": {
+    "label": "`.noorprefab`",
+    "set": "C",
+    "section": "C",
+    "status": "future",
+    "stroke_width": null,
+    "svg": "app/svg/file-prefab.svg",
+    "png": {
+      "16": "app/png/16/file-prefab@16.png",
+      "24": "app/png/24/file-prefab@24.png",
+      "32": "app/png/32/file-prefab@32.png",
+      "48": "app/png/48/file-prefab@48.png",
+      "64": "app/png/64/file-prefab@64.png",
+      "128": "app/png/128/file-prefab@128.png",
+      "256": "app/png/256/file-prefab@256.png"
+    }
+  },
+  "play-pause": {
+    "label": "Pause",
+    "set": "A",
+    "section": "A1",
+    "status": "planned",
+    "stroke_width": 1.5,
+    "svg": "svg/play-pause.svg",
+    "png": {
+      "16": "png/16/play-pause@16.png",
+      "24": "png/24/play-pause@24.png",
+      "32": "png/32/play-pause@32.png",
+      "48": "png/48/play-pause@48.png"
+    }
+  },
+  "play-step": {
+    "label": "Step one frame",
+    "set": "A",
+    "section": "A1",
+    "status": "planned",
+    "stroke_width": 1.5,
+    "svg": "svg/play-step.svg",
+    "png": {
+      "16": "png/16/play-step@16.png",
+      "24": "png/24/play-step@24.png",
+      "32": "png/32/play-step@32.png",
+      "48": "png/48/play-step@48.png"
+    }
+  },
+  "edit-duplicate": {
+    "label": "Duplicate (Ctrl+D)",
+    "set": "A",
+    "section": "A1",
+    "status": "planned",
+    "stroke_width": 1.5,
+    "svg": "svg/edit-duplicate.svg",
+    "png": {
+      "16": "png/16/edit-duplicate@16.png",
+      "24": "png/24/edit-duplicate@24.png",
+      "32": "png/32/edit-duplicate@32.png",
+      "48": "png/48/edit-duplicate@48.png"
+    }
+  },
+  "view-grid": {
+    "label": "Grid",
+    "set": "A",
+    "section": "A1",
+    "status": "planned",
+    "stroke_width": 1.5,
+    "svg": "svg/view-grid.svg",
+    "png": {
+      "16": "png/16/view-grid@16.png",
+      "24": "png/24/view-grid@24.png",
+      "32": "png/32/view-grid@32.png",
+      "48": "png/48/view-grid@48.png"
+    }
+  },
+  "view-snap": {
+    "label": "Snap",
+    "set": "A",
+    "section": "A1",
+    "status": "planned",
+    "stroke_width": 1.5,
+    "svg": "svg/view-snap.svg",
+    "png": {
+      "16": "png/16/view-snap@16.png",
+      "24": "png/24/view-snap@24.png",
+      "32": "png/32/view-snap@32.png",
+      "48": "png/48/view-snap@48.png"
+    }
+  },
+  "view-space-local": {
+    "label": "Local axes",
+    "set": "A",
+    "section": "A1",
+    "status": "planned",
+    "stroke_width": 1.5,
+    "svg": "svg/view-space-local.svg",
+    "png": {
+      "16": "png/16/view-space-local@16.png",
+      "24": "png/24/view-space-local@24.png",
+      "32": "png/32/view-space-local@32.png",
+      "48": "png/48/view-space-local@48.png"
+    }
+  },
+  "view-space-world": {
+    "label": "World axes",
+    "set": "A",
+    "section": "A1",
+    "status": "planned",
+    "stroke_width": 1.5,
+    "svg": "svg/view-space-world.svg",
+    "png": {
+      "16": "png/16/view-space-world@16.png",
+      "24": "png/24/view-space-world@24.png",
+      "32": "png/32/view-space-world@32.png",
+      "48": "png/48/view-space-world@48.png"
+    }
+  },
+  "panel-navigation": {
+    "label": "Navigation",
+    "set": "A",
+    "section": "A2",
+    "status": "future",
+    "stroke_width": 1.5,
+    "svg": "svg/panel-navigation.svg",
+    "png": {
+      "16": "png/16/panel-navigation@16.png",
+      "24": "png/24/panel-navigation@24.png",
+      "32": "png/32/panel-navigation@32.png",
+      "48": "png/48/panel-navigation@48.png"
+    }
+  },
+  "create-trigger": {
+    "label": "Trigger (an area that notices things)",
+    "set": "A",
+    "section": "A3",
+    "status": "planned",
+    "stroke_width": 1.5,
+    "svg": "svg/create-trigger.svg",
+    "png": {
+      "16": "png/16/create-trigger@16.png",
+      "24": "png/24/create-trigger@24.png",
+      "32": "png/32/create-trigger@32.png",
+      "48": "png/48/create-trigger@48.png"
+    }
+  },
+  "create-room": {
+    "label": "Room (a scene added into the level)",
+    "set": "A",
+    "section": "A3",
+    "status": "planned",
+    "stroke_width": 1.5,
+    "svg": "svg/create-room.svg",
+    "png": {
+      "16": "png/16/create-room@16.png",
+      "24": "png/24/create-room@24.png",
+      "32": "png/32/create-room@32.png",
+      "48": "png/48/create-room@48.png"
+    }
+  },
+  "comp-keep": {
+    "label": "Kept between levels",
+    "set": "A",
+    "section": "A4",
+    "status": "planned",
+    "stroke_width": 1.5,
+    "svg": "svg/comp-keep.svg",
+    "png": {
+      "16": "png/16/comp-keep@16.png",
+      "24": "png/24/comp-keep@24.png",
+      "32": "png/32/comp-keep@32.png",
+      "48": "png/48/comp-keep@48.png"
+    }
+  },
+  "comp-nav-agent": {
+    "label": "Navigation agent",
+    "set": "A",
+    "section": "A4",
+    "status": "future",
+    "stroke_width": 1.5,
+    "svg": "svg/comp-nav-agent.svg",
+    "png": {
+      "16": "png/16/comp-nav-agent@16.png",
+      "24": "png/24/comp-nav-agent@24.png",
+      "32": "png/32/comp-nav-agent@32.png",
+      "48": "png/48/comp-nav-agent@48.png"
+    }
+  },
+  "asset-font": {
+    "label": "Font",
+    "set": "A",
+    "section": "A5",
+    "status": "planned",
+    "stroke_width": 1.5,
+    "svg": "svg/asset-font.svg",
+    "png": {
+      "16": "png/16/asset-font@16.png",
+      "24": "png/24/asset-font@24.png",
+      "32": "png/32/asset-font@32.png",
+      "48": "png/48/asset-font@48.png"
+    }
+  },
+  "mark-locked": {
+    "label": "Can or can't be edited",
+    "set": "A",
+    "section": "A6",
+    "status": "planned",
+    "stroke_width": 1.5,
+    "svg": "svg/mark-locked.svg",
+    "png": {
+      "12": "png/12/mark-locked@12.png",
+      "16": "png/16/mark-locked@16.png",
+      "24": "png/24/mark-locked@24.png",
+      "32": "png/32/mark-locked@32.png",
+      "48": "png/48/mark-locked@48.png"
+    }
+  },
+  "mark-unlocked": {
+    "label": "Can or can't be edited",
+    "set": "A",
+    "section": "A6",
+    "status": "planned",
+    "stroke_width": 1.5,
+    "svg": "svg/mark-unlocked.svg",
+    "png": {
+      "12": "png/12/mark-unlocked@12.png",
+      "16": "png/16/mark-unlocked@16.png",
+      "24": "png/24/mark-unlocked@24.png",
+      "32": "png/32/mark-unlocked@32.png",
+      "48": "png/48/mark-unlocked@48.png"
+    }
+  },
+  "mark-generated": {
+    "label": "Made by a generator, not by hand",
+    "set": "A",
+    "section": "A6",
+    "status": "planned",
+    "stroke_width": 1.5,
+    "svg": "svg/mark-generated.svg",
+    "png": {
+      "12": "png/12/mark-generated@12.png",
+      "16": "png/16/mark-generated@16.png",
+      "24": "png/24/mark-generated@24.png",
+      "32": "png/32/mark-generated@32.png",
+      "48": "png/48/mark-generated@48.png"
+    }
+  },
+  "pad-face-south": {
+    "label": "Face South",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/pad-face-south.svg",
+    "png": {
+      "16": "png/16/pad-face-south@16.png",
+      "24": "png/24/pad-face-south@24.png",
+      "32": "png/32/pad-face-south@32.png",
+      "48": "png/48/pad-face-south@48.png",
+      "64": "png/64/pad-face-south@64.png",
+      "128": "png/128/pad-face-south@128.png"
+    }
+  },
+  "pad-face-east": {
+    "label": "Face East",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/pad-face-east.svg",
+    "png": {
+      "16": "png/16/pad-face-east@16.png",
+      "24": "png/24/pad-face-east@24.png",
+      "32": "png/32/pad-face-east@32.png",
+      "48": "png/48/pad-face-east@48.png",
+      "64": "png/64/pad-face-east@64.png",
+      "128": "png/128/pad-face-east@128.png"
+    }
+  },
+  "pad-face-west": {
+    "label": "Face West",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/pad-face-west.svg",
+    "png": {
+      "16": "png/16/pad-face-west@16.png",
+      "24": "png/24/pad-face-west@24.png",
+      "32": "png/32/pad-face-west@32.png",
+      "48": "png/48/pad-face-west@48.png",
+      "64": "png/64/pad-face-west@64.png",
+      "128": "png/128/pad-face-west@128.png"
+    }
+  },
+  "pad-face-north": {
+    "label": "Face North",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/pad-face-north.svg",
+    "png": {
+      "16": "png/16/pad-face-north@16.png",
+      "24": "png/24/pad-face-north@24.png",
+      "32": "png/32/pad-face-north@32.png",
+      "48": "png/48/pad-face-north@48.png",
+      "64": "png/64/pad-face-north@64.png",
+      "128": "png/128/pad-face-north@128.png"
+    }
+  },
+  "pad-letters-a": {
+    "label": "Letters A",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/pad-letters-a.svg",
+    "png": {
+      "16": "png/16/pad-letters-a@16.png",
+      "24": "png/24/pad-letters-a@24.png",
+      "32": "png/32/pad-letters-a@32.png",
+      "48": "png/48/pad-letters-a@48.png",
+      "64": "png/64/pad-letters-a@64.png",
+      "128": "png/128/pad-letters-a@128.png"
+    }
+  },
+  "pad-letters-b": {
+    "label": "Letters B",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/pad-letters-b.svg",
+    "png": {
+      "16": "png/16/pad-letters-b@16.png",
+      "24": "png/24/pad-letters-b@24.png",
+      "32": "png/32/pad-letters-b@32.png",
+      "48": "png/48/pad-letters-b@48.png",
+      "64": "png/64/pad-letters-b@64.png",
+      "128": "png/128/pad-letters-b@128.png"
+    }
+  },
+  "pad-letters-x": {
+    "label": "Letters X",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/pad-letters-x.svg",
+    "png": {
+      "16": "png/16/pad-letters-x@16.png",
+      "24": "png/24/pad-letters-x@24.png",
+      "32": "png/32/pad-letters-x@32.png",
+      "48": "png/48/pad-letters-x@48.png",
+      "64": "png/64/pad-letters-x@64.png",
+      "128": "png/128/pad-letters-x@128.png"
+    }
+  },
+  "pad-letters-y": {
+    "label": "Letters Y",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/pad-letters-y.svg",
+    "png": {
+      "16": "png/16/pad-letters-y@16.png",
+      "24": "png/24/pad-letters-y@24.png",
+      "32": "png/32/pad-letters-y@32.png",
+      "48": "png/48/pad-letters-y@48.png",
+      "64": "png/64/pad-letters-y@64.png",
+      "128": "png/128/pad-letters-y@128.png"
+    }
+  },
+  "pad-shapes-cross": {
+    "label": "Shapes Cross",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/pad-shapes-cross.svg",
+    "png": {
+      "16": "png/16/pad-shapes-cross@16.png",
+      "24": "png/24/pad-shapes-cross@24.png",
+      "32": "png/32/pad-shapes-cross@32.png",
+      "48": "png/48/pad-shapes-cross@48.png",
+      "64": "png/64/pad-shapes-cross@64.png",
+      "128": "png/128/pad-shapes-cross@128.png"
+    }
+  },
+  "pad-shapes-circle": {
+    "label": "Shapes Circle",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/pad-shapes-circle.svg",
+    "png": {
+      "16": "png/16/pad-shapes-circle@16.png",
+      "24": "png/24/pad-shapes-circle@24.png",
+      "32": "png/32/pad-shapes-circle@32.png",
+      "48": "png/48/pad-shapes-circle@48.png",
+      "64": "png/64/pad-shapes-circle@64.png",
+      "128": "png/128/pad-shapes-circle@128.png"
+    }
+  },
+  "pad-shapes-square": {
+    "label": "Shapes Square",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/pad-shapes-square.svg",
+    "png": {
+      "16": "png/16/pad-shapes-square@16.png",
+      "24": "png/24/pad-shapes-square@24.png",
+      "32": "png/32/pad-shapes-square@32.png",
+      "48": "png/48/pad-shapes-square@48.png",
+      "64": "png/64/pad-shapes-square@64.png",
+      "128": "png/128/pad-shapes-square@128.png"
+    }
+  },
+  "pad-shapes-triangle": {
+    "label": "Shapes Triangle",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/pad-shapes-triangle.svg",
+    "png": {
+      "16": "png/16/pad-shapes-triangle@16.png",
+      "24": "png/24/pad-shapes-triangle@24.png",
+      "32": "png/32/pad-shapes-triangle@32.png",
+      "48": "png/48/pad-shapes-triangle@48.png",
+      "64": "png/64/pad-shapes-triangle@64.png",
+      "128": "png/128/pad-shapes-triangle@128.png"
+    }
+  },
+  "pad-dpad": {
+    "label": "Dpad",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/pad-dpad.svg",
+    "png": {
+      "16": "png/16/pad-dpad@16.png",
+      "24": "png/24/pad-dpad@24.png",
+      "32": "png/32/pad-dpad@32.png",
+      "48": "png/48/pad-dpad@48.png",
+      "64": "png/64/pad-dpad@64.png",
+      "128": "png/128/pad-dpad@128.png"
+    }
+  },
+  "pad-dpad-up": {
+    "label": "Dpad Up",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/pad-dpad-up.svg",
+    "png": {
+      "16": "png/16/pad-dpad-up@16.png",
+      "24": "png/24/pad-dpad-up@24.png",
+      "32": "png/32/pad-dpad-up@32.png",
+      "48": "png/48/pad-dpad-up@48.png",
+      "64": "png/64/pad-dpad-up@64.png",
+      "128": "png/128/pad-dpad-up@128.png"
+    }
+  },
+  "pad-dpad-down": {
+    "label": "Dpad Down",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/pad-dpad-down.svg",
+    "png": {
+      "16": "png/16/pad-dpad-down@16.png",
+      "24": "png/24/pad-dpad-down@24.png",
+      "32": "png/32/pad-dpad-down@32.png",
+      "48": "png/48/pad-dpad-down@48.png",
+      "64": "png/64/pad-dpad-down@64.png",
+      "128": "png/128/pad-dpad-down@128.png"
+    }
+  },
+  "pad-dpad-left": {
+    "label": "Dpad Left",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/pad-dpad-left.svg",
+    "png": {
+      "16": "png/16/pad-dpad-left@16.png",
+      "24": "png/24/pad-dpad-left@24.png",
+      "32": "png/32/pad-dpad-left@32.png",
+      "48": "png/48/pad-dpad-left@48.png",
+      "64": "png/64/pad-dpad-left@64.png",
+      "128": "png/128/pad-dpad-left@128.png"
+    }
+  },
+  "pad-dpad-right": {
+    "label": "Dpad Right",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/pad-dpad-right.svg",
+    "png": {
+      "16": "png/16/pad-dpad-right@16.png",
+      "24": "png/24/pad-dpad-right@24.png",
+      "32": "png/32/pad-dpad-right@32.png",
+      "48": "png/48/pad-dpad-right@48.png",
+      "64": "png/64/pad-dpad-right@64.png",
+      "128": "png/128/pad-dpad-right@128.png"
+    }
+  },
+  "pad-stick-left": {
+    "label": "Stick Left",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/pad-stick-left.svg",
+    "png": {
+      "16": "png/16/pad-stick-left@16.png",
+      "24": "png/24/pad-stick-left@24.png",
+      "32": "png/32/pad-stick-left@32.png",
+      "48": "png/48/pad-stick-left@48.png",
+      "64": "png/64/pad-stick-left@64.png",
+      "128": "png/128/pad-stick-left@128.png"
+    }
+  },
+  "pad-stick-right": {
+    "label": "Stick Right",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/pad-stick-right.svg",
+    "png": {
+      "16": "png/16/pad-stick-right@16.png",
+      "24": "png/24/pad-stick-right@24.png",
+      "32": "png/32/pad-stick-right@32.png",
+      "48": "png/48/pad-stick-right@48.png",
+      "64": "png/64/pad-stick-right@64.png",
+      "128": "png/128/pad-stick-right@128.png"
+    }
+  },
+  "pad-stick-press": {
+    "label": "Stick Press",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/pad-stick-press.svg",
+    "png": {
+      "16": "png/16/pad-stick-press@16.png",
+      "24": "png/24/pad-stick-press@24.png",
+      "32": "png/32/pad-stick-press@32.png",
+      "48": "png/48/pad-stick-press@48.png",
+      "64": "png/64/pad-stick-press@64.png",
+      "128": "png/128/pad-stick-press@128.png"
+    }
+  },
+  "pad-bumper-left": {
+    "label": "Bumper Left",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/pad-bumper-left.svg",
+    "png": {
+      "16": "png/16/pad-bumper-left@16.png",
+      "24": "png/24/pad-bumper-left@24.png",
+      "32": "png/32/pad-bumper-left@32.png",
+      "48": "png/48/pad-bumper-left@48.png",
+      "64": "png/64/pad-bumper-left@64.png",
+      "128": "png/128/pad-bumper-left@128.png"
+    }
+  },
+  "pad-bumper-right": {
+    "label": "Bumper Right",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/pad-bumper-right.svg",
+    "png": {
+      "16": "png/16/pad-bumper-right@16.png",
+      "24": "png/24/pad-bumper-right@24.png",
+      "32": "png/32/pad-bumper-right@32.png",
+      "48": "png/48/pad-bumper-right@48.png",
+      "64": "png/64/pad-bumper-right@64.png",
+      "128": "png/128/pad-bumper-right@128.png"
+    }
+  },
+  "pad-trigger-left": {
+    "label": "Trigger Left",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/pad-trigger-left.svg",
+    "png": {
+      "16": "png/16/pad-trigger-left@16.png",
+      "24": "png/24/pad-trigger-left@24.png",
+      "32": "png/32/pad-trigger-left@32.png",
+      "48": "png/48/pad-trigger-left@48.png",
+      "64": "png/64/pad-trigger-left@64.png",
+      "128": "png/128/pad-trigger-left@128.png"
+    }
+  },
+  "pad-trigger-right": {
+    "label": "Trigger Right",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/pad-trigger-right.svg",
+    "png": {
+      "16": "png/16/pad-trigger-right@16.png",
+      "24": "png/24/pad-trigger-right@24.png",
+      "32": "png/32/pad-trigger-right@32.png",
+      "48": "png/48/pad-trigger-right@48.png",
+      "64": "png/64/pad-trigger-right@64.png",
+      "128": "png/128/pad-trigger-right@128.png"
+    }
+  },
+  "pad-start": {
+    "label": "Start",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/pad-start.svg",
+    "png": {
+      "16": "png/16/pad-start@16.png",
+      "24": "png/24/pad-start@24.png",
+      "32": "png/32/pad-start@32.png",
+      "48": "png/48/pad-start@48.png",
+      "64": "png/64/pad-start@64.png",
+      "128": "png/128/pad-start@128.png"
+    }
+  },
+  "pad-back": {
+    "label": "Back",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/pad-back.svg",
+    "png": {
+      "16": "png/16/pad-back@16.png",
+      "24": "png/24/pad-back@24.png",
+      "32": "png/32/pad-back@32.png",
+      "48": "png/48/pad-back@48.png",
+      "64": "png/64/pad-back@64.png",
+      "128": "png/128/pad-back@128.png"
+    }
+  },
+  "key-blank": {
+    "label": "Blank",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/key-blank.svg",
+    "png": {
+      "16": "png/16/key-blank@16.png",
+      "24": "png/24/key-blank@24.png",
+      "32": "png/32/key-blank@32.png",
+      "48": "png/48/key-blank@48.png",
+      "64": "png/64/key-blank@64.png",
+      "128": "png/128/key-blank@128.png"
+    }
+  },
+  "key-space": {
+    "label": "Space",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/key-space.svg",
+    "png": {
+      "16": "png/16/key-space@16.png",
+      "24": "png/24/key-space@24.png",
+      "32": "png/32/key-space@32.png",
+      "48": "png/48/key-space@48.png",
+      "64": "png/64/key-space@64.png",
+      "128": "png/128/key-space@128.png"
+    }
+  },
+  "key-enter": {
+    "label": "Enter",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/key-enter.svg",
+    "png": {
+      "16": "png/16/key-enter@16.png",
+      "24": "png/24/key-enter@24.png",
+      "32": "png/32/key-enter@32.png",
+      "48": "png/48/key-enter@48.png",
+      "64": "png/64/key-enter@64.png",
+      "128": "png/128/key-enter@128.png"
+    }
+  },
+  "key-shift": {
+    "label": "Shift",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/key-shift.svg",
+    "png": {
+      "16": "png/16/key-shift@16.png",
+      "24": "png/24/key-shift@24.png",
+      "32": "png/32/key-shift@32.png",
+      "48": "png/48/key-shift@48.png",
+      "64": "png/64/key-shift@64.png",
+      "128": "png/128/key-shift@128.png"
+    }
+  },
+  "key-ctrl": {
+    "label": "Ctrl",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/key-ctrl.svg",
+    "png": {
+      "16": "png/16/key-ctrl@16.png",
+      "24": "png/24/key-ctrl@24.png",
+      "32": "png/32/key-ctrl@32.png",
+      "48": "png/48/key-ctrl@48.png",
+      "64": "png/64/key-ctrl@64.png",
+      "128": "png/128/key-ctrl@128.png"
+    }
+  },
+  "key-tab": {
+    "label": "Tab",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/key-tab.svg",
+    "png": {
+      "16": "png/16/key-tab@16.png",
+      "24": "png/24/key-tab@24.png",
+      "32": "png/32/key-tab@32.png",
+      "48": "png/48/key-tab@48.png",
+      "64": "png/64/key-tab@64.png",
+      "128": "png/128/key-tab@128.png"
+    }
+  },
+  "key-esc": {
+    "label": "Esc",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/key-esc.svg",
+    "png": {
+      "16": "png/16/key-esc@16.png",
+      "24": "png/24/key-esc@24.png",
+      "32": "png/32/key-esc@32.png",
+      "48": "png/48/key-esc@48.png",
+      "64": "png/64/key-esc@64.png",
+      "128": "png/128/key-esc@128.png"
+    }
+  },
+  "key-arrows": {
+    "label": "Arrows",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/key-arrows.svg",
+    "png": {
+      "16": "png/16/key-arrows@16.png",
+      "24": "png/24/key-arrows@24.png",
+      "32": "png/32/key-arrows@32.png",
+      "48": "png/48/key-arrows@48.png",
+      "64": "png/64/key-arrows@64.png",
+      "128": "png/128/key-arrows@128.png"
+    }
+  },
+  "key-wasd": {
+    "label": "Wasd",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/key-wasd.svg",
+    "png": {
+      "16": "png/16/key-wasd@16.png",
+      "24": "png/24/key-wasd@24.png",
+      "32": "png/32/key-wasd@32.png",
+      "48": "png/48/key-wasd@48.png",
+      "64": "png/64/key-wasd@64.png",
+      "128": "png/128/key-wasd@128.png"
+    }
+  },
+  "mouse-left": {
+    "label": "Left",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/mouse-left.svg",
+    "png": {
+      "16": "png/16/mouse-left@16.png",
+      "24": "png/24/mouse-left@24.png",
+      "32": "png/32/mouse-left@32.png",
+      "48": "png/48/mouse-left@48.png",
+      "64": "png/64/mouse-left@64.png",
+      "128": "png/128/mouse-left@128.png"
+    }
+  },
+  "mouse-right": {
+    "label": "Right",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/mouse-right.svg",
+    "png": {
+      "16": "png/16/mouse-right@16.png",
+      "24": "png/24/mouse-right@24.png",
+      "32": "png/32/mouse-right@32.png",
+      "48": "png/48/mouse-right@48.png",
+      "64": "png/64/mouse-right@64.png",
+      "128": "png/128/mouse-right@128.png"
+    }
+  },
+  "mouse-middle": {
+    "label": "Middle",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/mouse-middle.svg",
+    "png": {
+      "16": "png/16/mouse-middle@16.png",
+      "24": "png/24/mouse-middle@24.png",
+      "32": "png/32/mouse-middle@32.png",
+      "48": "png/48/mouse-middle@48.png",
+      "64": "png/64/mouse-middle@64.png",
+      "128": "png/128/mouse-middle@128.png"
+    }
+  },
+  "mouse-move": {
+    "label": "Move",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/mouse-move.svg",
+    "png": {
+      "16": "png/16/mouse-move@16.png",
+      "24": "png/24/mouse-move@24.png",
+      "32": "png/32/mouse-move@32.png",
+      "48": "png/48/mouse-move@48.png",
+      "64": "png/64/mouse-move@64.png",
+      "128": "png/128/mouse-move@128.png"
+    }
+  },
+  "pad-connected": {
+    "label": "Connected",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/pad-connected.svg",
+    "png": {
+      "16": "png/16/pad-connected@16.png",
+      "24": "png/24/pad-connected@24.png",
+      "32": "png/32/pad-connected@32.png",
+      "48": "png/48/pad-connected@48.png",
+      "64": "png/64/pad-connected@64.png",
+      "128": "png/128/pad-connected@128.png"
+    }
+  },
+  "pad-disconnected": {
+    "label": "Disconnected",
+    "set": "B",
+    "section": "B1",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/pad-disconnected.svg",
+    "png": {
+      "16": "png/16/pad-disconnected@16.png",
+      "24": "png/24/pad-disconnected@24.png",
+      "32": "png/32/pad-disconnected@32.png",
+      "48": "png/48/pad-disconnected@48.png",
+      "64": "png/64/pad-disconnected@64.png",
+      "128": "png/128/pad-disconnected@128.png"
+    }
+  },
+  "menu-play": {
+    "label": "Play",
+    "set": "B",
+    "section": "B2",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/menu-play.svg",
+    "png": {
+      "16": "png/16/menu-play@16.png",
+      "24": "png/24/menu-play@24.png",
+      "32": "png/32/menu-play@32.png",
+      "48": "png/48/menu-play@48.png",
+      "64": "png/64/menu-play@64.png",
+      "128": "png/128/menu-play@128.png"
+    }
+  },
+  "menu-new-game": {
+    "label": "New Game",
+    "set": "B",
+    "section": "B2",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/menu-new-game.svg",
+    "png": {
+      "16": "png/16/menu-new-game@16.png",
+      "24": "png/24/menu-new-game@24.png",
+      "32": "png/32/menu-new-game@32.png",
+      "48": "png/48/menu-new-game@48.png",
+      "64": "png/64/menu-new-game@64.png",
+      "128": "png/128/menu-new-game@128.png"
+    }
+  },
+  "menu-save": {
+    "label": "Save",
+    "set": "B",
+    "section": "B2",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/menu-save.svg",
+    "png": {
+      "16": "png/16/menu-save@16.png",
+      "24": "png/24/menu-save@24.png",
+      "32": "png/32/menu-save@32.png",
+      "48": "png/48/menu-save@48.png",
+      "64": "png/64/menu-save@64.png",
+      "128": "png/128/menu-save@128.png"
+    }
+  },
+  "menu-load": {
+    "label": "Load",
+    "set": "B",
+    "section": "B2",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/menu-load.svg",
+    "png": {
+      "16": "png/16/menu-load@16.png",
+      "24": "png/24/menu-load@24.png",
+      "32": "png/32/menu-load@32.png",
+      "48": "png/48/menu-load@48.png",
+      "64": "png/64/menu-load@64.png",
+      "128": "png/128/menu-load@128.png"
+    }
+  },
+  "menu-settings": {
+    "label": "Settings",
+    "set": "B",
+    "section": "B2",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/menu-settings.svg",
+    "png": {
+      "16": "png/16/menu-settings@16.png",
+      "24": "png/24/menu-settings@24.png",
+      "32": "png/32/menu-settings@32.png",
+      "48": "png/48/menu-settings@48.png",
+      "64": "png/64/menu-settings@64.png",
+      "128": "png/128/menu-settings@128.png"
+    }
+  },
+  "menu-controls": {
+    "label": "Controls",
+    "set": "B",
+    "section": "B2",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/menu-controls.svg",
+    "png": {
+      "16": "png/16/menu-controls@16.png",
+      "24": "png/24/menu-controls@24.png",
+      "32": "png/32/menu-controls@32.png",
+      "48": "png/48/menu-controls@48.png",
+      "64": "png/64/menu-controls@64.png",
+      "128": "png/128/menu-controls@128.png"
+    }
+  },
+  "menu-volume": {
+    "label": "Volume",
+    "set": "B",
+    "section": "B2",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/menu-volume.svg",
+    "png": {
+      "16": "png/16/menu-volume@16.png",
+      "24": "png/24/menu-volume@24.png",
+      "32": "png/32/menu-volume@32.png",
+      "48": "png/48/menu-volume@48.png",
+      "64": "png/64/menu-volume@64.png",
+      "128": "png/128/menu-volume@128.png"
+    }
+  },
+  "menu-volume-off": {
+    "label": "Volume Off",
+    "set": "B",
+    "section": "B2",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/menu-volume-off.svg",
+    "png": {
+      "16": "png/16/menu-volume-off@16.png",
+      "24": "png/24/menu-volume-off@24.png",
+      "32": "png/32/menu-volume-off@32.png",
+      "48": "png/48/menu-volume-off@48.png",
+      "64": "png/64/menu-volume-off@64.png",
+      "128": "png/128/menu-volume-off@128.png"
+    }
+  },
+  "menu-display": {
+    "label": "Display",
+    "set": "B",
+    "section": "B2",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/menu-display.svg",
+    "png": {
+      "16": "png/16/menu-display@16.png",
+      "24": "png/24/menu-display@24.png",
+      "32": "png/32/menu-display@32.png",
+      "48": "png/48/menu-display@48.png",
+      "64": "png/64/menu-display@64.png",
+      "128": "png/128/menu-display@128.png"
+    }
+  },
+  "menu-back": {
+    "label": "Back",
+    "set": "B",
+    "section": "B2",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/menu-back.svg",
+    "png": {
+      "16": "png/16/menu-back@16.png",
+      "24": "png/24/menu-back@24.png",
+      "32": "png/32/menu-back@32.png",
+      "48": "png/48/menu-back@48.png",
+      "64": "png/64/menu-back@64.png",
+      "128": "png/128/menu-back@128.png"
+    }
+  },
+  "menu-quit": {
+    "label": "Quit",
+    "set": "B",
+    "section": "B2",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/menu-quit.svg",
+    "png": {
+      "16": "png/16/menu-quit@16.png",
+      "24": "png/24/menu-quit@24.png",
+      "32": "png/32/menu-quit@32.png",
+      "48": "png/48/menu-quit@48.png",
+      "64": "png/64/menu-quit@64.png",
+      "128": "png/128/menu-quit@128.png"
+    }
+  },
+  "menu-pause": {
+    "label": "Pause",
+    "set": "B",
+    "section": "B2",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/menu-pause.svg",
+    "png": {
+      "16": "png/16/menu-pause@16.png",
+      "24": "png/24/menu-pause@24.png",
+      "32": "png/32/menu-pause@32.png",
+      "48": "png/48/menu-pause@48.png",
+      "64": "png/64/menu-pause@64.png",
+      "128": "png/128/menu-pause@128.png"
+    }
+  },
+  "menu-slot-empty": {
+    "label": "Slot Empty",
+    "set": "B",
+    "section": "B2",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/menu-slot-empty.svg",
+    "png": {
+      "16": "png/16/menu-slot-empty@16.png",
+      "24": "png/24/menu-slot-empty@24.png",
+      "32": "png/32/menu-slot-empty@32.png",
+      "48": "png/48/menu-slot-empty@48.png",
+      "64": "png/64/menu-slot-empty@64.png",
+      "128": "png/128/menu-slot-empty@128.png"
+    }
+  },
+  "menu-slot-used": {
+    "label": "Slot Used",
+    "set": "B",
+    "section": "B2",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/menu-slot-used.svg",
+    "png": {
+      "16": "png/16/menu-slot-used@16.png",
+      "24": "png/24/menu-slot-used@24.png",
+      "32": "png/32/menu-slot-used@32.png",
+      "48": "png/48/menu-slot-used@48.png",
+      "64": "png/64/menu-slot-used@64.png",
+      "128": "png/128/menu-slot-used@128.png"
+    }
+  },
+  "hud-heart": {
+    "label": "Heart",
+    "set": "B",
+    "section": "B3",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/hud-heart.svg",
+    "png": {
+      "16": "png/16/hud-heart@16.png",
+      "24": "png/24/hud-heart@24.png",
+      "32": "png/32/hud-heart@32.png",
+      "48": "png/48/hud-heart@48.png",
+      "64": "png/64/hud-heart@64.png",
+      "128": "png/128/hud-heart@128.png"
+    }
+  },
+  "hud-heart-half": {
+    "label": "Heart Half",
+    "set": "B",
+    "section": "B3",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/hud-heart-half.svg",
+    "png": {
+      "16": "png/16/hud-heart-half@16.png",
+      "24": "png/24/hud-heart-half@24.png",
+      "32": "png/32/hud-heart-half@32.png",
+      "48": "png/48/hud-heart-half@48.png",
+      "64": "png/64/hud-heart-half@64.png",
+      "128": "png/128/hud-heart-half@128.png"
+    }
+  },
+  "hud-heart-empty": {
+    "label": "Heart Empty",
+    "set": "B",
+    "section": "B3",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/hud-heart-empty.svg",
+    "png": {
+      "16": "png/16/hud-heart-empty@16.png",
+      "24": "png/24/hud-heart-empty@24.png",
+      "32": "png/32/hud-heart-empty@32.png",
+      "48": "png/48/hud-heart-empty@48.png",
+      "64": "png/64/hud-heart-empty@64.png",
+      "128": "png/128/hud-heart-empty@128.png"
+    }
+  },
+  "hud-coin": {
+    "label": "Coin",
+    "set": "B",
+    "section": "B3",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/hud-coin.svg",
+    "png": {
+      "16": "png/16/hud-coin@16.png",
+      "24": "png/24/hud-coin@24.png",
+      "32": "png/32/hud-coin@32.png",
+      "48": "png/48/hud-coin@48.png",
+      "64": "png/64/hud-coin@64.png",
+      "128": "png/128/hud-coin@128.png"
+    }
+  },
+  "hud-key": {
+    "label": "Key",
+    "set": "B",
+    "section": "B3",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/hud-key.svg",
+    "png": {
+      "16": "png/16/hud-key@16.png",
+      "24": "png/24/hud-key@24.png",
+      "32": "png/32/hud-key@32.png",
+      "48": "png/48/hud-key@48.png",
+      "64": "png/64/hud-key@64.png",
+      "128": "png/128/hud-key@128.png"
+    }
+  },
+  "hud-star": {
+    "label": "Star",
+    "set": "B",
+    "section": "B3",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/hud-star.svg",
+    "png": {
+      "16": "png/16/hud-star@16.png",
+      "24": "png/24/hud-star@24.png",
+      "32": "png/32/hud-star@32.png",
+      "48": "png/48/hud-star@48.png",
+      "64": "png/64/hud-star@64.png",
+      "128": "png/128/hud-star@128.png"
+    }
+  },
+  "hud-timer": {
+    "label": "Timer",
+    "set": "B",
+    "section": "B3",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/hud-timer.svg",
+    "png": {
+      "16": "png/16/hud-timer@16.png",
+      "24": "png/24/hud-timer@24.png",
+      "32": "png/32/hud-timer@32.png",
+      "48": "png/48/hud-timer@48.png",
+      "64": "png/64/hud-timer@64.png",
+      "128": "png/128/hud-timer@128.png"
+    }
+  },
+  "hud-map-pin": {
+    "label": "Map Pin",
+    "set": "B",
+    "section": "B3",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/hud-map-pin.svg",
+    "png": {
+      "16": "png/16/hud-map-pin@16.png",
+      "24": "png/24/hud-map-pin@24.png",
+      "32": "png/32/hud-map-pin@32.png",
+      "48": "png/48/hud-map-pin@48.png",
+      "64": "png/64/hud-map-pin@64.png",
+      "128": "png/128/hud-map-pin@128.png"
+    }
+  },
+  "hud-ammo": {
+    "label": "Ammo",
+    "set": "B",
+    "section": "B3",
+    "status": "future",
+    "stroke_width": 2,
+    "svg": "svg/hud-ammo.svg",
+    "png": {
+      "16": "png/16/hud-ammo@16.png",
+      "24": "png/24/hud-ammo@24.png",
+      "32": "png/32/hud-ammo@32.png",
+      "48": "png/48/hud-ammo@48.png",
+      "64": "png/64/hud-ammo@64.png",
+      "128": "png/128/hud-ammo@128.png"
+    }
+  },
+  "hud-crosshair-dot": {
+    "label": "Crosshair Dot",
+    "set": "B",
+    "section": "B3",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/hud-crosshair-dot.svg",
+    "png": {
+      "16": "png/16/hud-crosshair-dot@16.png",
+      "24": "png/24/hud-crosshair-dot@24.png",
+      "32": "png/32/hud-crosshair-dot@32.png",
+      "48": "png/48/hud-crosshair-dot@48.png",
+      "64": "png/64/hud-crosshair-dot@64.png",
+      "128": "png/128/hud-crosshair-dot@128.png"
+    }
+  },
+  "hud-crosshair-cross": {
+    "label": "Crosshair Cross",
+    "set": "B",
+    "section": "B3",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/hud-crosshair-cross.svg",
+    "png": {
+      "16": "png/16/hud-crosshair-cross@16.png",
+      "24": "png/24/hud-crosshair-cross@24.png",
+      "32": "png/32/hud-crosshair-cross@32.png",
+      "48": "png/48/hud-crosshair-cross@48.png",
+      "64": "png/64/hud-crosshair-cross@64.png",
+      "128": "png/128/hud-crosshair-cross@128.png"
+    }
+  },
+  "hud-interact": {
+    "label": "Interact",
+    "set": "B",
+    "section": "B3",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/hud-interact.svg",
+    "png": {
+      "16": "png/16/hud-interact@16.png",
+      "24": "png/24/hud-interact@24.png",
+      "32": "png/32/hud-interact@32.png",
+      "48": "png/48/hud-interact@48.png",
+      "64": "png/64/hud-interact@64.png",
+      "128": "png/128/hud-interact@128.png"
+    }
+  },
+  "hud-checkpoint": {
+    "label": "Checkpoint",
+    "set": "B",
+    "section": "B3",
+    "status": "planned",
+    "stroke_width": 2,
+    "svg": "svg/hud-checkpoint.svg",
+    "png": {
+      "16": "png/16/hud-checkpoint@16.png",
+      "24": "png/24/hud-checkpoint@24.png",
+      "32": "png/32/hud-checkpoint@32.png",
+      "48": "png/48/hud-checkpoint@48.png",
+      "64": "png/64/hud-checkpoint@64.png",
+      "128": "png/128/hud-checkpoint@128.png"
+    }
+  }
+}

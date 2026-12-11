@@ -4,6 +4,22 @@ Technical, honest, newest first. "Works" means tested; anything else says what i
 
 ## [Unreleased] — Milestone 8 done (8A sky and environments, 8B particles and sprites, 8C skeletal animation, 8D water)
 
+### 2026-12-11 — Icons by Sparky
+**Added**
+- `art/icons/`: Sparky's icon library (198 designs, to `docs/ui/ICON_SPEC.md`): the editor's set, the game UI kit,
+  Windows app and file icons; SVG masters, PNGs, a manifest and contact sheets. MIT, like the rest.
+- NoorEditor: `Shell/Icons.cs` draws the SVGs as theme-coloured vector shapes (lines in the text colour, the accent kept;
+  dimmed when disabled), `IconFor` picks them; icons on the viewport toolbar, Play, the app mark, the menus (File, Edit,
+  Create, Window), the Scene tree, the Inspector's component cards and Add component menu, the Content Browser, the
+  Console's lines, the Animation panel's play buttons.
+- Windows icons: `tools/icons/make_ico.py` packs `art/icons/app/*.ico`; the editor's program and windows, and
+  noor_player (so built games) carry them.
+- The UI tab's **Icon…**: the game UI kit, copied into the project's `UI/icons/` as used.
+
+**Tests:** the smoke test adds a kit icon (copied, shown by an image element). `player.levels`' memory check compares
+20 changes with 800 (not 120): runs differ by up to about 10 MB, and the old pair tripped on that noise (measured by
+hand: 120, 420, 820 and 1,620 changes, 455, 443, 445, 447 MB).
+
 ### 2026-12-11 — Gameplay foundations, part 8b: rooms
 **Added**
 - `scene/rooms.h`: the `room` component, `room_contents`, `expand_rooms`; `World::add_scene`; rooms filled when a level

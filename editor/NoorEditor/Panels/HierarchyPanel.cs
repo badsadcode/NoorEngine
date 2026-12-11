@@ -121,8 +121,9 @@ public sealed class HierarchyPanel : DockPanel
             Spacing = 6,
             Children =
             {
-                new TextBlock { Text = icon, FontSize = 10, VerticalAlignment = VerticalAlignment.Center,
-                                Foreground = NoorTheme.Brush(e.Kind == "Prefab instance" ? NoorTheme.Cyan : NoorTheme.Accent) },
+                (Control?)Icons.Image(e.Kind == "Prefab instance" ? "mark-prefab-link" : IconFor.Entity(e.Components.Select(c => c.Key)), 14)
+                    ?? new TextBlock { Text = icon, FontSize = 10, VerticalAlignment = VerticalAlignment.Center,
+                                       Foreground = NoorTheme.Brush(e.Kind == "Prefab instance" ? NoorTheme.Cyan : NoorTheme.Accent) },
                 new TextBlock { Text = e.Name.Length > 0 ? e.Name : "(unnamed)", VerticalAlignment = VerticalAlignment.Center,
                                 Foreground = NoorTheme.Brush(e.FromPrefab ? NoorTheme.TextMuted : NoorTheme.Text),
                                 FontStyle = e.FromPrefab ? FontStyle.Italic : FontStyle.Normal },

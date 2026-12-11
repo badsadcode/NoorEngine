@@ -74,6 +74,14 @@ public sealed class ConsolePanel : DockPanel
 
     private Control Row(LogLine? line)
     {
+        var body = RowBody(line);
+        if (line == null || IconFor.Log(line.Level) is not { } id || Icons.Image(id, 13) is not { } icon) return body;
+        icon.Margin = new Thickness(0, 0, 6, 0);
+        return new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal, Children = { icon, body } };
+    }
+
+    private Control RowBody(LogLine? line)
+    {
         var text = new SelectableTextBlock
         {
             Text = line?.Text,

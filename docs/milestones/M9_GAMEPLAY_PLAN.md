@@ -375,8 +375,9 @@ loaded from another, mistakes (no such scene, a scene that won't load, a change 
 it was, 100 changes leaving the same entities, listeners and memory of levels, spawn ids never repeating (unit,
 `test_levels.cpp`); three levels walked through and back in Lua in the project and C# in a built game, the same line in
 both (a fade and a loading page, a level's own page open, the coin remembered, one player at the spawn point, a save
-made in level 3 loaded in level 2 going back there with the player where they saved), 20 and 120 changes with the same
-entities and listeners and memory (and by hand: 120, 420 and 820 changes, 446.9, 445.8 and 446.6 MB), the frame of a
+made in level 3 loaded in level 2 going back there with the player where they saved), 20 and 800 changes with the same
+entities and listeners and memory (one run differs from another by up to about 10 MB, the driver's own; 8b's rooms made
+the old 20-against-120 check trip on that noise, so it compares 20 with 800) (and by hand: 120, 420 and 820 changes, 446.9, 445.8 and 446.6 MB), the frame of a
 change measured: the swap about 0.3 ms, the frame with it 50 to 100 ms (`player.levels`); the Inspector's keep (smoke
 test).
 

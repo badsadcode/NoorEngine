@@ -66,6 +66,11 @@ public static class NoorTheme
 
     public static Styles CreateStyles() => new()
     {
+        // Sparky's icons (Icons.cs) dim with their disabled button or menu item.
+        new Style(x => x.OfType<Image>().Class("icon").Class(":disabled"))
+        {
+            Setters = { new Setter(Visual.OpacityProperty, 0.35) },
+        },
         new Style(x => x.OfType<TextBlock>().Class("muted"))
         {
             Setters = { new Setter(TextBlock.ForegroundProperty, Brush(TextMuted)) },

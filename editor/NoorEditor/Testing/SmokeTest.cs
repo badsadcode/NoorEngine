@@ -1138,6 +1138,12 @@ internal static class SmokeTest
               $"ui: after Stop the viewport shows the page being built again ({after?.ToJsonString()})");
         doc.Undo();  // the Menu entity
         check(doc.Scene.Entities.Count == count, "ui: undo takes the Menu entity away again");
+        // Sparky's game UI kit: an icon copied into the project once and shown by an image element pointing at it.
+        panel.Select(Path(0));
+        var kitFile = System.IO.Path.Combine(doc.ProjectRoot, "UI", "icons", "pad-face-south.png");
+        var kitAdded = UiPanel.KitIcons.Count == 68 && panel.InsertKitIcon("pad-face-south");
+        check(kitAdded && File.Exists(kitFile) && File.ReadAllText(pagePath).Contains("src=\"icons/pad-face-south.png\""),
+              $"ui: Icon… adds a kit icon (68 in the kit: {UiPanel.KitIcons.Count}), copied to UI/icons and shown by an image");
         doc.ShowUiPage(null);
     }
 

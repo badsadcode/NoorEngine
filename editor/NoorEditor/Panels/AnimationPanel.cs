@@ -41,8 +41,8 @@ public sealed class AnimationPanel : DockPanel
     };
 
     // The timeline.
-    private readonly Button _play = new() { Content = "▶", Classes = { "tool" }, Width = 34 };
-    private readonly Button _restart = new() { Content = "⏮", Classes = { "tool" }, Width = 34 };
+    private readonly Button _play = new() { Content = Icons.Or("ui-play-small", "▶"), Classes = { "tool" }, Width = 34 };
+    private readonly Button _restart = new() { Content = Icons.Or("ui-first", "⏮"), Classes = { "tool" }, Width = 34 };
     private readonly TimelineView _timeline = new() { Height = 34, Margin = new Thickness(6, 0) };
     private readonly TextBlock _timeText = new() { FontSize = 12, MinWidth = 110, VerticalAlignment = VerticalAlignment.Center, FontFamily = new FontFamily("Consolas, monospace") };
     private readonly ComboBox _speed = new() { ItemsSource = new[] { "0.25×", "0.5×", "1×", "2×" }, SelectedIndex = 2, Classes = { "field" } };
@@ -316,7 +316,7 @@ public sealed class AnimationPanel : DockPanel
         Playing = playing;
         _last = DateTime.UtcNow;
         if (playing && !(_loop.IsChecked ?? true) && _time >= _length - 1e-6) _time = 0;
-        _play.Content = playing ? "⏸" : "▶";
+        _play.Content = playing ? Icons.Or("play-pause", "⏸") : Icons.Or("ui-play-small", "▶");
     }
 
     private double SpeedFactor => _speed.SelectedIndex switch { 0 => 0.25, 1 => 0.5, 3 => 2.0, _ => 1.0 };

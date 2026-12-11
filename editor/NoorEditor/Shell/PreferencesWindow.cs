@@ -39,6 +39,7 @@ public sealed class PreferencesWindow : Window
     public PreferencesWindow(Preferences current)
     {
         _edit = current.Copy();
+        Icon = Icons.Window();
         Title = "Preferences";
         Width = 460;
         SizeToContent = SizeToContent.Height;

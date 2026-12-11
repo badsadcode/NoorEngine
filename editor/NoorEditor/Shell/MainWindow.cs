@@ -84,6 +84,7 @@ public sealed class MainWindow : Window
 
     public MainWindow(EditorDocument doc, EditorSettings settings)
     {
+        Icon = Icons.Window();
         Doc = doc;
         _settings = settings;
         Width = settings.WindowWidth;
@@ -375,7 +376,7 @@ public sealed class MainWindow : Window
         resetLayout.Click += (_, _) => ResetLayout();
         MenuItem Tool(string header, string key, EditorTool tool)
         {
-            var item = new MenuItem { Header = header, InputGesture = KeyGesture.Parse(key) };
+            var item = new MenuItem { Header = header, InputGesture = KeyGesture.Parse(key), Icon = Icons.Menu($"tool-{tool.ToString().ToLowerInvariant()}") };
             item.Click += (_, _) => Doc.SetTool(tool);
             return item;
         }
@@ -393,6 +394,17 @@ public sealed class MainWindow : Window
                 DockFactory.SetFocusedDockable(owner, d);
             }
         };
+        // Sparky's icons beside the menu entries.
+        newScene.Icon = Icons.Menu("file-new-scene");
+        _openScene.Icon = Icons.Menu("file-open");
+        _save.Icon = Icons.Menu("file-save");
+        buildGame.Icon = Icons.Menu("file-build");
+        _undo.Icon = Icons.Menu("edit-undo");
+        _redo.Icon = Icons.Menu("edit-redo");
+        delete.Icon = Icons.Menu("edit-delete");
+        frame.Icon = Icons.Menu("view-frame");
+        renderStats.Icon = Icons.Menu("view-stats");
+        newGraph.Icon = Icons.Menu("asset-graph");
         var menu = new Menu
         {
             FontSize = 12,
@@ -409,11 +421,13 @@ public sealed class MainWindow : Window
             },
         };
 
-        var logo = new TextBlock
-        {
-            Text = "N", FontWeight = FontWeight.Bold, FontSize = 18, Margin = new Thickness(12, 0, 6, 0),
-            Foreground = NoorTheme.Brush(NoorTheme.Accent), VerticalAlignment = VerticalAlignment.Center,
-        };
+        Control logo = Icons.Image("app-editor", 22) is { } mark
+            ? new Border { Child = mark, Margin = new Thickness(10, 0, 6, 0), VerticalAlignment = VerticalAlignment.Center }
+            : new TextBlock
+            {
+                Text = "N", FontWeight = FontWeight.Bold, FontSize = 18, Margin = new Thickness(12, 0, 6, 0),
+                Foreground = NoorTheme.Brush(NoorTheme.Accent), VerticalAlignment = VerticalAlignment.Center,
+            };
         var bar = new DockPanel { Height = 34, Background = NoorTheme.Brush(NoorTheme.Panel) };
         DockPanel.SetDock(logo, Avalonia.Controls.Dock.Left);
         bar.Children.Add(logo);
@@ -431,12 +445,12 @@ public sealed class MainWindow : Window
         var menu = new MenuItem { Header = "_Create" };
         foreach (var t in EntityTemplates.All)
         {
-            var item = new MenuItem { Header = t.Name };
+            var item = new MenuItem { Header = t.Name, Icon = Icons.Menu(IconFor.Template(t.Name)) };
             item.Click += async (_, _) => { if (await ReadyToEdit()) CreateEntity(t); };
             menu.Items.Add(item);
         }
         menu.Items.Add(new Separator());
-        var brushes = new MenuItem { Header = "_Brush" };
+        var brushes = new MenuItem { Header = "_Brush", Icon = Icons.Menu("create-brush") };
         foreach (var shape in EntityTemplates.BrushShapes)
         {
             var item = new MenuItem { Header = char.ToUpperInvariant(shape[0]) + shape[1..] + (shape == "arch" ? " (doorway, subtracts)" : "") };
@@ -445,10 +459,10 @@ public sealed class MainWindow : Window
         }
         menu.Items.Add(brushes);
         menu.Items.Add(new Separator());
-        var player = new MenuItem { Header = EntityTemplates.PlayerTemplateName };
+        var player = new MenuItem { Header = EntityTemplates.PlayerTemplateName, Icon = Icons.Menu("create-player-first") };
         player.Click += async (_, _) => { if (await ReadyToEdit()) CreatePlayer(new Vec3(0, 0.05, 0)); };
         menu.Items.Add(player);
-        var thirdPerson = new MenuItem { Header = EntityTemplates.ThirdPersonTemplateName };
+        var thirdPerson = new MenuItem { Header = EntityTemplates.ThirdPersonTemplateName, Icon = Icons.Menu("create-player-third") };
         thirdPerson.Click += async (_, _) => { if (await ReadyToEdit()) CreateThirdPersonPlayer(new Vec3(0, 0.05, 0)); };
         menu.Items.Add(thirdPerson);
         return menu;
@@ -617,7 +631,7 @@ public sealed class MainWindow : Window
         var s = Doc.Scene;
         var scene = s.Open ? $"{s.Name}{(s.Modified ? " •" : "")}" : "no scene";
         Title = $"NoorEditor — {Doc.ProjectName} — {scene}{(s.Playing ? "  ▶ Playing" : "")}";
-        _play.Content = _compiling ? "Compiling…" : s.Playing ? "■  Stop" : "▶  Play";
+        _play.Content = _compiling ? Icons.Content("status-busy", "Compiling…") : s.Playing ? Icons.Content("play-stop", "Stop") : Icons.Content("play-play", "Play");
         _play.IsEnabled = s.Open && !_compiling;
         _undo.Header = s.CanUndo ? $"_Undo {s.UndoLabel}" : "_Undo";
         _undo.IsEnabled = s.CanUndo;
@@ -702,7 +716,7 @@ public sealed class MainWindow : Window
         {
             _compiling = true;
             _play.IsEnabled = false;
-            _play.Content = "Compiling…";
+            _play.Content = Icons.Content("status-busy", "Compiling…");
             try
             {
                 var build = await ScriptBuilder.BuildAsync(Doc.ProjectRoot);

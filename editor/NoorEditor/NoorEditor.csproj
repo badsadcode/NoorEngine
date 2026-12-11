@@ -7,6 +7,8 @@
   -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
+    <!-- Sparky's app icon (art/icons/app; tools/icons/make_ico.py makes the .ico) -->
+    <ApplicationIcon>..\..\art\icons\app\app-editor.ico</ApplicationIcon>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -43,6 +45,12 @@
     <EmbeddedResource Include="Shell\Highlighting\*.xshd" LogicalName="NoorEditor.Highlighting.%(Filename).xshd" />
     <EmbeddedResource Include="Shell\Environments\*.png" LogicalName="NoorEditor.Environments.%(Filename).png" />
     <EmbeddedResource Include="Shell\Water\*.png" LogicalName="NoorEditor.Water.%(Filename).png" />
+    <!-- Sparky's icons (art/icons): the SVGs, drawn by Shell/Icons.cs -->
+    <EmbeddedResource Include="..\..\art\icons\svg\*.svg" LogicalName="NoorEditor.Icons.%(Filename).svg" />
+    <EmbeddedResource Include="..\..\art\icons\app\svg\*.svg" LogicalName="NoorEditor.Icons.%(Filename).svg" />
+    <EmbeddedResource Include="..\..\art\icons\app\app-editor.ico" LogicalName="NoorEditor.AppIcon.ico" />
+    <!-- Sparky's game UI kit (set B, 128 px): the UI tab copies the ones a page uses into the project -->
+    <EmbeddedResource Include="..\..\art\icons\png\128\*.png" LogicalName="NoorEditor.Kit.%(Filename).png" />
     <!-- Create ▸ Player (third person): Ward, our generated character (tools/samples/make_test_characters.py), and his
          controller, from their one home in the tests' data. -->
     <EmbeddedResource Include="..\..\tests\data\render_scenes\Assets\Characters\Ward_Anim.glb" LogicalName="NoorEditor.Characters.Ward.glb" />

@@ -22,8 +22,8 @@ public sealed class ViewportPanel : DockPanel
 {
     private readonly EditorDocument _doc;
     private readonly EditorSettings _settings;
-    private readonly ToggleButton _snap = new() { Content = "Snap", Classes = { "tool" } };
-    private readonly ToggleButton _view2d = new() { Content = "2D", Classes = { "tool" } };
+    private readonly ToggleButton _snap = new() { Content = Icons.Content("view-snap", null, 18), Classes = { "tool" } };
+    private readonly ToggleButton _view2d = new() { Content = Icons.Content("view-2d", "2D", 18), Classes = { "tool" } };
     private const string Hint3D = "Click select · Hold right: look + WASD/QE fly · Alt+drag orbit · Middle pan · Wheel zoom · F frame";
     private const string Hint2D = "Click select · Right or middle drag pan · Wheel zoom at the pointer · F frame";
     private readonly TextBlock _hint = new() { Text = Hint3D, FontSize = 11, Classes = { "muted" }, Margin = new Thickness(12, 0, 0, 0) };
@@ -41,7 +41,7 @@ public sealed class ViewportPanel : DockPanel
         var toolbar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 2, Margin = new Thickness(6, 3) };
         foreach (var (tool, label, key) in new[] { (EditorTool.Select, "Select", "Q"), (EditorTool.Move, "Move", "W"), (EditorTool.Rotate, "Rotate", "E"), (EditorTool.Scale, "Scale", "R") })
         {
-            var button = new ToggleButton { Content = label, Classes = { "tool" } };
+            var button = new ToggleButton { Content = Icons.Content($"tool-{label.ToLowerInvariant()}", null, 18), Classes = { "tool" } };
             ToolTip.SetTip(button, $"{label} ({key})");
             button.Click += (_, _) => { _doc.SetTool(tool); SyncToolButtons(); };
             _toolButtons[tool] = button;
@@ -59,9 +59,9 @@ public sealed class ViewportPanel : DockPanel
         _view2d.Click += (_, _) => Set2DView(_view2d.IsChecked == true);
         toolbar.Children.Add(_view2d);
         toolbar.Children.Add(new Border { Width = 1, Background = NoorTheme.Brush(NoorTheme.Border), Margin = new Thickness(6, 4) });
-        var frameAll = new Button { Content = "Frame all", Classes = { "tool" } };
+        var frameAll = new Button { Content = Icons.Content("view-frame", "Frame all"), Classes = { "tool" } };
         frameAll.Click += (_, _) => Viewport.Frame(null);
-        var frameSel = new Button { Content = "Frame selected", Classes = { "tool" } };
+        var frameSel = new Button { Content = Icons.Content("view-frame", "Frame selected"), Classes = { "tool" } };
         frameSel.Click += (_, _) => { if (doc.SelectedId is { } id) Viewport.Frame(doc.Subtree(id)); };
         toolbar.Children.Add(frameAll);
         toolbar.Children.Add(frameSel);

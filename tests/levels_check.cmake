@@ -3,8 +3,9 @@
 #     a fade and a loading page on the way, the game's state carried by kept entities (coins, what was seen), level 1
 #     remembering its coin, level 2's own page open, the player brought the only one and at the spawn point, and a save
 #     made in level 3 loaded in level 2 going back there. Lua and C# must end on the same line.
-#   - the cycle (Cycle scene): Level1 and Level2 swapped every frame, 20 times and 120 times: the same number of
-#     entities and listeners afterwards, and memory that doesn't grow.
+#   - the cycle (Cycle scene): Level1 and Level2 swapped every frame, 20 times and 800 times: the same number of
+#     entities and listeners afterwards, and memory that doesn't grow. (One run's memory differs from another's by up to
+#     about 10 MB, the graphics driver's own; 780 more changes make a leak of even 30 KB a change show above that.)
 #   - the frame each change happened in, measured (the swap and the new level's first draw), printed and kept under a
 #     second.
 #   -DPLAYER=<noor_player> -DGAME=<the built ui_project's .exe> -DPROJECT=<tests/data/ui_project> -DWORK=<folder>
@@ -69,13 +70,13 @@ foreach(lang IN ITEMS lua csharp)
     endif()
 endforeach()
 
-# The cycle: 20 changes, then 120.
+# The cycle: 20 changes, then 800.
 play(cycle_short lua Scenes/Cycle.noorscene 22)
 set(short_entities ${entities})
 set(short_listeners ${listeners})
 set(short_private ${private})
-play(cycle_long lua Scenes/Cycle.noorscene 122)
-if(changes LESS 100)
+play(cycle_long lua Scenes/Cycle.noorscene 802)
+if(changes LESS 780)
     message(FATAL_ERROR "cycle_long: only ${changes} changes")
 endif()
 if(NOT entities EQUAL short_entities OR NOT listeners EQUAL short_listeners)
@@ -85,7 +86,7 @@ endif()
 string(REGEX REPLACE "\\..*" "" long_mb "${private}")          # whole megabytes: math() has no decimals
 string(REGEX REPLACE "\\..*" "" short_mb "${short_private}")
 math(EXPR grew "${long_mb} - ${short_mb}")
-if(grew GREATER 8)
-    message(FATAL_ERROR "cycle: memory grew by ${grew} MB over 100 more changes")
+if(grew GREATER 20)
+    message(FATAL_ERROR "cycle: memory grew by ${grew} MB over 780 more changes")
 endif()
-message(STATUS "levels: the tour ended the same in Lua and C#; 100 more changes left nothing behind")
+message(STATUS "levels: the tour ended the same in Lua and C#; 780 more changes left nothing behind")

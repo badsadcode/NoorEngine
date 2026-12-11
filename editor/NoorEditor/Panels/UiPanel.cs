@@ -7,6 +7,7 @@ using Avalonia.Media;
 using Avalonia.Threading;
 using NoorEditor.Interop;
 using NoorEditor.Model;
+using NoorEditor.Shell;
 
 namespace NoorEditor.Panels;
 
@@ -71,6 +72,11 @@ public sealed class UiPanel : DockPanel
             button.Click += (_, _) => Insert(name);
             _palette.Children.Add(button);
         }
+        // Sparky's game UI kit: button prompts, menu icons, a starter HUD.
+        var icon = new Button { Content = Icons.Content("create-add", "Icon…", 14), Classes = { "tool" }, Margin = new Thickness(0, 0, 4, 4) };
+        ToolTip.SetTip(icon, "An icon from the game UI kit (button prompts, menus, a starter HUD), copied into the project's UI/icons");
+        icon.Flyout = new Flyout { Content = KitPicker() };
+        _palette.Children.Add(icon);
         ToolTip.SetTip(_create, "Makes the page from the template (the name is a path in the project, ending in .noorui)");
         ToolTip.SetTip(_code, "Opens the page's markup and style sheet: anything the tab doesn't offer. The viewport follows the file.");
         _pages.SelectionChanged += (_, _) => { if (!_syncing && _pages.SelectedItem is string p) Open(p); };
@@ -240,6 +246,69 @@ public sealed class UiPanel : DockPanel
             path = new JsonArray(path.Take(path.Count - 1).Select(n => (JsonNode?)n!.GetValue<int>()).ToArray());
         }
         return Edit(new JsonObject { ["op"] = "insert", ["path"] = path.DeepClone(), ["index"] = index, ["widget"] = widget });
+    }
+
+    // ---- The game UI kit (Sparky's set B: art/icons/png/128) ----
+
+    // Declared before KitIcons: static fields are set in order, and KitIcons sorts by it.
+    private static readonly string[] KitGroups = ["pad", "key", "mouse", "menu", "hud"];
+
+    /// <summary>The kit's icon ids (pad-face-south, menu-settings, hud-heart...), in the brief's order of groups.</summary>
+    public static IReadOnlyList<string> KitIcons { get; } = typeof(UiPanel).Assembly.GetManifestResourceNames()
+        .Where(n => n.StartsWith("NoorEditor.Kit.") && n.EndsWith("@128.png"))
+        .Select(n => n["NoorEditor.Kit.".Length..^"@128.png".Length])
+        .OrderBy(id => Array.IndexOf(KitGroups, id.Split('-')[0]) is var g and >= 0 ? g : 99).ThenBy(id => id, StringComparer.Ordinal)
+        .ToArray();
+
+    private Control KitPicker()
+    {
+        var all = new StackPanel { Spacing = 6, Width = 420 };
+        foreach (var group in KitGroups)
+        {
+            var label = group switch { "pad" => "Gamepad", "key" => "Keyboard", "mouse" => "Mouse", "menu" => "Menus", _ => "HUD" };
+            all.Children.Add(new TextBlock { Text = label, FontWeight = FontWeight.SemiBold, FontSize = 11 });
+            var grid = new WrapPanel();
+            foreach (var id in KitIcons.Where(i => i.StartsWith(group + "-")))
+            {
+                using var stream = typeof(UiPanel).Assembly.GetManifestResourceStream($"NoorEditor.Kit.{id}@128.png");
+                if (stream == null) continue;
+                var b = new Button
+                {
+                    Content = new Image { Source = new Avalonia.Media.Imaging.Bitmap(stream), Width = 28, Height = 28 },
+                    Classes = { "tool" }, Padding = new Thickness(4), Margin = new Thickness(0, 0, 2, 2),
+                };
+                ToolTip.SetTip(b, id);
+                var chosen = id;
+                b.Click += (_, _) => InsertKitIcon(chosen);
+                grid.Children.Add(b);
+            }
+            all.Children.Add(grid);
+        }
+        return new ScrollViewer { Content = all, MaxHeight = 420 };
+    }
+
+    /// <summary>Adds an icon from the kit: its image is copied to the project's UI/icons (once), and an image element
+    /// showing it goes in like the palette's Image. White lines: tint it with the image-color style.</summary>
+    public bool InsertKitIcon(string id)
+    {
+        if (Page == null)
+        {
+            _status.Text = "Pick a page or make one first";
+            return false;
+        }
+        using var stream = typeof(UiPanel).Assembly.GetManifestResourceStream($"NoorEditor.Kit.{id}@128.png");
+        if (stream == null) return false;
+        var file = System.IO.Path.Combine(_doc.ProjectRoot, "UI", "icons", id + ".png");
+        if (!File.Exists(file))
+        {
+            Directory.CreateDirectory(System.IO.Path.GetDirectoryName(file)!);
+            using var output = File.Create(file);
+            stream.CopyTo(output);
+            _doc.RefreshAssets(rescan: true);
+        }
+        var pageDir = System.IO.Path.GetDirectoryName(System.IO.Path.Combine(_doc.ProjectRoot, Page))!;
+        var src = System.IO.Path.GetRelativePath(pageDir, file).Replace('\\', '/');
+        return Insert("image") && SetAttribute("src", src);
     }
 
     public bool SetAttribute(string name, string? value) =>
