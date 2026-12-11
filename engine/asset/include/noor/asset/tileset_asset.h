@@ -9,6 +9,10 @@
 // "floor" (2D part 7): flat tiles of an isometric or hexagonal map, which never cover anything standing on them (they
 // sit a cell further back in depth; Godot sets the same with a tile's Y-sort origin).
 //
+// For grid paths (gameplay foundations part 9c): "blocked" tiles can't be walked on but don't collide (water, lava,
+// a pit), and "costs" make some tiles slower to cross ({"41": 3}: mud costs three steps), so paths go round them when
+// it's worth it. Solid tiles are never walked on either.
+//
 // Tiles are the sheet's frames (numbered left to right, top to bottom, as sprites count them). A `tilemap` component
 // (game/tilemap.h) places them in a grid, one text line per row, top row first, so maps stay readable and diff well:
 //
@@ -25,6 +29,7 @@
 #include <cstdint>
 #include <filesystem>
 #include <optional>
+#include <map>
 #include <set>
 #include <string>
 #include <string_view>
@@ -41,6 +46,8 @@ struct Tileset {
     std::set<int> solid;        // collide on every side
     std::set<int> one_way;      // stood on from above, jumped up through
     std::set<int> floor;        // isometric / hexagonal: flat, always behind what stands on them
+    std::set<int> blocked;      // grid paths: not walked on (water, lava), though nothing collides
+    std::map<int, float> costs; // grid paths: what crossing a tile costs (1 if not listed)
 };
 
 [[nodiscard]] Result<Tileset> parse_tileset(const Json& file);

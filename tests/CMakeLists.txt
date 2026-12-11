@@ -67,6 +67,7 @@ add_executable(noor_unit_tests
     unit/test_rooms.cpp
     unit/test_navmesh.cpp
     unit/test_crowd.cpp
+    unit/test_grid_paths.cpp
 )
 # ctest splits test names on ';', so a doctest case with one in its name silently runs nothing.
 file(GLOB noor_unit_sources ${CMAKE_CURRENT_SOURCE_DIR}/unit/*.cpp)

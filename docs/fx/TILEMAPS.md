@@ -13,7 +13,9 @@ maps collide.
   "name": "Cave",
   "sheet": "<the .noorsprite id>",
   "solid": [0, 1, 2, 3, 6],
-  "one_way": [4]
+  "one_way": [4],
+  "blocked": [7],
+  "costs": {"5": 3}
 }
 ```
 
@@ -25,6 +27,9 @@ maps collide.
 - **`floor`** (isometric and hexagonal maps, 2D part 7): flat tiles. They never cover anything standing on them (they
   sit a cell further back in depth; Godot's Y-sort origin does the same). List the floor tiles; walls, pillars and
   anything tall stay off the list.
+- **`blocked`** and **`costs`** (gameplay part 9c) are for [grid paths](../scripting/NAVIGATION.md#grid-paths-tilemaps-no-navmesh):
+  blocked tiles can't be walked on though nothing collides (water, lava), and `costs` makes tiles dearer to cross
+  (`{"5": 3}`: three steps' worth; 1 or more). Solid tiles can't be walked on either.
 
 ## The `tilemap` component
 

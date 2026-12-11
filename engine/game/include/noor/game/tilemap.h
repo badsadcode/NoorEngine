@@ -17,7 +17,7 @@
 //
 // Like sprites, a tilemap with "layer", "order" or "sort" is drawn in the see-through pass in that order (part 3).
 // Square maps collide: solid tiles as boxes and one-way tiles as one-way platforms, neighbours merged into as few
-// rectangles as cover them exactly. (Isometric and hexagonal maps don't collide yet: walkable grids are game rules.)
+// rectangles as cover them exactly. (Isometric and hexagonal maps don't collide yet. Where things walk on any map: grid paths, game/navigation.h.)
 
 #include "noor/asset/sprite_asset.h"
 #include "noor/asset/tileset_asset.h"

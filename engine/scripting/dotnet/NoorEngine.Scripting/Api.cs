@@ -656,6 +656,37 @@ public static unsafe class Nav
                 r["link"]?.GetValue<int>());
     }
 
+    /// <summary>A path across a tilemap's cells (part 9c): the cells' centres in the world, the cells, what walking it
+    /// costs, and whether it reaches the goal (false: it ends at the cell nearest the goal).</summary>
+    public sealed record GridRoute(Vector3[] Points, (int X, int Y)[] Cells, float Cost, bool Complete);
+
+    /// <summary>The cheapest way across a tilemap (`maps`: the ground, then any layers over it), from world point `from`
+    /// to `to`, by the tilesets' "solid", "blocked" and "costs". No navmesh needed. Null if `from` can't be walked on.
+    /// `diagonal`: square and isometric maps step diagonally too (never cutting a blocked corner).</summary>
+    public static GridRoute? GridPath(Entity[] maps, Vector3 from, Vector3 to, bool diagonal = true) =>
+        Grid(maps, "from", Vec(from), "to", Vec(to), diagonal);
+
+    /// <summary>The same, from cell to cell.</summary>
+    public static GridRoute? GridPath(Entity[] maps, (int X, int Y) from, (int X, int Y) to, bool diagonal = true) =>
+        Grid(maps, "from_cell", new JsonArray(from.X, from.Y), "to_cell", new JsonArray(to.X, to.Y), diagonal);
+
+    /// <summary>One map: <see cref="GridPath(Entity[], Vector3, Vector3, bool)"/>.</summary>
+    public static GridRoute? GridPath(Entity map, Vector3 from, Vector3 to, bool diagonal = true) => GridPath([map], from, to, diagonal);
+
+    /// <summary>One map, cell to cell.</summary>
+    public static GridRoute? GridPath(Entity map, (int X, int Y) from, (int X, int Y) to, bool diagonal = true) => GridPath([map], from, to, diagonal);
+
+    private static GridRoute? Grid(Entity[] maps, string fromKey, JsonArray from, string toKey, JsonArray to, bool diagonal)
+    {
+        var ids = new JsonArray();
+        foreach (var m in maps) ids.Add(m.IdText);
+        var r = Op(new JsonObject { ["op"] = "grid_path", ["map"] = ids, [fromKey] = from, [toKey] = to, ["diagonal"] = diagonal });
+        if (r == null) return null;
+        var points = (r["points"] as JsonArray ?? []).Select(p => new Vector3(p![0]!.GetValue<float>(), p[1]!.GetValue<float>(), p[2]!.GetValue<float>())).ToArray();
+        var cells = (r["cells"] as JsonArray ?? []).Select(c => (c![0]!.GetValue<int>(), c[1]!.GetValue<int>())).ToArray();
+        return new GridRoute(points, cells, r["cost"]!.GetValue<float>(), r["complete"]!.GetValue<bool>());
+    }
+
     private static JsonArray Vec(Vector3 v) => new(v.X, v.Y, v.Z);
 
     private static JsonNode? Op(JsonObject request)

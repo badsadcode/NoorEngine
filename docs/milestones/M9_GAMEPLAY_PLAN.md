@@ -460,6 +460,29 @@ agent's own width), and can be boxed in by agents already standing at their goal
 Exceptions: agents are moved by navigation, not physics (no character controller with a nav_agent yet); no "make way" for
 agents standing in the way; tilemap grids are 9c; the editor's view of the navmesh 9d.
 
+## Part 9c result (2026-12-11)
+Done. **Grid paths**: `noor.nav.grid_path(map, from, to)` (C#'s `Nav.GridPath`) walks a tilemap's cells by what its
+tileset says (walls `solid`, water and lava the new `blocked`, slow ground the new `costs`), with layers over the ground
+(props), on square, isometric and hexagonal maps, from world points or cells, without a navmesh (`nav::grid_path`, A*,
+our own: Recast has nothing for grids). Changing a tile changes the next path. Sparky's Ashen Depths tiles and bestiary
+are in `art/ashen_depths`; her demo map, The Flooded Keep, is the test.
+
+Proved: paths against answers worked out by hand (round a wall with 4 and 8 neighbours, no corner cut; slow ground crossed
+when going round costs more and not when it costs less; the nearest cell for a goal that can't be reached; hexagons;
+the same path every time) and timed on a 256 × 256 map (about 4 ms corner to corner, a quarter of it blocked) (unit, `test_grid_paths.cpp`); in a real game, the
+cleric's way to the spider in The Flooded Keep: with the iron gate shut, 21 steps by a ladder through the crypt and
+the chapel, never through water or lava; the gate opened by a script, 18 steps through it; then walked; and round a
+wall on an isometric and a hexagonal map, ending on their goals. All against answers worked out apart (Dijkstra in
+Python, `tools/samples/make_flooded_keep.py`), in Lua in the project and C# in a built game (`player.navigation`).
+
+Found on the way: in Sparky's map the gate alone doesn't open a shorter way to the vault's key (a barrel and the lava
+close the smelter's side of it), which is why the test goes to the spider instead; the map had a story the generator's
+own Dijkstra caught before the engine was asked.
+
+Exceptions: paths go through cells where characters stand (they aren't part of the map: games mark taken cells
+themselves); no agent component for grids (a script walks the points, as the Keep's director does); the milestone's
+"agents reach their goals on a tilemap" is met by that script, not by a `nav_agent`.
+
 ## Highest risks (settle early)
 
 1. **UI: our own or a library.** A retained UI with layout, focus, gamepad navigation, text input and themes is a big

@@ -1,0 +1,12 @@
+{
+  "guid": "b5dd6188-35ad-56e3-a3ba-1ba479404234",
+  "importer": "texture",
+  "noor_meta": 1,
+  "settings": {
+    "kind": "color",
+    "max_size": 4096,
+    "mips": false,
+    "normal_convention": "opengl"
+  },
+  "source_sha256": "f4f8afbe7af5e0bb7e8776458ba891f3054f6fa618f40e04699822119543f59b"
+}

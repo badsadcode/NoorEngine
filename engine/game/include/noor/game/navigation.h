@@ -8,10 +8,12 @@
 // triangles' and settings' hash) still matches; otherwise it's baked there and then, with a warning that says how long it
 // took (noor_cli bake-nav, noor_cli build and the editor cook it ahead).
 
+#include "noor/nav/grid.h"
 #include "noor/nav/navmesh.h"
 #include "noor/runtime/world.h"
 
 #include <filesystem>
+#include <functional>
 #include <map>
 #include <memory>
 #include <optional>
@@ -37,9 +39,18 @@ namespace noor::game {
 // "stopping_distance": 0.1, "turn": true (faces where it walks)}. It moves on the fixed step, keeps its height above the
 // navmesh, and sends from its own entity: "arrived", "unreachable", "blocked" ({position}), and "nav_link" ({kind, id})
 // as it takes a link. It moves the entity itself: not together with a character controller.
+//
+// Grid paths (part 9c): no navmesh needed. {"op": "grid_path", "map": <tilemap entity> or [ground, layers...], "from",
+// "to" (world points [x, y, z], or "from_cell" / "to_cell" [x, y]), "diagonal": true} walks the cells of tilemaps (square,
+// isometric, hexagonal) by their tilesets: the first map is the ground (an empty cell there can't be walked on); a cell
+// can't be walked on if any map's tile there is "solid" or "blocked", and costs the most any of its tiles' "costs" say.
+// The maps are read cell by cell together, so layers line up (same layout, cell size and place). Answers {"cells",
+// "points" (cell centres in the world), "cost", "complete"}; grids are kept until a map's rows change.
 class NavigationSystem final : public runtime::System {
 public:
-    explicit NavigationSystem(std::filesystem::path project_root);
+    // `tileset` finds a tileset's file by its id (for grid paths; without it, grid paths say they can't).
+    using AssetFile = std::function<std::optional<std::filesystem::path>(const Guid&)>;
+    explicit NavigationSystem(std::filesystem::path project_root, AssetFile tileset = {});
     ~NavigationSystem() override;
     [[nodiscard]] std::string_view name() const override { return "navigation"; }
     void attached(runtime::World& world) override;
@@ -64,7 +75,15 @@ private:
     void join(runtime::World& world, const Guid& entity);
     std::variant<asset::Json, std::string> answer(runtime::World& world, const asset::Json& request);
 
+    std::variant<asset::Json, std::string> grid_path(runtime::World& world, const asset::Json& request);
+
     std::filesystem::path root_;
+    AssetFile tileset_file_;
+    struct GridCache {
+        std::uint64_t key = 0;
+        nav::Grid grid;
+    };
+    std::map<std::string, GridCache> grids_;  // by the maps' ids
     std::optional<Guid> level_;  // the level the navmesh is for
     bool uses_navigation_ = false;
     std::unique_ptr<nav::NavMesh> mesh_;

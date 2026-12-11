@@ -153,7 +153,11 @@ bool emitter_burst(World& w, const Guid& e, int count);
 //   {"op": "stop", "entity"}
 //   {"op": "agent", "entity"}               -> {"state": idle / moving / arrived / unreachable / blocked, "velocity", "link"}
 // Messages from the agent's entity: "arrived", "unreachable", "blocked" ({position}), "nav_link" ({kind, id}).
-// No navmesh in this level: the reason.
+// Grid paths (part 9c; no navmesh needed: game/navigation.h says how tiles count):
+//   {"op": "grid_path", "map": <entity> or [ground, layers...], "from", "to" (or "from_cell", "to_cell": [x, y]),
+//    "diagonal"?}                          -> {"cells": [[x, y]...], "points": [[x, y, z]...], "cost", "complete"}, or
+//                                             null if "from" can't be walked on
+// No navmesh in this level (for the others): the reason.
 [[nodiscard]] std::variant<asset::Json, std::string> navigation(World& w, const asset::Json& request);
 
 // ---- Levels (gameplay foundations, part 8; World::change_scene) ----

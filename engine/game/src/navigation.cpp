@@ -1,7 +1,10 @@
 // A level's navmesh: navigation.h says what and when.
 #include "noor/game/navigation.h"
 
+#include "noor/asset/tileset_asset.h"
 #include "noor/foundation/file_io.h"
+#include "noor/game/tilemap.h"
+#include "noor/nav/grid.h"
 #include "noor/foundation/log.h"
 #include "noor/physics/physics.h"
 #include "noor/runtime/script_api.h"
@@ -70,7 +73,7 @@ nav::Geometry nav_geometry(runtime::World& world, std::vector<std::string>* kind
     return g;
 }
 
-NavigationSystem::NavigationSystem(stdfs::path project_root) : root_(std::move(project_root)) {}
+NavigationSystem::NavigationSystem(stdfs::path project_root, AssetFile tileset) : root_(std::move(project_root)), tileset_file_(std::move(tileset)) {}
 NavigationSystem::~NavigationSystem() = default;
 
 void NavigationSystem::entity_started(runtime::World&, scene::Entity& entity) {
@@ -209,6 +212,7 @@ void NavigationSystem::prepare(runtime::World& world) {
 }
 
 std::variant<Json, std::string> NavigationSystem::answer(runtime::World& world, const Json& request) {
+    if (request.value("op", std::string()) == "grid_path") return grid_path(world, request);  // no navmesh needed
     if (level_ != world.scene().id) prepare(world);  // asked before this level's first update
     if (!uses_navigation_) return std::string("this level has no navmesh: add a navmesh component to an entity in it");
     if (!mesh_) return std::string("this level's navmesh couldn't be made (the log says why)");
@@ -266,7 +270,107 @@ std::variant<Json, std::string> NavigationSystem::answer(runtime::World& world, 
         for (const auto& p : path->points) points.push_back({p.x, p.y, p.z});
         return Json{{"points", std::move(points)}, {"complete", path->complete}};
     }
-    return std::format("navigation: no op \"{}\" (path, closest, info, move, stop, agent)", op);
+    return std::format("navigation: no op \"{}\" (path, closest, info, move, stop, agent, grid_path)", op);
+}
+
+std::variant<Json, std::string> NavigationSystem::grid_path(runtime::World& world, const Json& request) {
+    // The maps: one entity, or the ground and its layers.
+    std::vector<Guid> ids;
+    const auto add_id = [&ids](const Json& v) {
+        if (!v.is_string()) return false;
+        auto id = Guid::parse(v.get<std::string>());
+        if (id) ids.push_back(*id);
+        return id.has_value();
+    };
+    bool ok = request.contains("map");
+    if (ok && request["map"].is_array())
+        for (const auto& v : request["map"]) ok = ok && add_id(v);
+    else if (ok)
+        ok = add_id(request["map"]);
+    if (!ok || ids.empty()) return std::string("grid_path: \"map\" is a tilemap entity, or a list of them (the ground first)");
+    if (!tileset_file_) return std::string("grid_path: tilesets can't be found here");
+    struct Layer {
+        const scene::Entity* entity = nullptr;
+        std::shared_ptr<const asset::TileGrid> tiles;
+        asset::Tileset tileset;
+    };
+    std::vector<Layer> layers;
+    std::string name;
+    std::uint64_t key = 1469598103934665603ull;
+    const auto mix = [&key](std::uint64_t v) { key = (key ^ v) * 1099511628211ull; };
+    for (const auto& id : ids) {
+        const auto* e = world.find(id);
+        if (!e) return std::format("grid_path: no entity {}", id.to_string());
+        if (!e->has("tilemap")) return std::format("grid_path: {} has no tilemap component", e->name);
+        const Json& c = e->components.at("tilemap");
+        const auto ts = asset::guid_field(c, "tileset");
+        const auto file = ts ? tileset_file_(*ts) : std::nullopt;
+        if (!file) return std::format("grid_path: {}'s tileset can't be found", e->name);
+        auto tileset = asset::load_tileset_file(*file);
+        if (!tileset) return std::format("grid_path: {}", tileset.error().message);
+        Layer l{e, tile_grid(c), std::move(*tileset)};
+        if (!l.tiles) return std::format("grid_path: {}'s rows can't be read", e->name);
+        mix(l.tiles->hash);
+        mix(std::hash<std::string>{}(c.value("layout", std::string("square"))));
+        mix(std::hash<std::string>{}(asset::tileset_file_json(l.tileset).dump()));
+        name += id.to_string();
+        layers.push_back(std::move(l));
+    }
+    const auto& ground = layers.front();
+    const TilemapSettings settings = tilemap_settings(ground.entity->components.at("tilemap"));
+    auto& cache = grids_[name];
+    if (cache.key != key || cache.grid.cost.empty()) {
+        nav::Grid g;
+        g.shape = settings.layout == TileLayout::Hexagonal ? nav::Grid::Shape::Hexagonal : nav::Grid::Shape::Square;
+        g.width = ground.tiles->width;
+        g.height = ground.tiles->height;
+        g.cost.assign(static_cast<std::size_t>(g.width) * static_cast<std::size_t>(g.height), 1.0f);
+        for (int y = 0; y < g.height; ++y)
+            for (int x = 0; x < g.width; ++x) {
+                float& cost = g.cost[static_cast<std::size_t>(y) * static_cast<std::size_t>(g.width) + static_cast<std::size_t>(x)];
+                if (ground.tiles->at(x, y) < 0) cost = -1.0f;  // nothing to stand on
+                for (const auto& l : layers) {
+                    const int t = l.tiles->at(x, y);
+                    if (t < 0 || cost < 0) continue;
+                    if (l.tileset.solid.contains(t) || l.tileset.blocked.contains(t)) cost = -1.0f;
+                    else if (const auto it = l.tileset.costs.find(t); it != l.tileset.costs.end()) cost = std::max(cost, it->second);
+                }
+            }
+        cache = {key, std::move(g)};
+    }
+    const nav::Grid& grid = cache.grid;
+    // Where the ground map is in the world: cells to points and back.
+    math::Mat4 world_m = math::Mat4::identity();
+    for (std::size_t i = 0; i < world.scene().entities.size(); ++i)
+        if (world.scene().entities[i].id == ground.entity->id) world_m = world.scene().world_matrix(i);
+    const math::Mat4 local_m = math::inverse(world_m);
+    const auto cell_of = [&](const char* point_key, const char* cell_key) -> std::optional<nav::GridCell> {
+        if (const auto it = request.find(cell_key); it != request.end()) {
+            if (!it->is_array() || it->size() != 2 || !(*it)[0].is_number_integer() || !(*it)[1].is_number_integer()) return std::nullopt;
+            return nav::GridCell{(*it)[0].get<int>(), (*it)[1].get<int>()};
+        }
+        const auto it = request.find(point_key);
+        if (it == request.end() || !it->is_array() || it->size() != 3) return std::nullopt;
+        for (const auto& v : *it)
+            if (!v.is_number()) return std::nullopt;
+        const math::Vec3 p = local_m.transform_point({(*it)[0].get<float>(), (*it)[1].get<float>(), (*it)[2].get<float>()});
+        const Cell c = cell_at(settings.layout, settings.cell, {p.x, p.y});
+        return nav::GridCell{c.x, c.y};
+    };
+    const auto from = cell_of("from", "from_cell"), to = cell_of("to", "to_cell");
+    if (!from || !to) return std::string("grid_path: \"from\" and \"to\" are [x, y, z] (or \"from_cell\" and \"to_cell\": [x, y])");
+    nav::GridOptions options;
+    options.diagonal = request.value("diagonal", true);
+    const auto path = nav::grid_path(grid, *from, *to, options);
+    if (!path) return Json(nullptr);  // starting on a cell that can't be walked on
+    Json cells = Json::array(), points = Json::array();
+    for (const auto& c : path->cells) {
+        cells.push_back({c.x, c.y});
+        const math::Vec2 local = cell_centre(settings.layout, settings.cell, c.x, c.y);
+        const math::Vec3 p = world_m.transform_point({local.x, local.y, 0.0f});
+        points.push_back({p.x, p.y, p.z});
+    }
+    return Json{{"cells", std::move(cells)}, {"points", std::move(points)}, {"cost", path->cost}, {"complete", path->complete}};
 }
 
 Result<std::optional<nav::BakeStats>> cook_navigation(runtime::World& world, const stdfs::path& project_root) {

@@ -53,6 +53,17 @@ Result<Tileset> parse_tileset(const Json& file) {
     t.solid = int_set(file, "solid");
     t.one_way = int_set(file, "one_way");
     t.floor = int_set(file, "floor");
+    t.blocked = int_set(file, "blocked");
+    if (const auto it = file.find("costs"); it != file.end()) {
+        if (!it->is_object()) return fail(ErrorCode::InvalidArgument, "\"costs\" is {\"tile\": cost, ...}");
+        for (const auto& [k, v] : it->items()) {
+            int tile = -1;
+            const auto [end, ec] = std::from_chars(k.data(), k.data() + k.size(), tile);
+            if (ec != std::errc{} || end != k.data() + k.size() || tile < 0 || !v.is_number() || v.get<float>() < 1.0f)
+                return fail(ErrorCode::InvalidArgument, std::format("\"costs\": \"{}\" should be a tile number and a cost of 1 or more", k));
+            t.costs[tile] = v.get<float>();
+        }
+    }
     return t;
 }
 
@@ -74,6 +85,14 @@ Json tileset_file_json(const Tileset& t) {
     if (!t.floor.empty()) {  // only when there are any: older files stay as they were
         j["floor"] = Json::array();
         for (int s : t.floor) j["floor"].push_back(s);
+    }
+    if (!t.blocked.empty()) {
+        j["blocked"] = Json::array();
+        for (int s : t.blocked) j["blocked"].push_back(s);
+    }
+    if (!t.costs.empty()) {
+        j["costs"] = Json::object();
+        for (const auto& [tile, cost] : t.costs) j["costs"][std::to_string(tile)] = cost;
     }
     return j;
 }

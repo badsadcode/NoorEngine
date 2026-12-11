@@ -1,0 +1,18 @@
+{
+  "noor_sprite": 1,
+  "name": "ashen-depths",
+  "texture": "b5dd6188-35ad-56e3-a3ba-1ba479404234",
+  "grid": {
+    "columns": 20,
+    "rows": 10,
+    "margin": 0,
+    "spacing": 0
+  },
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "pixels_per_metre": 16,
+  "filter": "nearest",
+  "animations": {}
+}

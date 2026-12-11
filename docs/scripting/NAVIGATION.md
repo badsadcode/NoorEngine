@@ -21,6 +21,43 @@ Vector3? spot = Nav.Closest(clickPoint);
 as close to it as the walker can get. Both take an optional **reach** (metres, default 2): how far an end may be from
 the navmesh and still count.
 
+## Grid paths: tilemaps (no navmesh)
+
+Roguelikes, tactics games and top-down 2D games think in cells. Ask a **tilemap** the way, and it walks its cells by
+what its tileset says of each tile. No navmesh, nothing to bake.
+
+```lua
+local maps = { noor.find("Ground"), noor.find("Props") }   -- the ground, then any layers over it (or one map alone)
+local route = noor.nav.grid_path(maps, self.entity:position(), goal)   -- world points (vectors) or cells ({x, y})
+if route then
+    -- route.points: each cell's centre in the world, start to goal; route.cells: {{x, y}...}; route.cost; route.complete
+end
+noor.nav.grid_path(maps, {3, 7}, {15, 3}, { diagonal = false })   -- cell to cell, 4 neighbours
+```
+
+```csharp
+var route = Nav.GridPath([ground, props], Entity.Position, goal);   // or cells: (3, 7), (15, 3); or one map
+if (route != null) { /* route.Points, route.Cells, route.Cost, route.Complete */ }
+```
+
+What a cell costs comes from the tileset ([Tilemaps](../fx/TILEMAPS.md#the-tileset-noortileset)):
+
+- **`solid`** tiles (walls) and **`blocked`** tiles (water, lava, a pit: nothing collides, but nobody walks there)
+  can't be entered. Neither can a cell with no ground tile (the first map): there's nothing to stand on.
+- **`costs`** make some tiles dearer to cross (`{"18": 3}`: marsh costs three steps), so paths go round them when
+  that's cheaper, and through them when it isn't. Any other tile costs 1.
+- With layers, a cell can't be entered if any layer's tile there can't, and costs the most any of them says. The maps
+  are read cell by cell together, so they must line up (the same layout, cell size and place).
+
+Square and isometric maps step to 8 neighbours (diagonals cost √2, and never cut the corner of a blocked cell; or 4 with
+`diagonal = false`); hexagonal maps to their 6. The same map always gives the same path. If the goal can't be reached,
+`complete` is `false` and the path ends at the reachable cell nearest it; if the start can't be walked on, the answer is
+`nil`. Change a tile (`e:set_tile`, a door opening) and the next path knows: grids are kept until a map's rows change.
+
+Characters aren't part of the map: paths go through cells where others stand. A game that minds marks those cells
+itself (a "taken" layer of its own, or a check before each step). The Keep scenes in the tests are a whole example:
+Sparky's Flooded Keep, where the way to the vault changes when the iron gate opens.
+
 ## Agents: walking by themselves
 
 Give a character a **`nav_agent`** component (Inspector ▸ Add component ▸ Navigation ▸ Navigation agent), tell it
@@ -98,11 +135,13 @@ The project's `Settings/navigation.json`, and any field on the `navmesh` compone
 On the test machine Hillside (157,782 triangles of terrain and trees) bakes in about 450 ms into 421 tiles; a small
 level in a few milliseconds. A crowd of 100 agents crossing an open floor in two groups: a step 0.2 to 0.3 ms on average,
 0.5 ms at worst; 94 arrived and 6 were blocked (boxed into pockets by agents already standing at their goals). A path across a simple floor of 16 tiles took about 2 µs; busier levels take longer (not
-measured yet). Cooked, a level starts without baking at all.
+measured yet). Cooked, a level starts without baking at all. Grid paths: corner to corner across a
+256 × 256 map with a quarter of its cells blocked, about 4 ms (366 cells; 3.6 and 4.0 ms in two runs); The Flooded Keep
+(25 × 17) too quick to see in its frame. A game asking for many long paths at once can spread them over frames.
 
 ## Not yet
 
-Grid paths on tilemaps (9c); seeing
+Grid paths that know where characters stand, or agents that walk grids by themselves (a script walks the points); seeing
 the navmesh in the editor and a Bake button (9d); rooms added while playing (part 8b) aren't in the navmesh until it's
 baked with them; one agent size per level; agents moved by physics (a character controller walking a path: for now, a
 script can follow `noor.nav.path`'s points); agents asking others to make way. How it's built: [ADR-042](../decisions/ADR-042-navigation.md).

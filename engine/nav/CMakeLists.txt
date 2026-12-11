@@ -3,6 +3,7 @@
 noor_add_module(nav
     SOURCES
         src/navmesh.cpp
+        src/grid.cpp
     PUBLIC_DEPS
         noor::foundation
         noor::asset

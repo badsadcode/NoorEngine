@@ -1,0 +1,2490 @@
+{
+  "title": "Ashen Depths: Bestiary & Folk",
+  "columns": 20,
+  "rows": 10,
+  "index_base": 0,
+  "margin": 0,
+  "spacing": 0,
+  "files": {
+    "8": {
+      "png": "ashen-depths-bestiary-8x8.png",
+      "tile_px": 8
+    },
+    "16": {
+      "png": "ashen-depths-bestiary-16x16.png",
+      "tile_px": 16
+    }
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "ash-vanguard",
+      "column": 0,
+      "row": 0,
+      "kind": "character",
+      "category": "Adventurers",
+      "sprites": {
+        "8": "sprites/8x8/ash-vanguard.png",
+        "16": "sprites/16x16/ash-vanguard.png"
+      }
+    },
+    {
+      "id": 1,
+      "name": "lantern-monk",
+      "column": 1,
+      "row": 0,
+      "kind": "character",
+      "category": "Adventurers",
+      "sprites": {
+        "8": "sprites/8x8/lantern-monk.png",
+        "16": "sprites/16x16/lantern-monk.png"
+      }
+    },
+    {
+      "id": 2,
+      "name": "gutter-acrobat",
+      "column": 2,
+      "row": 0,
+      "kind": "character",
+      "category": "Adventurers",
+      "sprites": {
+        "8": "sprites/8x8/gutter-acrobat.png",
+        "16": "sprites/16x16/gutter-acrobat.png"
+      }
+    },
+    {
+      "id": 3,
+      "name": "rain-seer",
+      "column": 3,
+      "row": 0,
+      "kind": "character",
+      "category": "Adventurers",
+      "sprites": {
+        "8": "sprites/8x8/rain-seer.png",
+        "16": "sprites/16x16/rain-seer.png"
+      }
+    },
+    {
+      "id": 4,
+      "name": "cinder-duelist",
+      "column": 4,
+      "row": 0,
+      "kind": "character",
+      "category": "Adventurers",
+      "sprites": {
+        "8": "sprites/8x8/cinder-duelist.png",
+        "16": "sprites/16x16/cinder-duelist.png"
+      }
+    },
+    {
+      "id": 5,
+      "name": "wren-huntress",
+      "column": 5,
+      "row": 0,
+      "kind": "character",
+      "category": "Adventurers",
+      "sprites": {
+        "8": "sprites/8x8/wren-huntress.png",
+        "16": "sprites/16x16/wren-huntress.png"
+      }
+    },
+    {
+      "id": 6,
+      "name": "salt-oathkeeper",
+      "column": 6,
+      "row": 0,
+      "kind": "character",
+      "category": "Adventurers",
+      "sprites": {
+        "8": "sprites/8x8/salt-oathkeeper.png",
+        "16": "sprites/16x16/salt-oathkeeper.png"
+      }
+    },
+    {
+      "id": 7,
+      "name": "finch-thaumaturge",
+      "column": 7,
+      "row": 0,
+      "kind": "character",
+      "category": "Adventurers",
+      "sprites": {
+        "8": "sprites/8x8/finch-thaumaturge.png",
+        "16": "sprites/16x16/finch-thaumaturge.png"
+      }
+    },
+    {
+      "id": 8,
+      "name": "thorn-druid",
+      "column": 8,
+      "row": 0,
+      "kind": "character",
+      "category": "Adventurers",
+      "sprites": {
+        "8": "sprites/8x8/thorn-druid.png",
+        "16": "sprites/16x16/thorn-druid.png"
+      }
+    },
+    {
+      "id": 9,
+      "name": "bell-warden",
+      "column": 9,
+      "row": 0,
+      "kind": "character",
+      "category": "Adventurers",
+      "sprites": {
+        "8": "sprites/8x8/bell-warden.png",
+        "16": "sprites/16x16/bell-warden.png"
+      }
+    },
+    {
+      "id": 10,
+      "name": "sable-mercenary",
+      "column": 10,
+      "row": 0,
+      "kind": "character",
+      "category": "Adventurers",
+      "sprites": {
+        "8": "sprites/8x8/sable-mercenary.png",
+        "16": "sprites/16x16/sable-mercenary.png"
+      }
+    },
+    {
+      "id": 11,
+      "name": "bolt-tinkerer",
+      "column": 11,
+      "row": 0,
+      "kind": "character",
+      "category": "Adventurers",
+      "sprites": {
+        "8": "sprites/8x8/bolt-tinkerer.png",
+        "16": "sprites/16x16/bolt-tinkerer.png"
+      }
+    },
+    {
+      "id": 12,
+      "name": "rune-fencer",
+      "column": 12,
+      "row": 0,
+      "kind": "character",
+      "category": "Adventurers",
+      "sprites": {
+        "8": "sprites/8x8/rune-fencer.png",
+        "16": "sprites/16x16/rune-fencer.png"
+      }
+    },
+    {
+      "id": 13,
+      "name": "wind-pilgrim",
+      "column": 13,
+      "row": 0,
+      "kind": "character",
+      "category": "Adventurers",
+      "sprites": {
+        "8": "sprites/8x8/wind-pilgrim.png",
+        "16": "sprites/16x16/wind-pilgrim.png"
+      }
+    },
+    {
+      "id": 14,
+      "name": "sun-dancer",
+      "column": 14,
+      "row": 0,
+      "kind": "character",
+      "category": "Adventurers",
+      "sprites": {
+        "8": "sprites/8x8/sun-dancer.png",
+        "16": "sprites/16x16/sun-dancer.png"
+      }
+    },
+    {
+      "id": 15,
+      "name": "flint-brawler",
+      "column": 15,
+      "row": 0,
+      "kind": "character",
+      "category": "Adventurers",
+      "sprites": {
+        "8": "sprites/8x8/flint-brawler.png",
+        "16": "sprites/16x16/flint-brawler.png"
+      }
+    },
+    {
+      "id": 16,
+      "name": "coal-sapper",
+      "column": 16,
+      "row": 0,
+      "kind": "character",
+      "category": "Adventurers",
+      "sprites": {
+        "8": "sprites/8x8/coal-sapper.png",
+        "16": "sprites/16x16/coal-sapper.png"
+      }
+    },
+    {
+      "id": 17,
+      "name": "reed-alchemist",
+      "column": 17,
+      "row": 0,
+      "kind": "character",
+      "category": "Adventurers",
+      "sprites": {
+        "8": "sprites/8x8/reed-alchemist.png",
+        "16": "sprites/16x16/reed-alchemist.png"
+      }
+    },
+    {
+      "id": 18,
+      "name": "rime-bard",
+      "column": 18,
+      "row": 0,
+      "kind": "character",
+      "category": "Adventurers",
+      "sprites": {
+        "8": "sprites/8x8/rime-bard.png",
+        "16": "sprites/16x16/rime-bard.png"
+      }
+    },
+    {
+      "id": 19,
+      "name": "white-archer",
+      "column": 19,
+      "row": 0,
+      "kind": "character",
+      "category": "Adventurers",
+      "sprites": {
+        "8": "sprites/8x8/white-archer.png",
+        "16": "sprites/16x16/white-archer.png"
+      }
+    },
+    {
+      "id": 20,
+      "name": "millstone-baker",
+      "column": 0,
+      "row": 1,
+      "kind": "npc",
+      "category": "Town & trade",
+      "sprites": {
+        "8": "sprites/8x8/millstone-baker.png",
+        "16": "sprites/16x16/millstone-baker.png"
+      }
+    },
+    {
+      "id": 21,
+      "name": "orchard-keeper",
+      "column": 1,
+      "row": 1,
+      "kind": "npc",
+      "category": "Town & trade",
+      "sprites": {
+        "8": "sprites/8x8/orchard-keeper.png",
+        "16": "sprites/16x16/orchard-keeper.png"
+      }
+    },
+    {
+      "id": 22,
+      "name": "candle-seller",
+      "column": 2,
+      "row": 1,
+      "kind": "npc",
+      "category": "Town & trade",
+      "sprites": {
+        "8": "sprites/8x8/candle-seller.png",
+        "16": "sprites/16x16/candle-seller.png"
+      }
+    },
+    {
+      "id": 23,
+      "name": "ink-scribe",
+      "column": 3,
+      "row": 1,
+      "kind": "npc",
+      "category": "Town & trade",
+      "sprites": {
+        "8": "sprites/8x8/ink-scribe.png",
+        "16": "sprites/16x16/ink-scribe.png"
+      }
+    },
+    {
+      "id": 24,
+      "name": "canal-ferryman",
+      "column": 4,
+      "row": 1,
+      "kind": "npc",
+      "category": "Town & trade",
+      "sprites": {
+        "8": "sprites/8x8/canal-ferryman.png",
+        "16": "sprites/16x16/canal-ferryman.png"
+      }
+    },
+    {
+      "id": 25,
+      "name": "turnip-farmer",
+      "column": 5,
+      "row": 1,
+      "kind": "npc",
+      "category": "Town & trade",
+      "sprites": {
+        "8": "sprites/8x8/turnip-farmer.png",
+        "16": "sprites/16x16/turnip-farmer.png"
+      }
+    },
+    {
+      "id": 26,
+      "name": "guild-goldsmith",
+      "column": 6,
+      "row": 1,
+      "kind": "npc",
+      "category": "Town & trade",
+      "sprites": {
+        "8": "sprites/8x8/guild-goldsmith.png",
+        "16": "sprites/16x16/guild-goldsmith.png"
+      }
+    },
+    {
+      "id": 27,
+      "name": "wool-dyer",
+      "column": 7,
+      "row": 1,
+      "kind": "npc",
+      "category": "Town & trade",
+      "sprites": {
+        "8": "sprites/8x8/wool-dyer.png",
+        "16": "sprites/16x16/wool-dyer.png"
+      }
+    },
+    {
+      "id": 28,
+      "name": "herbal-midwife",
+      "column": 8,
+      "row": 1,
+      "kind": "npc",
+      "category": "Town & trade",
+      "sprites": {
+        "8": "sprites/8x8/herbal-midwife.png",
+        "16": "sprites/16x16/herbal-midwife.png"
+      }
+    },
+    {
+      "id": 29,
+      "name": "crooked-fisher",
+      "column": 9,
+      "row": 1,
+      "kind": "npc",
+      "category": "Town & trade",
+      "sprites": {
+        "8": "sprites/8x8/crooked-fisher.png",
+        "16": "sprites/16x16/crooked-fisher.png"
+      }
+    },
+    {
+      "id": 30,
+      "name": "post-road-courier",
+      "column": 10,
+      "row": 1,
+      "kind": "npc",
+      "category": "Town & trade",
+      "sprites": {
+        "8": "sprites/8x8/post-road-courier.png",
+        "16": "sprites/16x16/post-road-courier.png"
+      }
+    },
+    {
+      "id": 31,
+      "name": "coppersmith",
+      "column": 11,
+      "row": 1,
+      "kind": "npc",
+      "category": "Town & trade",
+      "sprites": {
+        "8": "sprites/8x8/coppersmith.png",
+        "16": "sprites/16x16/coppersmith.png"
+      }
+    },
+    {
+      "id": 32,
+      "name": "stone-mason",
+      "column": 12,
+      "row": 1,
+      "kind": "npc",
+      "category": "Town & trade",
+      "sprites": {
+        "8": "sprites/8x8/stone-mason.png",
+        "16": "sprites/16x16/stone-mason.png"
+      }
+    },
+    {
+      "id": 33,
+      "name": "relic-appraiser",
+      "column": 13,
+      "row": 1,
+      "kind": "npc",
+      "category": "Town & trade",
+      "sprites": {
+        "8": "sprites/8x8/relic-appraiser.png",
+        "16": "sprites/16x16/relic-appraiser.png"
+      }
+    },
+    {
+      "id": 34,
+      "name": "bellows-helper",
+      "column": 14,
+      "row": 1,
+      "kind": "npc",
+      "category": "Town & trade",
+      "sprites": {
+        "8": "sprites/8x8/bellows-helper.png",
+        "16": "sprites/16x16/bellows-helper.png"
+      }
+    },
+    {
+      "id": 35,
+      "name": "roving-peddler",
+      "column": 15,
+      "row": 1,
+      "kind": "npc",
+      "category": "Town & trade",
+      "sprites": {
+        "8": "sprites/8x8/roving-peddler.png",
+        "16": "sprites/16x16/roving-peddler.png"
+      }
+    },
+    {
+      "id": 36,
+      "name": "village-fiddler",
+      "column": 16,
+      "row": 1,
+      "kind": "npc",
+      "category": "Town & trade",
+      "sprites": {
+        "8": "sprites/8x8/village-fiddler.png",
+        "16": "sprites/16x16/village-fiddler.png"
+      }
+    },
+    {
+      "id": 37,
+      "name": "night-watchman",
+      "column": 17,
+      "row": 1,
+      "kind": "npc",
+      "category": "Town & trade",
+      "sprites": {
+        "8": "sprites/8x8/night-watchman.png",
+        "16": "sprites/16x16/night-watchman.png"
+      }
+    },
+    {
+      "id": 38,
+      "name": "caravan-cook",
+      "column": 18,
+      "row": 1,
+      "kind": "npc",
+      "category": "Town & trade",
+      "sprites": {
+        "8": "sprites/8x8/caravan-cook.png",
+        "16": "sprites/16x16/caravan-cook.png"
+      }
+    },
+    {
+      "id": 39,
+      "name": "moth-librarian",
+      "column": 19,
+      "row": 1,
+      "kind": "npc",
+      "category": "Town & trade",
+      "sprites": {
+        "8": "sprites/8x8/moth-librarian.png",
+        "16": "sprites/16x16/moth-librarian.png"
+      }
+    },
+    {
+      "id": 40,
+      "name": "tower-captain",
+      "column": 0,
+      "row": 2,
+      "kind": "npc",
+      "category": "Orders & outlaws",
+      "sprites": {
+        "8": "sprites/8x8/tower-captain.png",
+        "16": "sprites/16x16/tower-captain.png"
+      }
+    },
+    {
+      "id": 41,
+      "name": "ossuary-abbot",
+      "column": 1,
+      "row": 2,
+      "kind": "npc",
+      "category": "Orders & outlaws",
+      "sprites": {
+        "8": "sprites/8x8/ossuary-abbot.png",
+        "16": "sprites/16x16/ossuary-abbot.png"
+      }
+    },
+    {
+      "id": 42,
+      "name": "salt-abbess",
+      "column": 2,
+      "row": 2,
+      "kind": "npc",
+      "category": "Orders & outlaws",
+      "sprites": {
+        "8": "sprites/8x8/salt-abbess.png",
+        "16": "sprites/16x16/salt-abbess.png"
+      }
+    },
+    {
+      "id": 43,
+      "name": "gate-halberdier",
+      "column": 3,
+      "row": 2,
+      "kind": "npc",
+      "category": "Orders & outlaws",
+      "sprites": {
+        "8": "sprites/8x8/gate-halberdier.png",
+        "16": "sprites/16x16/gate-halberdier.png"
+      }
+    },
+    {
+      "id": 44,
+      "name": "silt-bandit",
+      "column": 4,
+      "row": 2,
+      "kind": "npc",
+      "category": "Orders & outlaws",
+      "sprites": {
+        "8": "sprites/8x8/silt-bandit.png",
+        "16": "sprites/16x16/silt-bandit.png"
+      }
+    },
+    {
+      "id": 45,
+      "name": "river-smuggler",
+      "column": 5,
+      "row": 2,
+      "kind": "npc",
+      "category": "Orders & outlaws",
+      "sprites": {
+        "8": "sprites/8x8/river-smuggler.png",
+        "16": "sprites/16x16/river-smuggler.png"
+      }
+    },
+    {
+      "id": 46,
+      "name": "black-banner-bearer",
+      "column": 6,
+      "row": 2,
+      "kind": "npc",
+      "category": "Orders & outlaws",
+      "sprites": {
+        "8": "sprites/8x8/black-banner-bearer.png",
+        "16": "sprites/16x16/black-banner-bearer.png"
+      }
+    },
+    {
+      "id": 47,
+      "name": "rust-priest",
+      "column": 7,
+      "row": 2,
+      "kind": "npc",
+      "category": "Orders & outlaws",
+      "sprites": {
+        "8": "sprites/8x8/rust-priest.png",
+        "16": "sprites/16x16/rust-priest.png"
+      }
+    },
+    {
+      "id": 48,
+      "name": "amber-inquisitor",
+      "column": 8,
+      "row": 2,
+      "kind": "npc",
+      "category": "Orders & outlaws",
+      "sprites": {
+        "8": "sprites/8x8/amber-inquisitor.png",
+        "16": "sprites/16x16/amber-inquisitor.png"
+      }
+    },
+    {
+      "id": 49,
+      "name": "mire-scout",
+      "column": 9,
+      "row": 2,
+      "kind": "npc",
+      "category": "Orders & outlaws",
+      "sprites": {
+        "8": "sprites/8x8/mire-scout.png",
+        "16": "sprites/16x16/mire-scout.png"
+      }
+    },
+    {
+      "id": 50,
+      "name": "crystal-herald",
+      "column": 10,
+      "row": 2,
+      "kind": "npc",
+      "category": "Orders & outlaws",
+      "sprites": {
+        "8": "sprites/8x8/crystal-herald.png",
+        "16": "sprites/16x16/crystal-herald.png"
+      }
+    },
+    {
+      "id": 51,
+      "name": "mask-ambassador",
+      "column": 11,
+      "row": 2,
+      "kind": "npc",
+      "category": "Orders & outlaws",
+      "sprites": {
+        "8": "sprites/8x8/mask-ambassador.png",
+        "16": "sprites/16x16/mask-ambassador.png"
+      }
+    },
+    {
+      "id": 52,
+      "name": "quarry-overseer",
+      "column": 12,
+      "row": 2,
+      "kind": "npc",
+      "category": "Orders & outlaws",
+      "sprites": {
+        "8": "sprites/8x8/quarry-overseer.png",
+        "16": "sprites/16x16/quarry-overseer.png"
+      }
+    },
+    {
+      "id": 53,
+      "name": "circle-neophyte",
+      "column": 13,
+      "row": 2,
+      "kind": "npc",
+      "category": "Orders & outlaws",
+      "sprites": {
+        "8": "sprites/8x8/circle-neophyte.png",
+        "16": "sprites/16x16/circle-neophyte.png"
+      }
+    },
+    {
+      "id": 54,
+      "name": "winter-exile",
+      "column": 14,
+      "row": 2,
+      "kind": "npc",
+      "category": "Orders & outlaws",
+      "sprites": {
+        "8": "sprites/8x8/winter-exile.png",
+        "16": "sprites/16x16/winter-exile.png"
+      }
+    },
+    {
+      "id": 55,
+      "name": "sun-archivist",
+      "column": 15,
+      "row": 2,
+      "kind": "npc",
+      "category": "Orders & outlaws",
+      "sprites": {
+        "8": "sprites/8x8/sun-archivist.png",
+        "16": "sprites/16x16/sun-archivist.png"
+      }
+    },
+    {
+      "id": 56,
+      "name": "tunnel-rebel",
+      "column": 16,
+      "row": 2,
+      "kind": "npc",
+      "category": "Orders & outlaws",
+      "sprites": {
+        "8": "sprites/8x8/tunnel-rebel.png",
+        "16": "sprites/16x16/tunnel-rebel.png"
+      }
+    },
+    {
+      "id": 57,
+      "name": "iron-marshall",
+      "column": 17,
+      "row": 2,
+      "kind": "npc",
+      "category": "Orders & outlaws",
+      "sprites": {
+        "8": "sprites/8x8/iron-marshall.png",
+        "16": "sprites/16x16/iron-marshall.png"
+      }
+    },
+    {
+      "id": 58,
+      "name": "mint-apothecary",
+      "column": 18,
+      "row": 2,
+      "kind": "npc",
+      "category": "Orders & outlaws",
+      "sprites": {
+        "8": "sprites/8x8/mint-apothecary.png",
+        "16": "sprites/16x16/mint-apothecary.png"
+      }
+    },
+    {
+      "id": 59,
+      "name": "hollow-jester",
+      "column": 19,
+      "row": 2,
+      "kind": "npc",
+      "category": "Orders & outlaws",
+      "sprites": {
+        "8": "sprites/8x8/hollow-jester.png",
+        "16": "sprites/16x16/hollow-jester.png"
+      }
+    },
+    {
+      "id": 60,
+      "name": "ridge-wolf",
+      "column": 0,
+      "row": 3,
+      "kind": "creature",
+      "category": "Wild beasts and companions",
+      "sprites": {
+        "8": "sprites/8x8/ridge-wolf.png",
+        "16": "sprites/16x16/ridge-wolf.png"
+      }
+    },
+    {
+      "id": 61,
+      "name": "silverback-wolf",
+      "column": 1,
+      "row": 3,
+      "kind": "creature",
+      "category": "Wild beasts and companions",
+      "variant_of": "ridge-wolf",
+      "sprites": {
+        "8": "sprites/8x8/silverback-wolf.png",
+        "16": "sprites/16x16/silverback-wolf.png"
+      }
+    },
+    {
+      "id": 62,
+      "name": "bramble-boar",
+      "column": 2,
+      "row": 3,
+      "kind": "creature",
+      "category": "Wild beasts and companions",
+      "sprites": {
+        "8": "sprites/8x8/bramble-boar.png",
+        "16": "sprites/16x16/bramble-boar.png"
+      }
+    },
+    {
+      "id": 63,
+      "name": "tuskback-boar",
+      "column": 3,
+      "row": 3,
+      "kind": "creature",
+      "category": "Wild beasts and companions",
+      "variant_of": "bramble-boar",
+      "sprites": {
+        "8": "sprites/8x8/tuskback-boar.png",
+        "16": "sprites/16x16/tuskback-boar.png"
+      }
+    },
+    {
+      "id": 64,
+      "name": "foxling",
+      "column": 4,
+      "row": 3,
+      "kind": "creature",
+      "category": "Wild beasts and companions",
+      "sprites": {
+        "8": "sprites/8x8/foxling.png",
+        "16": "sprites/16x16/foxling.png"
+      }
+    },
+    {
+      "id": 65,
+      "name": "emberbrush",
+      "column": 5,
+      "row": 3,
+      "kind": "creature",
+      "category": "Wild beasts and companions",
+      "variant_of": "foxling",
+      "sprites": {
+        "8": "sprites/8x8/emberbrush.png",
+        "16": "sprites/16x16/emberbrush.png"
+      }
+    },
+    {
+      "id": 66,
+      "name": "stag",
+      "column": 6,
+      "row": 3,
+      "kind": "creature",
+      "category": "Wild beasts and companions",
+      "sprites": {
+        "8": "sprites/8x8/stag.png",
+        "16": "sprites/16x16/stag.png"
+      }
+    },
+    {
+      "id": 67,
+      "name": "velvet-elk",
+      "column": 7,
+      "row": 3,
+      "kind": "creature",
+      "category": "Wild beasts and companions",
+      "variant_of": "stag",
+      "sprites": {
+        "8": "sprites/8x8/velvet-elk.png",
+        "16": "sprites/16x16/velvet-elk.png"
+      }
+    },
+    {
+      "id": 68,
+      "name": "snow-hare",
+      "column": 8,
+      "row": 3,
+      "kind": "creature",
+      "category": "Wild beasts and companions",
+      "sprites": {
+        "8": "sprites/8x8/snow-hare.png",
+        "16": "sprites/16x16/snow-hare.png"
+      }
+    },
+    {
+      "id": 69,
+      "name": "burrow-hare",
+      "column": 9,
+      "row": 3,
+      "kind": "creature",
+      "category": "Wild beasts and companions",
+      "variant_of": "snow-hare",
+      "sprites": {
+        "8": "sprites/8x8/burrow-hare.png",
+        "16": "sprites/16x16/burrow-hare.png"
+      }
+    },
+    {
+      "id": 70,
+      "name": "brown-bear",
+      "column": 10,
+      "row": 3,
+      "kind": "creature",
+      "category": "Wild beasts and companions",
+      "sprites": {
+        "8": "sprites/8x8/brown-bear.png",
+        "16": "sprites/16x16/brown-bear.png"
+      }
+    },
+    {
+      "id": 71,
+      "name": "honey-bear",
+      "column": 11,
+      "row": 3,
+      "kind": "creature",
+      "category": "Wild beasts and companions",
+      "variant_of": "brown-bear",
+      "sprites": {
+        "8": "sprites/8x8/honey-bear.png",
+        "16": "sprites/16x16/honey-bear.png"
+      }
+    },
+    {
+      "id": 72,
+      "name": "storm-hawk",
+      "column": 12,
+      "row": 3,
+      "kind": "creature",
+      "category": "Wild beasts and companions",
+      "sprites": {
+        "8": "sprites/8x8/storm-hawk.png",
+        "16": "sprites/16x16/storm-hawk.png"
+      }
+    },
+    {
+      "id": 73,
+      "name": "cliff-eagle",
+      "column": 13,
+      "row": 3,
+      "kind": "creature",
+      "category": "Wild beasts and companions",
+      "variant_of": "storm-hawk",
+      "sprites": {
+        "8": "sprites/8x8/cliff-eagle.png",
+        "16": "sprites/16x16/cliff-eagle.png"
+      }
+    },
+    {
+      "id": 74,
+      "name": "river-otter",
+      "column": 14,
+      "row": 3,
+      "kind": "creature",
+      "category": "Wild beasts and companions",
+      "sprites": {
+        "8": "sprites/8x8/river-otter.png",
+        "16": "sprites/16x16/river-otter.png"
+      }
+    },
+    {
+      "id": 75,
+      "name": "reed-otter",
+      "column": 15,
+      "row": 3,
+      "kind": "creature",
+      "category": "Wild beasts and companions",
+      "variant_of": "river-otter",
+      "sprites": {
+        "8": "sprites/8x8/reed-otter.png",
+        "16": "sprites/16x16/reed-otter.png"
+      }
+    },
+    {
+      "id": 76,
+      "name": "stoneback-tortoise",
+      "column": 16,
+      "row": 3,
+      "kind": "creature",
+      "category": "Wild beasts and companions",
+      "sprites": {
+        "8": "sprites/8x8/stoneback-tortoise.png",
+        "16": "sprites/16x16/stoneback-tortoise.png"
+      }
+    },
+    {
+      "id": 77,
+      "name": "sun-shell",
+      "column": 17,
+      "row": 3,
+      "kind": "creature",
+      "category": "Wild beasts and companions",
+      "variant_of": "stoneback-tortoise",
+      "sprites": {
+        "8": "sprites/8x8/sun-shell.png",
+        "16": "sprites/16x16/sun-shell.png"
+      }
+    },
+    {
+      "id": 78,
+      "name": "marsh-toad",
+      "column": 18,
+      "row": 3,
+      "kind": "creature",
+      "category": "Wild beasts and companions",
+      "sprites": {
+        "8": "sprites/8x8/marsh-toad.png",
+        "16": "sprites/16x16/marsh-toad.png"
+      }
+    },
+    {
+      "id": 79,
+      "name": "spore-toad",
+      "column": 19,
+      "row": 3,
+      "kind": "creature",
+      "category": "Wild beasts and companions",
+      "variant_of": "marsh-toad",
+      "sprites": {
+        "8": "sprites/8x8/spore-toad.png",
+        "16": "sprites/16x16/spore-toad.png"
+      }
+    },
+    {
+      "id": 80,
+      "name": "ember-moth",
+      "column": 0,
+      "row": 4,
+      "kind": "creature",
+      "category": "Vermin and crawlers",
+      "sprites": {
+        "8": "sprites/8x8/ember-moth.png",
+        "16": "sprites/16x16/ember-moth.png"
+      }
+    },
+    {
+      "id": 81,
+      "name": "dusk-moth",
+      "column": 1,
+      "row": 4,
+      "kind": "creature",
+      "category": "Vermin and crawlers",
+      "variant_of": "ember-moth",
+      "sprites": {
+        "8": "sprites/8x8/dusk-moth.png",
+        "16": "sprites/16x16/dusk-moth.png"
+      }
+    },
+    {
+      "id": 82,
+      "name": "silver-centipede",
+      "column": 2,
+      "row": 4,
+      "kind": "creature",
+      "category": "Vermin and crawlers",
+      "sprites": {
+        "8": "sprites/8x8/silver-centipede.png",
+        "16": "sprites/16x16/silver-centipede.png"
+      }
+    },
+    {
+      "id": 83,
+      "name": "copper-centipede",
+      "column": 3,
+      "row": 4,
+      "kind": "creature",
+      "category": "Vermin and crawlers",
+      "variant_of": "silver-centipede",
+      "sprites": {
+        "8": "sprites/8x8/copper-centipede.png",
+        "16": "sprites/16x16/copper-centipede.png"
+      }
+    },
+    {
+      "id": 84,
+      "name": "tunnel-weevil",
+      "column": 4,
+      "row": 4,
+      "kind": "creature",
+      "category": "Vermin and crawlers",
+      "sprites": {
+        "8": "sprites/8x8/tunnel-weevil.png",
+        "16": "sprites/16x16/tunnel-weevil.png"
+      }
+    },
+    {
+      "id": 85,
+      "name": "grain-weevil",
+      "column": 5,
+      "row": 4,
+      "kind": "creature",
+      "category": "Vermin and crawlers",
+      "variant_of": "tunnel-weevil",
+      "sprites": {
+        "8": "sprites/8x8/grain-weevil.png",
+        "16": "sprites/16x16/grain-weevil.png"
+      }
+    },
+    {
+      "id": 86,
+      "name": "mire-leech",
+      "column": 6,
+      "row": 4,
+      "kind": "creature",
+      "category": "Vermin and crawlers",
+      "sprites": {
+        "8": "sprites/8x8/mire-leech.png",
+        "16": "sprites/16x16/mire-leech.png"
+      }
+    },
+    {
+      "id": 87,
+      "name": "violet-leech",
+      "column": 7,
+      "row": 4,
+      "kind": "creature",
+      "category": "Vermin and crawlers",
+      "variant_of": "mire-leech",
+      "sprites": {
+        "8": "sprites/8x8/violet-leech.png",
+        "16": "sprites/16x16/violet-leech.png"
+      }
+    },
+    {
+      "id": 88,
+      "name": "furnace-tick",
+      "column": 8,
+      "row": 4,
+      "kind": "creature",
+      "category": "Vermin and crawlers",
+      "sprites": {
+        "8": "sprites/8x8/furnace-tick.png",
+        "16": "sprites/16x16/furnace-tick.png"
+      }
+    },
+    {
+      "id": 89,
+      "name": "rime-tick",
+      "column": 9,
+      "row": 4,
+      "kind": "creature",
+      "category": "Vermin and crawlers",
+      "variant_of": "furnace-tick",
+      "sprites": {
+        "8": "sprites/8x8/rime-tick.png",
+        "16": "sprites/16x16/rime-tick.png"
+      }
+    },
+    {
+      "id": 90,
+      "name": "black-scorpion",
+      "column": 10,
+      "row": 4,
+      "kind": "creature",
+      "category": "Vermin and crawlers",
+      "sprites": {
+        "8": "sprites/8x8/black-scorpion.png",
+        "16": "sprites/16x16/black-scorpion.png"
+      }
+    },
+    {
+      "id": 91,
+      "name": "bronze-scorpion",
+      "column": 11,
+      "row": 4,
+      "kind": "creature",
+      "category": "Vermin and crawlers",
+      "variant_of": "black-scorpion",
+      "sprites": {
+        "8": "sprites/8x8/bronze-scorpion.png",
+        "16": "sprites/16x16/bronze-scorpion.png"
+      }
+    },
+    {
+      "id": 92,
+      "name": "silk-widow",
+      "column": 12,
+      "row": 4,
+      "kind": "creature",
+      "category": "Vermin and crawlers",
+      "sprites": {
+        "8": "sprites/8x8/silk-widow.png",
+        "16": "sprites/16x16/silk-widow.png"
+      }
+    },
+    {
+      "id": 93,
+      "name": "glass-widow",
+      "column": 13,
+      "row": 4,
+      "kind": "creature",
+      "category": "Vermin and crawlers",
+      "variant_of": "silk-widow",
+      "sprites": {
+        "8": "sprites/8x8/glass-widow.png",
+        "16": "sprites/16x16/glass-widow.png"
+      }
+    },
+    {
+      "id": 94,
+      "name": "grub",
+      "column": 14,
+      "row": 4,
+      "kind": "creature",
+      "category": "Vermin and crawlers",
+      "sprites": {
+        "8": "sprites/8x8/grub.png",
+        "16": "sprites/16x16/grub.png"
+      }
+    },
+    {
+      "id": 95,
+      "name": "spore-grub",
+      "column": 15,
+      "row": 4,
+      "kind": "creature",
+      "category": "Vermin and crawlers",
+      "variant_of": "grub",
+      "sprites": {
+        "8": "sprites/8x8/spore-grub.png",
+        "16": "sprites/16x16/spore-grub.png"
+      }
+    },
+    {
+      "id": 96,
+      "name": "tooth-snail",
+      "column": 16,
+      "row": 4,
+      "kind": "creature",
+      "category": "Vermin and crawlers",
+      "sprites": {
+        "8": "sprites/8x8/tooth-snail.png",
+        "16": "sprites/16x16/tooth-snail.png"
+      }
+    },
+    {
+      "id": 97,
+      "name": "razor-snail",
+      "column": 17,
+      "row": 4,
+      "kind": "creature",
+      "category": "Vermin and crawlers",
+      "variant_of": "tooth-snail",
+      "sprites": {
+        "8": "sprites/8x8/razor-snail.png",
+        "16": "sprites/16x16/razor-snail.png"
+      }
+    },
+    {
+      "id": 98,
+      "name": "cave-cricket",
+      "column": 18,
+      "row": 4,
+      "kind": "creature",
+      "category": "Vermin and crawlers",
+      "sprites": {
+        "8": "sprites/8x8/cave-cricket.png",
+        "16": "sprites/16x16/cave-cricket.png"
+      }
+    },
+    {
+      "id": 99,
+      "name": "copper-cricket",
+      "column": 19,
+      "row": 4,
+      "kind": "creature",
+      "category": "Vermin and crawlers",
+      "variant_of": "cave-cricket",
+      "sprites": {
+        "8": "sprites/8x8/copper-cricket.png",
+        "16": "sprites/16x16/copper-cricket.png"
+      }
+    },
+    {
+      "id": 100,
+      "name": "barrow-guard",
+      "column": 0,
+      "row": 5,
+      "kind": "creature",
+      "category": "Undead",
+      "sprites": {
+        "8": "sprites/8x8/barrow-guard.png",
+        "16": "sprites/16x16/barrow-guard.png"
+      }
+    },
+    {
+      "id": 101,
+      "name": "ossuary-knight",
+      "column": 1,
+      "row": 5,
+      "kind": "creature",
+      "category": "Undead",
+      "variant_of": "barrow-guard",
+      "sprites": {
+        "8": "sprites/8x8/ossuary-knight.png",
+        "16": "sprites/16x16/ossuary-knight.png"
+      }
+    },
+    {
+      "id": 102,
+      "name": "bell-wraith",
+      "column": 2,
+      "row": 5,
+      "kind": "creature",
+      "category": "Undead",
+      "sprites": {
+        "8": "sprites/8x8/bell-wraith.png",
+        "16": "sprites/16x16/bell-wraith.png"
+      }
+    },
+    {
+      "id": 103,
+      "name": "toll-wraith",
+      "column": 3,
+      "row": 5,
+      "kind": "creature",
+      "category": "Undead",
+      "variant_of": "bell-wraith",
+      "sprites": {
+        "8": "sprites/8x8/toll-wraith.png",
+        "16": "sprites/16x16/toll-wraith.png"
+      }
+    },
+    {
+      "id": 104,
+      "name": "hanging-mummy",
+      "column": 4,
+      "row": 5,
+      "kind": "creature",
+      "category": "Undead",
+      "sprites": {
+        "8": "sprites/8x8/hanging-mummy.png",
+        "16": "sprites/16x16/hanging-mummy.png"
+      }
+    },
+    {
+      "id": 105,
+      "name": "silk-mummy",
+      "column": 5,
+      "row": 5,
+      "kind": "creature",
+      "category": "Undead",
+      "variant_of": "hanging-mummy",
+      "sprites": {
+        "8": "sprites/8x8/silk-mummy.png",
+        "16": "sprites/16x16/silk-mummy.png"
+      }
+    },
+    {
+      "id": 106,
+      "name": "cinder-ghoul",
+      "column": 6,
+      "row": 5,
+      "kind": "creature",
+      "category": "Undead",
+      "sprites": {
+        "8": "sprites/8x8/cinder-ghoul.png",
+        "16": "sprites/16x16/cinder-ghoul.png"
+      }
+    },
+    {
+      "id": 107,
+      "name": "rime-ghoul",
+      "column": 7,
+      "row": 5,
+      "kind": "creature",
+      "category": "Undead",
+      "variant_of": "cinder-ghoul",
+      "sprites": {
+        "8": "sprites/8x8/rime-ghoul.png",
+        "16": "sprites/16x16/rime-ghoul.png"
+      }
+    },
+    {
+      "id": 108,
+      "name": "grave-hound",
+      "column": 8,
+      "row": 5,
+      "kind": "creature",
+      "category": "Undead",
+      "sprites": {
+        "8": "sprites/8x8/grave-hound.png",
+        "16": "sprites/16x16/grave-hound.png"
+      }
+    },
+    {
+      "id": 109,
+      "name": "bone-jackal",
+      "column": 9,
+      "row": 5,
+      "kind": "creature",
+      "category": "Undead",
+      "variant_of": "grave-hound",
+      "sprites": {
+        "8": "sprites/8x8/bone-jackal.png",
+        "16": "sprites/16x16/bone-jackal.png"
+      }
+    },
+    {
+      "id": 110,
+      "name": "mourning-bride",
+      "column": 10,
+      "row": 5,
+      "kind": "creature",
+      "category": "Undead",
+      "sprites": {
+        "8": "sprites/8x8/mourning-bride.png",
+        "16": "sprites/16x16/mourning-bride.png"
+      }
+    },
+    {
+      "id": 111,
+      "name": "winter-bride",
+      "column": 11,
+      "row": 5,
+      "kind": "creature",
+      "category": "Undead",
+      "variant_of": "mourning-bride",
+      "sprites": {
+        "8": "sprites/8x8/winter-bride.png",
+        "16": "sprites/16x16/winter-bride.png"
+      }
+    },
+    {
+      "id": 112,
+      "name": "crypt-revenant",
+      "column": 12,
+      "row": 5,
+      "kind": "creature",
+      "category": "Undead",
+      "sprites": {
+        "8": "sprites/8x8/crypt-revenant.png",
+        "16": "sprites/16x16/crypt-revenant.png"
+      }
+    },
+    {
+      "id": 113,
+      "name": "banner-revenant",
+      "column": 13,
+      "row": 5,
+      "kind": "creature",
+      "category": "Undead",
+      "variant_of": "crypt-revenant",
+      "sprites": {
+        "8": "sprites/8x8/banner-revenant.png",
+        "16": "sprites/16x16/banner-revenant.png"
+      }
+    },
+    {
+      "id": 114,
+      "name": "bog-corpse",
+      "column": 14,
+      "row": 5,
+      "kind": "creature",
+      "category": "Undead",
+      "sprites": {
+        "8": "sprites/8x8/bog-corpse.png",
+        "16": "sprites/16x16/bog-corpse.png"
+      }
+    },
+    {
+      "id": 115,
+      "name": "peat-corpse",
+      "column": 15,
+      "row": 5,
+      "kind": "creature",
+      "category": "Undead",
+      "variant_of": "bog-corpse",
+      "sprites": {
+        "8": "sprites/8x8/peat-corpse.png",
+        "16": "sprites/16x16/peat-corpse.png"
+      }
+    },
+    {
+      "id": 116,
+      "name": "wandering-skull",
+      "column": 16,
+      "row": 5,
+      "kind": "creature",
+      "category": "Undead",
+      "sprites": {
+        "8": "sprites/8x8/wandering-skull.png",
+        "16": "sprites/16x16/wandering-skull.png"
+      }
+    },
+    {
+      "id": 117,
+      "name": "crowned-skull",
+      "column": 17,
+      "row": 5,
+      "kind": "creature",
+      "category": "Undead",
+      "variant_of": "wandering-skull",
+      "sprites": {
+        "8": "sprites/8x8/crowned-skull.png",
+        "16": "sprites/16x16/crowned-skull.png"
+      }
+    },
+    {
+      "id": 118,
+      "name": "death-lantern",
+      "column": 18,
+      "row": 5,
+      "kind": "creature",
+      "category": "Undead",
+      "sprites": {
+        "8": "sprites/8x8/death-lantern.png",
+        "16": "sprites/16x16/death-lantern.png"
+      }
+    },
+    {
+      "id": 119,
+      "name": "sorrow-lantern",
+      "column": 19,
+      "row": 5,
+      "kind": "creature",
+      "category": "Undead",
+      "variant_of": "death-lantern",
+      "sprites": {
+        "8": "sprites/8x8/sorrow-lantern.png",
+        "16": "sprites/16x16/sorrow-lantern.png"
+      }
+    },
+    {
+      "id": 120,
+      "name": "clockwork-sentinel",
+      "column": 0,
+      "row": 6,
+      "kind": "creature",
+      "category": "Constructs and living stone",
+      "sprites": {
+        "8": "sprites/8x8/clockwork-sentinel.png",
+        "16": "sprites/16x16/clockwork-sentinel.png"
+      }
+    },
+    {
+      "id": 121,
+      "name": "brassguard",
+      "column": 1,
+      "row": 6,
+      "kind": "creature",
+      "category": "Constructs and living stone",
+      "variant_of": "clockwork-sentinel",
+      "sprites": {
+        "8": "sprites/8x8/brassguard.png",
+        "16": "sprites/16x16/brassguard.png"
+      }
+    },
+    {
+      "id": 122,
+      "name": "stone-gargoyle",
+      "column": 2,
+      "row": 6,
+      "kind": "creature",
+      "category": "Constructs and living stone",
+      "sprites": {
+        "8": "sprites/8x8/stone-gargoyle.png",
+        "16": "sprites/16x16/stone-gargoyle.png"
+      }
+    },
+    {
+      "id": 123,
+      "name": "obsidian-gargoyle",
+      "column": 3,
+      "row": 6,
+      "kind": "creature",
+      "category": "Constructs and living stone",
+      "variant_of": "stone-gargoyle",
+      "sprites": {
+        "8": "sprites/8x8/obsidian-gargoyle.png",
+        "16": "sprites/16x16/obsidian-gargoyle.png"
+      }
+    },
+    {
+      "id": 124,
+      "name": "library-effigy",
+      "column": 4,
+      "row": 6,
+      "kind": "creature",
+      "category": "Constructs and living stone",
+      "sprites": {
+        "8": "sprites/8x8/library-effigy.png",
+        "16": "sprites/16x16/library-effigy.png"
+      }
+    },
+    {
+      "id": 125,
+      "name": "marble-effigy",
+      "column": 5,
+      "row": 6,
+      "kind": "creature",
+      "category": "Constructs and living stone",
+      "variant_of": "library-effigy",
+      "sprites": {
+        "8": "sprites/8x8/marble-effigy.png",
+        "16": "sprites/16x16/marble-effigy.png"
+      }
+    },
+    {
+      "id": 126,
+      "name": "walking-furnace",
+      "column": 6,
+      "row": 6,
+      "kind": "creature",
+      "category": "Constructs and living stone",
+      "sprites": {
+        "8": "sprites/8x8/walking-furnace.png",
+        "16": "sprites/16x16/walking-furnace.png"
+      }
+    },
+    {
+      "id": 127,
+      "name": "blue-furnace",
+      "column": 7,
+      "row": 6,
+      "kind": "creature",
+      "category": "Constructs and living stone",
+      "variant_of": "walking-furnace",
+      "sprites": {
+        "8": "sprites/8x8/blue-furnace.png",
+        "16": "sprites/16x16/blue-furnace.png"
+      }
+    },
+    {
+      "id": 128,
+      "name": "shard-golem",
+      "column": 8,
+      "row": 6,
+      "kind": "creature",
+      "category": "Constructs and living stone",
+      "sprites": {
+        "8": "sprites/8x8/shard-golem.png",
+        "16": "sprites/16x16/shard-golem.png"
+      }
+    },
+    {
+      "id": 129,
+      "name": "bloodshard-golem",
+      "column": 9,
+      "row": 6,
+      "kind": "creature",
+      "category": "Constructs and living stone",
+      "variant_of": "shard-golem",
+      "sprites": {
+        "8": "sprites/8x8/bloodshard-golem.png",
+        "16": "sprites/16x16/bloodshard-golem.png"
+      }
+    },
+    {
+      "id": 130,
+      "name": "iron-crawler",
+      "column": 10,
+      "row": 6,
+      "kind": "creature",
+      "category": "Constructs and living stone",
+      "sprites": {
+        "8": "sprites/8x8/iron-crawler.png",
+        "16": "sprites/16x16/iron-crawler.png"
+      }
+    },
+    {
+      "id": 131,
+      "name": "rust-crawler",
+      "column": 11,
+      "row": 6,
+      "kind": "creature",
+      "category": "Constructs and living stone",
+      "variant_of": "iron-crawler",
+      "sprites": {
+        "8": "sprites/8x8/rust-crawler.png",
+        "16": "sprites/16x16/rust-crawler.png"
+      }
+    },
+    {
+      "id": 132,
+      "name": "turnkey-automaton",
+      "column": 12,
+      "row": 6,
+      "kind": "creature",
+      "category": "Constructs and living stone",
+      "sprites": {
+        "8": "sprites/8x8/turnkey-automaton.png",
+        "16": "sprites/16x16/turnkey-automaton.png"
+      }
+    },
+    {
+      "id": 133,
+      "name": "winding-automaton",
+      "column": 13,
+      "row": 6,
+      "kind": "creature",
+      "category": "Constructs and living stone",
+      "variant_of": "turnkey-automaton",
+      "sprites": {
+        "8": "sprites/8x8/winding-automaton.png",
+        "16": "sprites/16x16/winding-automaton.png"
+      }
+    },
+    {
+      "id": 134,
+      "name": "bell-construct",
+      "column": 14,
+      "row": 6,
+      "kind": "creature",
+      "category": "Constructs and living stone",
+      "sprites": {
+        "8": "sprites/8x8/bell-construct.png",
+        "16": "sprites/16x16/bell-construct.png"
+      }
+    },
+    {
+      "id": 135,
+      "name": "bronze-bell",
+      "column": 15,
+      "row": 6,
+      "kind": "creature",
+      "category": "Constructs and living stone",
+      "variant_of": "bell-construct",
+      "sprites": {
+        "8": "sprites/8x8/bronze-bell.png",
+        "16": "sprites/16x16/bronze-bell.png"
+      }
+    },
+    {
+      "id": 136,
+      "name": "living-lock",
+      "column": 16,
+      "row": 6,
+      "kind": "creature",
+      "category": "Constructs and living stone",
+      "sprites": {
+        "8": "sprites/8x8/living-lock.png",
+        "16": "sprites/16x16/living-lock.png"
+      }
+    },
+    {
+      "id": 137,
+      "name": "vault-lock",
+      "column": 17,
+      "row": 6,
+      "kind": "creature",
+      "category": "Constructs and living stone",
+      "variant_of": "living-lock",
+      "sprites": {
+        "8": "sprites/8x8/vault-lock.png",
+        "16": "sprites/16x16/vault-lock.png"
+      }
+    },
+    {
+      "id": 138,
+      "name": "watcher-totem",
+      "column": 18,
+      "row": 6,
+      "kind": "creature",
+      "category": "Constructs and living stone",
+      "sprites": {
+        "8": "sprites/8x8/watcher-totem.png",
+        "16": "sprites/16x16/watcher-totem.png"
+      }
+    },
+    {
+      "id": 139,
+      "name": "frost-totem",
+      "column": 19,
+      "row": 6,
+      "kind": "creature",
+      "category": "Constructs and living stone",
+      "variant_of": "watcher-totem",
+      "sprites": {
+        "8": "sprites/8x8/frost-totem.png",
+        "16": "sprites/16x16/frost-totem.png"
+      }
+    },
+    {
+      "id": 140,
+      "name": "ash-imp",
+      "column": 0,
+      "row": 7,
+      "kind": "creature",
+      "category": "Elementals and fiends",
+      "sprites": {
+        "8": "sprites/8x8/ash-imp.png",
+        "16": "sprites/16x16/ash-imp.png"
+      }
+    },
+    {
+      "id": 141,
+      "name": "coal-imp",
+      "column": 1,
+      "row": 7,
+      "kind": "creature",
+      "category": "Elementals and fiends",
+      "variant_of": "ash-imp",
+      "sprites": {
+        "8": "sprites/8x8/coal-imp.png",
+        "16": "sprites/16x16/coal-imp.png"
+      }
+    },
+    {
+      "id": 142,
+      "name": "frost-devil",
+      "column": 2,
+      "row": 7,
+      "kind": "creature",
+      "category": "Elementals and fiends",
+      "sprites": {
+        "8": "sprites/8x8/frost-devil.png",
+        "16": "sprites/16x16/frost-devil.png"
+      }
+    },
+    {
+      "id": 143,
+      "name": "mirror-devil",
+      "column": 3,
+      "row": 7,
+      "kind": "creature",
+      "category": "Elementals and fiends",
+      "variant_of": "frost-devil",
+      "sprites": {
+        "8": "sprites/8x8/mirror-devil.png",
+        "16": "sprites/16x16/mirror-devil.png"
+      }
+    },
+    {
+      "id": 144,
+      "name": "thunder-wisp",
+      "column": 4,
+      "row": 7,
+      "kind": "creature",
+      "category": "Elementals and fiends",
+      "sprites": {
+        "8": "sprites/8x8/thunder-wisp.png",
+        "16": "sprites/16x16/thunder-wisp.png"
+      }
+    },
+    {
+      "id": 145,
+      "name": "red-thunder-wisp",
+      "column": 5,
+      "row": 7,
+      "kind": "creature",
+      "category": "Elementals and fiends",
+      "variant_of": "thunder-wisp",
+      "sprites": {
+        "8": "sprites/8x8/red-thunder-wisp.png",
+        "16": "sprites/16x16/red-thunder-wisp.png"
+      }
+    },
+    {
+      "id": 146,
+      "name": "salt-elemental",
+      "column": 6,
+      "row": 7,
+      "kind": "creature",
+      "category": "Elementals and fiends",
+      "sprites": {
+        "8": "sprites/8x8/salt-elemental.png",
+        "16": "sprites/16x16/salt-elemental.png"
+      }
+    },
+    {
+      "id": 147,
+      "name": "brine-elemental",
+      "column": 7,
+      "row": 7,
+      "kind": "creature",
+      "category": "Elementals and fiends",
+      "variant_of": "salt-elemental",
+      "sprites": {
+        "8": "sprites/8x8/brine-elemental.png",
+        "16": "sprites/16x16/brine-elemental.png"
+      }
+    },
+    {
+      "id": 148,
+      "name": "ember-djinn",
+      "column": 8,
+      "row": 7,
+      "kind": "creature",
+      "category": "Elementals and fiends",
+      "sprites": {
+        "8": "sprites/8x8/ember-djinn.png",
+        "16": "sprites/16x16/ember-djinn.png"
+      }
+    },
+    {
+      "id": 149,
+      "name": "smolder-djinn",
+      "column": 9,
+      "row": 7,
+      "kind": "creature",
+      "category": "Elementals and fiends",
+      "variant_of": "ember-djinn",
+      "sprites": {
+        "8": "sprites/8x8/smolder-djinn.png",
+        "16": "sprites/16x16/smolder-djinn.png"
+      }
+    },
+    {
+      "id": 150,
+      "name": "ice-siren",
+      "column": 10,
+      "row": 7,
+      "kind": "creature",
+      "category": "Elementals and fiends",
+      "sprites": {
+        "8": "sprites/8x8/ice-siren.png",
+        "16": "sprites/16x16/ice-siren.png"
+      }
+    },
+    {
+      "id": 151,
+      "name": "tide-siren",
+      "column": 11,
+      "row": 7,
+      "kind": "creature",
+      "category": "Elementals and fiends",
+      "variant_of": "ice-siren",
+      "sprites": {
+        "8": "sprites/8x8/tide-siren.png",
+        "16": "sprites/16x16/tide-siren.png"
+      }
+    },
+    {
+      "id": 152,
+      "name": "rust-salamander",
+      "column": 12,
+      "row": 7,
+      "kind": "creature",
+      "category": "Elementals and fiends",
+      "sprites": {
+        "8": "sprites/8x8/rust-salamander.png",
+        "16": "sprites/16x16/rust-salamander.png"
+      }
+    },
+    {
+      "id": 153,
+      "name": "flare-salamander",
+      "column": 13,
+      "row": 7,
+      "kind": "creature",
+      "category": "Elementals and fiends",
+      "variant_of": "rust-salamander",
+      "sprites": {
+        "8": "sprites/8x8/flare-salamander.png",
+        "16": "sprites/16x16/flare-salamander.png"
+      }
+    },
+    {
+      "id": 154,
+      "name": "gas-apparition",
+      "column": 14,
+      "row": 7,
+      "kind": "creature",
+      "category": "Elementals and fiends",
+      "sprites": {
+        "8": "sprites/8x8/gas-apparition.png",
+        "16": "sprites/16x16/gas-apparition.png"
+      }
+    },
+    {
+      "id": 155,
+      "name": "soot-apparition",
+      "column": 15,
+      "row": 7,
+      "kind": "creature",
+      "category": "Elementals and fiends",
+      "variant_of": "gas-apparition",
+      "sprites": {
+        "8": "sprites/8x8/soot-apparition.png",
+        "16": "sprites/16x16/soot-apparition.png"
+      }
+    },
+    {
+      "id": 156,
+      "name": "sulfur-ram",
+      "column": 16,
+      "row": 7,
+      "kind": "creature",
+      "category": "Elementals and fiends",
+      "sprites": {
+        "8": "sprites/8x8/sulfur-ram.png",
+        "16": "sprites/16x16/sulfur-ram.png"
+      }
+    },
+    {
+      "id": 157,
+      "name": "inferno-ram",
+      "column": 17,
+      "row": 7,
+      "kind": "creature",
+      "category": "Elementals and fiends",
+      "variant_of": "sulfur-ram",
+      "sprites": {
+        "8": "sprites/8x8/inferno-ram.png",
+        "16": "sprites/16x16/inferno-ram.png"
+      }
+    },
+    {
+      "id": 158,
+      "name": "wax-fiend",
+      "column": 18,
+      "row": 7,
+      "kind": "creature",
+      "category": "Elementals and fiends",
+      "sprites": {
+        "8": "sprites/8x8/wax-fiend.png",
+        "16": "sprites/16x16/wax-fiend.png"
+      }
+    },
+    {
+      "id": 159,
+      "name": "melted-fiend",
+      "column": 19,
+      "row": 7,
+      "kind": "creature",
+      "category": "Elementals and fiends",
+      "variant_of": "wax-fiend",
+      "sprites": {
+        "8": "sprites/8x8/melted-fiend.png",
+        "16": "sprites/16x16/melted-fiend.png"
+      }
+    },
+    {
+      "id": 160,
+      "name": "eyebulb",
+      "column": 0,
+      "row": 8,
+      "kind": "creature",
+      "category": "Aberrations",
+      "sprites": {
+        "8": "sprites/8x8/eyebulb.png",
+        "16": "sprites/16x16/eyebulb.png"
+      }
+    },
+    {
+      "id": 161,
+      "name": "watcher-orb",
+      "column": 1,
+      "row": 8,
+      "kind": "creature",
+      "category": "Aberrations",
+      "variant_of": "eyebulb",
+      "sprites": {
+        "8": "sprites/8x8/watcher-orb.png",
+        "16": "sprites/16x16/watcher-orb.png"
+      }
+    },
+    {
+      "id": 162,
+      "name": "ink-tentacle",
+      "column": 2,
+      "row": 8,
+      "kind": "creature",
+      "category": "Aberrations",
+      "sprites": {
+        "8": "sprites/8x8/ink-tentacle.png",
+        "16": "sprites/16x16/ink-tentacle.png"
+      }
+    },
+    {
+      "id": 163,
+      "name": "bone-tentacle",
+      "column": 3,
+      "row": 8,
+      "kind": "creature",
+      "category": "Aberrations",
+      "variant_of": "ink-tentacle",
+      "sprites": {
+        "8": "sprites/8x8/bone-tentacle.png",
+        "16": "sprites/16x16/bone-tentacle.png"
+      }
+    },
+    {
+      "id": 164,
+      "name": "ancient-mandible",
+      "column": 4,
+      "row": 8,
+      "kind": "creature",
+      "category": "Aberrations",
+      "sprites": {
+        "8": "sprites/8x8/ancient-mandible.png",
+        "16": "sprites/16x16/ancient-mandible.png"
+      }
+    },
+    {
+      "id": 165,
+      "name": "drowned-mandible",
+      "column": 5,
+      "row": 8,
+      "kind": "creature",
+      "category": "Aberrations",
+      "variant_of": "ancient-mandible",
+      "sprites": {
+        "8": "sprites/8x8/drowned-mandible.png",
+        "16": "sprites/16x16/drowned-mandible.png"
+      }
+    },
+    {
+      "id": 166,
+      "name": "teeth-door",
+      "column": 6,
+      "row": 8,
+      "kind": "creature",
+      "category": "Aberrations",
+      "sprites": {
+        "8": "sprites/8x8/teeth-door.png",
+        "16": "sprites/16x16/teeth-door.png"
+      }
+    },
+    {
+      "id": 167,
+      "name": "ivory-door",
+      "column": 7,
+      "row": 8,
+      "kind": "creature",
+      "category": "Aberrations",
+      "variant_of": "teeth-door",
+      "sprites": {
+        "8": "sprites/8x8/ivory-door.png",
+        "16": "sprites/16x16/ivory-door.png"
+      }
+    },
+    {
+      "id": 168,
+      "name": "glass-jelly",
+      "column": 8,
+      "row": 8,
+      "kind": "creature",
+      "category": "Aberrations",
+      "sprites": {
+        "8": "sprites/8x8/glass-jelly.png",
+        "16": "sprites/16x16/glass-jelly.png"
+      }
+    },
+    {
+      "id": 169,
+      "name": "mercury-jelly",
+      "column": 9,
+      "row": 8,
+      "kind": "creature",
+      "category": "Aberrations",
+      "variant_of": "glass-jelly",
+      "sprites": {
+        "8": "sprites/8x8/mercury-jelly.png",
+        "16": "sprites/16x16/mercury-jelly.png"
+      }
+    },
+    {
+      "id": 170,
+      "name": "dream-eater",
+      "column": 10,
+      "row": 8,
+      "kind": "creature",
+      "category": "Aberrations",
+      "sprites": {
+        "8": "sprites/8x8/dream-eater.png",
+        "16": "sprites/16x16/dream-eater.png"
+      }
+    },
+    {
+      "id": 171,
+      "name": "bad-dream-eater",
+      "column": 11,
+      "row": 8,
+      "kind": "creature",
+      "category": "Aberrations",
+      "variant_of": "dream-eater",
+      "sprites": {
+        "8": "sprites/8x8/bad-dream-eater.png",
+        "16": "sprites/16x16/bad-dream-eater.png"
+      }
+    },
+    {
+      "id": 172,
+      "name": "brain-thrall",
+      "column": 12,
+      "row": 8,
+      "kind": "creature",
+      "category": "Aberrations",
+      "sprites": {
+        "8": "sprites/8x8/brain-thrall.png",
+        "16": "sprites/16x16/brain-thrall.png"
+      }
+    },
+    {
+      "id": 173,
+      "name": "neural-thrall",
+      "column": 13,
+      "row": 8,
+      "kind": "creature",
+      "category": "Aberrations",
+      "variant_of": "brain-thrall",
+      "sprites": {
+        "8": "sprites/8x8/neural-thrall.png",
+        "16": "sprites/16x16/neural-thrall.png"
+      }
+    },
+    {
+      "id": 174,
+      "name": "ewer-mimic",
+      "column": 14,
+      "row": 8,
+      "kind": "creature",
+      "category": "Aberrations",
+      "sprites": {
+        "8": "sprites/8x8/ewer-mimic.png",
+        "16": "sprites/16x16/ewer-mimic.png"
+      }
+    },
+    {
+      "id": 175,
+      "name": "amphora-mimic",
+      "column": 15,
+      "row": 8,
+      "kind": "creature",
+      "category": "Aberrations",
+      "variant_of": "ewer-mimic",
+      "sprites": {
+        "8": "sprites/8x8/amphora-mimic.png",
+        "16": "sprites/16x16/amphora-mimic.png"
+      }
+    },
+    {
+      "id": 176,
+      "name": "shell-shambler",
+      "column": 16,
+      "row": 8,
+      "kind": "creature",
+      "category": "Aberrations",
+      "sprites": {
+        "8": "sprites/8x8/shell-shambler.png",
+        "16": "sprites/16x16/shell-shambler.png"
+      }
+    },
+    {
+      "id": 177,
+      "name": "coral-shambler",
+      "column": 17,
+      "row": 8,
+      "kind": "creature",
+      "category": "Aberrations",
+      "variant_of": "shell-shambler",
+      "sprites": {
+        "8": "sprites/8x8/coral-shambler.png",
+        "16": "sprites/16x16/coral-shambler.png"
+      }
+    },
+    {
+      "id": 178,
+      "name": "void-mantle",
+      "column": 18,
+      "row": 8,
+      "kind": "creature",
+      "category": "Aberrations",
+      "sprites": {
+        "8": "sprites/8x8/void-mantle.png",
+        "16": "sprites/16x16/void-mantle.png"
+      }
+    },
+    {
+      "id": 179,
+      "name": "eclipse-mantle",
+      "column": 19,
+      "row": 8,
+      "kind": "creature",
+      "category": "Aberrations",
+      "variant_of": "void-mantle",
+      "sprites": {
+        "8": "sprites/8x8/eclipse-mantle.png",
+        "16": "sprites/16x16/eclipse-mantle.png"
+      }
+    },
+    {
+      "id": 180,
+      "name": "ossuary-king",
+      "column": 0,
+      "row": 9,
+      "kind": "boss",
+      "category": "Bosses and champions",
+      "sprites": {
+        "8": "sprites/8x8/ossuary-king.png",
+        "16": "sprites/16x16/ossuary-king.png"
+      }
+    },
+    {
+      "id": 181,
+      "name": "frost-king",
+      "column": 1,
+      "row": 9,
+      "kind": "boss",
+      "category": "Bosses and champions",
+      "variant_of": "ossuary-king",
+      "sprites": {
+        "8": "sprites/8x8/frost-king.png",
+        "16": "sprites/16x16/frost-king.png"
+      }
+    },
+    {
+      "id": 182,
+      "name": "river-hydra",
+      "column": 2,
+      "row": 9,
+      "kind": "boss",
+      "category": "Bosses and champions",
+      "sprites": {
+        "8": "sprites/8x8/river-hydra.png",
+        "16": "sprites/16x16/river-hydra.png"
+      }
+    },
+    {
+      "id": 183,
+      "name": "mire-hydra",
+      "column": 3,
+      "row": 9,
+      "kind": "boss",
+      "category": "Bosses and champions",
+      "variant_of": "river-hydra",
+      "sprites": {
+        "8": "sprites/8x8/mire-hydra.png",
+        "16": "sprites/16x16/mire-hydra.png"
+      }
+    },
+    {
+      "id": 184,
+      "name": "moon-matriarch",
+      "column": 4,
+      "row": 9,
+      "kind": "boss",
+      "category": "Bosses and champions",
+      "sprites": {
+        "8": "sprites/8x8/moon-matriarch.png",
+        "16": "sprites/16x16/moon-matriarch.png"
+      }
+    },
+    {
+      "id": 185,
+      "name": "sun-matriarch",
+      "column": 5,
+      "row": 9,
+      "kind": "boss",
+      "category": "Bosses and champions",
+      "variant_of": "moon-matriarch",
+      "sprites": {
+        "8": "sprites/8x8/sun-matriarch.png",
+        "16": "sprites/16x16/sun-matriarch.png"
+      }
+    },
+    {
+      "id": 186,
+      "name": "wicker-colossus",
+      "column": 6,
+      "row": 9,
+      "kind": "boss",
+      "category": "Bosses and champions",
+      "sprites": {
+        "8": "sprites/8x8/wicker-colossus.png",
+        "16": "sprites/16x16/wicker-colossus.png"
+      }
+    },
+    {
+      "id": 187,
+      "name": "bone-colossus",
+      "column": 7,
+      "row": 9,
+      "kind": "boss",
+      "category": "Bosses and champions",
+      "variant_of": "wicker-colossus",
+      "sprites": {
+        "8": "sprites/8x8/bone-colossus.png",
+        "16": "sprites/16x16/bone-colossus.png"
+      }
+    },
+    {
+      "id": 188,
+      "name": "lantern-lich",
+      "column": 8,
+      "row": 9,
+      "kind": "boss",
+      "category": "Bosses and champions",
+      "sprites": {
+        "8": "sprites/8x8/lantern-lich.png",
+        "16": "sprites/16x16/lantern-lich.png"
+      }
+    },
+    {
+      "id": 189,
+      "name": "mourning-lich",
+      "column": 9,
+      "row": 9,
+      "kind": "boss",
+      "category": "Bosses and champions",
+      "variant_of": "lantern-lich",
+      "sprites": {
+        "8": "sprites/8x8/mourning-lich.png",
+        "16": "sprites/16x16/mourning-lich.png"
+      }
+    },
+    {
+      "id": 190,
+      "name": "ember-minotaur",
+      "column": 10,
+      "row": 9,
+      "kind": "boss",
+      "category": "Bosses and champions",
+      "sprites": {
+        "8": "sprites/8x8/ember-minotaur.png",
+        "16": "sprites/16x16/ember-minotaur.png"
+      }
+    },
+    {
+      "id": 191,
+      "name": "ivory-minotaur",
+      "column": 11,
+      "row": 9,
+      "kind": "boss",
+      "category": "Bosses and champions",
+      "variant_of": "ember-minotaur",
+      "sprites": {
+        "8": "sprites/8x8/ivory-minotaur.png",
+        "16": "sprites/16x16/ivory-minotaur.png"
+      }
+    },
+    {
+      "id": 192,
+      "name": "abyss-crab",
+      "column": 12,
+      "row": 9,
+      "kind": "boss",
+      "category": "Bosses and champions",
+      "sprites": {
+        "8": "sprites/8x8/abyss-crab.png",
+        "16": "sprites/16x16/abyss-crab.png"
+      }
+    },
+    {
+      "id": 193,
+      "name": "reef-crab",
+      "column": 13,
+      "row": 9,
+      "kind": "boss",
+      "category": "Bosses and champions",
+      "variant_of": "abyss-crab",
+      "sprites": {
+        "8": "sprites/8x8/reef-crab.png",
+        "16": "sprites/16x16/reef-crab.png"
+      }
+    },
+    {
+      "id": 194,
+      "name": "the-iron-saint",
+      "column": 14,
+      "row": 9,
+      "kind": "boss",
+      "category": "Bosses and champions",
+      "sprites": {
+        "8": "sprites/8x8/the-iron-saint.png",
+        "16": "sprites/16x16/the-iron-saint.png"
+      }
+    },
+    {
+      "id": 195,
+      "name": "the-rust-saint",
+      "column": 15,
+      "row": 9,
+      "kind": "boss",
+      "category": "Bosses and champions",
+      "variant_of": "the-iron-saint",
+      "sprites": {
+        "8": "sprites/8x8/the-rust-saint.png",
+        "16": "sprites/16x16/the-rust-saint.png"
+      }
+    },
+    {
+      "id": 196,
+      "name": "briar-queen",
+      "column": 16,
+      "row": 9,
+      "kind": "boss",
+      "category": "Bosses and champions",
+      "sprites": {
+        "8": "sprites/8x8/briar-queen.png",
+        "16": "sprites/16x16/briar-queen.png"
+      }
+    },
+    {
+      "id": 197,
+      "name": "nightbriar-queen",
+      "column": 17,
+      "row": 9,
+      "kind": "boss",
+      "category": "Bosses and champions",
+      "variant_of": "briar-queen",
+      "sprites": {
+        "8": "sprites/8x8/nightbriar-queen.png",
+        "16": "sprites/16x16/nightbriar-queen.png"
+      }
+    },
+    {
+      "id": 198,
+      "name": "the-last-door",
+      "column": 18,
+      "row": 9,
+      "kind": "boss",
+      "category": "Bosses and champions",
+      "sprites": {
+        "8": "sprites/8x8/the-last-door.png",
+        "16": "sprites/16x16/the-last-door.png"
+      }
+    },
+    {
+      "id": 199,
+      "name": "the-first-door",
+      "column": 19,
+      "row": 9,
+      "kind": "boss",
+      "category": "Bosses and champions",
+      "variant_of": "the-last-door",
+      "sprites": {
+        "8": "sprites/8x8/the-first-door.png",
+        "16": "sprites/16x16/the-first-door.png"
+      }
+    }
+  ]
+}

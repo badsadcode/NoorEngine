@@ -134,6 +134,8 @@ public sealed class TilemapPanel : DockPanel
         try { sheet = new Bitmap(Path.Combine(_doc.ProjectRoot, texture)); } catch { /* no picture: numbered buttons */ }
         var solid = (info["solid"] as JsonArray)?.Select(n => n!.GetValue<int>()).ToHashSet() ?? [];
         var oneWay = (info["one_way"] as JsonArray)?.Select(n => n!.GetValue<int>()).ToHashSet() ?? [];
+        var blocked = (info["blocked"] as JsonArray)?.Select(n => n!.GetValue<int>()).ToHashSet() ?? [];
+        var costs = info["costs"] as JsonObject;
         _palette.Children.Add(TileButton(-1, null, "Eraser"));
         for (var i = 0; i < frames.Count; i++)
         {
@@ -145,7 +147,9 @@ public sealed class TilemapPanel : DockPanel
                 RenderOptions.SetBitmapInterpolationMode(image, BitmapInterpolationMode.None);  // pixel art stays crisp
                 picture = image;
             }
-            var tip = $"Tile {i}" + (solid.Contains(i) ? " (solid)" : oneWay.Contains(i) ? " (one-way)" : "");
+            // What the tileset says of it: collision, and for grid paths (part 9c) blocked or what crossing it costs.
+            var tip = $"Tile {i}" + (solid.Contains(i) ? " (solid)" : oneWay.Contains(i) ? " (one-way)" : blocked.Contains(i) ? " (blocked)"
+                : costs?[i.ToString(System.Globalization.CultureInfo.InvariantCulture)] is { } cost ? $" (costs {cost.GetValue<double>().ToString(System.Globalization.CultureInfo.InvariantCulture)})" : "");
             _palette.Children.Add(TileButton(i, picture, tip));
             PaletteCount++;
         }

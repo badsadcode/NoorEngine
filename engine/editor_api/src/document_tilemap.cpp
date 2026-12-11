@@ -58,6 +58,10 @@ Result<Json> Document::tilemap(const Json& command) {
         }
         for (int s : ts->solid) out["solid"].push_back(s);
         for (int s : ts->one_way) out["one_way"].push_back(s);
+        out["blocked"] = Json::array();  // grid paths (gameplay part 9c)
+        for (int s : ts->blocked) out["blocked"].push_back(s);
+        out["costs"] = Json::object();
+        for (const auto& [tile, cost] : ts->costs) out["costs"][std::to_string(tile)] = cost;
         const auto* sheetrec = ts->sheet ? registry_.find(*ts->sheet) : nullptr;
         if (!sheetrec) {
             out["error"] = "its sprite sheet isn't in the project";

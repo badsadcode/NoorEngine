@@ -1,0 +1,201 @@
+id,name,column,row,kind,category,variant_of
+0,ash-vanguard,0,0,character,Adventurers,
+1,lantern-monk,1,0,character,Adventurers,
+2,gutter-acrobat,2,0,character,Adventurers,
+3,rain-seer,3,0,character,Adventurers,
+4,cinder-duelist,4,0,character,Adventurers,
+5,wren-huntress,5,0,character,Adventurers,
+6,salt-oathkeeper,6,0,character,Adventurers,
+7,finch-thaumaturge,7,0,character,Adventurers,
+8,thorn-druid,8,0,character,Adventurers,
+9,bell-warden,9,0,character,Adventurers,
+10,sable-mercenary,10,0,character,Adventurers,
+11,bolt-tinkerer,11,0,character,Adventurers,
+12,rune-fencer,12,0,character,Adventurers,
+13,wind-pilgrim,13,0,character,Adventurers,
+14,sun-dancer,14,0,character,Adventurers,
+15,flint-brawler,15,0,character,Adventurers,
+16,coal-sapper,16,0,character,Adventurers,
+17,reed-alchemist,17,0,character,Adventurers,
+18,rime-bard,18,0,character,Adventurers,
+19,white-archer,19,0,character,Adventurers,
+20,millstone-baker,0,1,npc,Town & trade,
+21,orchard-keeper,1,1,npc,Town & trade,
+22,candle-seller,2,1,npc,Town & trade,
+23,ink-scribe,3,1,npc,Town & trade,
+24,canal-ferryman,4,1,npc,Town & trade,
+25,turnip-farmer,5,1,npc,Town & trade,
+26,guild-goldsmith,6,1,npc,Town & trade,
+27,wool-dyer,7,1,npc,Town & trade,
+28,herbal-midwife,8,1,npc,Town & trade,
+29,crooked-fisher,9,1,npc,Town & trade,
+30,post-road-courier,10,1,npc,Town & trade,
+31,coppersmith,11,1,npc,Town & trade,
+32,stone-mason,12,1,npc,Town & trade,
+33,relic-appraiser,13,1,npc,Town & trade,
+34,bellows-helper,14,1,npc,Town & trade,
+35,roving-peddler,15,1,npc,Town & trade,
+36,village-fiddler,16,1,npc,Town & trade,
+37,night-watchman,17,1,npc,Town & trade,
+38,caravan-cook,18,1,npc,Town & trade,
+39,moth-librarian,19,1,npc,Town & trade,
+40,tower-captain,0,2,npc,Orders & outlaws,
+41,ossuary-abbot,1,2,npc,Orders & outlaws,
+42,salt-abbess,2,2,npc,Orders & outlaws,
+43,gate-halberdier,3,2,npc,Orders & outlaws,
+44,silt-bandit,4,2,npc,Orders & outlaws,
+45,river-smuggler,5,2,npc,Orders & outlaws,
+46,black-banner-bearer,6,2,npc,Orders & outlaws,
+47,rust-priest,7,2,npc,Orders & outlaws,
+48,amber-inquisitor,8,2,npc,Orders & outlaws,
+49,mire-scout,9,2,npc,Orders & outlaws,
+50,crystal-herald,10,2,npc,Orders & outlaws,
+51,mask-ambassador,11,2,npc,Orders & outlaws,
+52,quarry-overseer,12,2,npc,Orders & outlaws,
+53,circle-neophyte,13,2,npc,Orders & outlaws,
+54,winter-exile,14,2,npc,Orders & outlaws,
+55,sun-archivist,15,2,npc,Orders & outlaws,
+56,tunnel-rebel,16,2,npc,Orders & outlaws,
+57,iron-marshall,17,2,npc,Orders & outlaws,
+58,mint-apothecary,18,2,npc,Orders & outlaws,
+59,hollow-jester,19,2,npc,Orders & outlaws,
+60,ridge-wolf,0,3,creature,Wild beasts and companions,
+61,silverback-wolf,1,3,creature,Wild beasts and companions,ridge-wolf
+62,bramble-boar,2,3,creature,Wild beasts and companions,
+63,tuskback-boar,3,3,creature,Wild beasts and companions,bramble-boar
+64,foxling,4,3,creature,Wild beasts and companions,
+65,emberbrush,5,3,creature,Wild beasts and companions,foxling
+66,stag,6,3,creature,Wild beasts and companions,
+67,velvet-elk,7,3,creature,Wild beasts and companions,stag
+68,snow-hare,8,3,creature,Wild beasts and companions,
+69,burrow-hare,9,3,creature,Wild beasts and companions,snow-hare
+70,brown-bear,10,3,creature,Wild beasts and companions,
+71,honey-bear,11,3,creature,Wild beasts and companions,brown-bear
+72,storm-hawk,12,3,creature,Wild beasts and companions,
+73,cliff-eagle,13,3,creature,Wild beasts and companions,storm-hawk
+74,river-otter,14,3,creature,Wild beasts and companions,
+75,reed-otter,15,3,creature,Wild beasts and companions,river-otter
+76,stoneback-tortoise,16,3,creature,Wild beasts and companions,
+77,sun-shell,17,3,creature,Wild beasts and companions,stoneback-tortoise
+78,marsh-toad,18,3,creature,Wild beasts and companions,
+79,spore-toad,19,3,creature,Wild beasts and companions,marsh-toad
+80,ember-moth,0,4,creature,Vermin and crawlers,
+81,dusk-moth,1,4,creature,Vermin and crawlers,ember-moth
+82,silver-centipede,2,4,creature,Vermin and crawlers,
+83,copper-centipede,3,4,creature,Vermin and crawlers,silver-centipede
+84,tunnel-weevil,4,4,creature,Vermin and crawlers,
+85,grain-weevil,5,4,creature,Vermin and crawlers,tunnel-weevil
+86,mire-leech,6,4,creature,Vermin and crawlers,
+87,violet-leech,7,4,creature,Vermin and crawlers,mire-leech
+88,furnace-tick,8,4,creature,Vermin and crawlers,
+89,rime-tick,9,4,creature,Vermin and crawlers,furnace-tick
+90,black-scorpion,10,4,creature,Vermin and crawlers,
+91,bronze-scorpion,11,4,creature,Vermin and crawlers,black-scorpion
+92,silk-widow,12,4,creature,Vermin and crawlers,
+93,glass-widow,13,4,creature,Vermin and crawlers,silk-widow
+94,grub,14,4,creature,Vermin and crawlers,
+95,spore-grub,15,4,creature,Vermin and crawlers,grub
+96,tooth-snail,16,4,creature,Vermin and crawlers,
+97,razor-snail,17,4,creature,Vermin and crawlers,tooth-snail
+98,cave-cricket,18,4,creature,Vermin and crawlers,
+99,copper-cricket,19,4,creature,Vermin and crawlers,cave-cricket
+100,barrow-guard,0,5,creature,Undead,
+101,ossuary-knight,1,5,creature,Undead,barrow-guard
+102,bell-wraith,2,5,creature,Undead,
+103,toll-wraith,3,5,creature,Undead,bell-wraith
+104,hanging-mummy,4,5,creature,Undead,
+105,silk-mummy,5,5,creature,Undead,hanging-mummy
+106,cinder-ghoul,6,5,creature,Undead,
+107,rime-ghoul,7,5,creature,Undead,cinder-ghoul
+108,grave-hound,8,5,creature,Undead,
+109,bone-jackal,9,5,creature,Undead,grave-hound
+110,mourning-bride,10,5,creature,Undead,
+111,winter-bride,11,5,creature,Undead,mourning-bride
+112,crypt-revenant,12,5,creature,Undead,
+113,banner-revenant,13,5,creature,Undead,crypt-revenant
+114,bog-corpse,14,5,creature,Undead,
+115,peat-corpse,15,5,creature,Undead,bog-corpse
+116,wandering-skull,16,5,creature,Undead,
+117,crowned-skull,17,5,creature,Undead,wandering-skull
+118,death-lantern,18,5,creature,Undead,
+119,sorrow-lantern,19,5,creature,Undead,death-lantern
+120,clockwork-sentinel,0,6,creature,Constructs and living stone,
+121,brassguard,1,6,creature,Constructs and living stone,clockwork-sentinel
+122,stone-gargoyle,2,6,creature,Constructs and living stone,
+123,obsidian-gargoyle,3,6,creature,Constructs and living stone,stone-gargoyle
+124,library-effigy,4,6,creature,Constructs and living stone,
+125,marble-effigy,5,6,creature,Constructs and living stone,library-effigy
+126,walking-furnace,6,6,creature,Constructs and living stone,
+127,blue-furnace,7,6,creature,Constructs and living stone,walking-furnace
+128,shard-golem,8,6,creature,Constructs and living stone,
+129,bloodshard-golem,9,6,creature,Constructs and living stone,shard-golem
+130,iron-crawler,10,6,creature,Constructs and living stone,
+131,rust-crawler,11,6,creature,Constructs and living stone,iron-crawler
+132,turnkey-automaton,12,6,creature,Constructs and living stone,
+133,winding-automaton,13,6,creature,Constructs and living stone,turnkey-automaton
+134,bell-construct,14,6,creature,Constructs and living stone,
+135,bronze-bell,15,6,creature,Constructs and living stone,bell-construct
+136,living-lock,16,6,creature,Constructs and living stone,
+137,vault-lock,17,6,creature,Constructs and living stone,living-lock
+138,watcher-totem,18,6,creature,Constructs and living stone,
+139,frost-totem,19,6,creature,Constructs and living stone,watcher-totem
+140,ash-imp,0,7,creature,Elementals and fiends,
+141,coal-imp,1,7,creature,Elementals and fiends,ash-imp
+142,frost-devil,2,7,creature,Elementals and fiends,
+143,mirror-devil,3,7,creature,Elementals and fiends,frost-devil
+144,thunder-wisp,4,7,creature,Elementals and fiends,
+145,red-thunder-wisp,5,7,creature,Elementals and fiends,thunder-wisp
+146,salt-elemental,6,7,creature,Elementals and fiends,
+147,brine-elemental,7,7,creature,Elementals and fiends,salt-elemental
+148,ember-djinn,8,7,creature,Elementals and fiends,
+149,smolder-djinn,9,7,creature,Elementals and fiends,ember-djinn
+150,ice-siren,10,7,creature,Elementals and fiends,
+151,tide-siren,11,7,creature,Elementals and fiends,ice-siren
+152,rust-salamander,12,7,creature,Elementals and fiends,
+153,flare-salamander,13,7,creature,Elementals and fiends,rust-salamander
+154,gas-apparition,14,7,creature,Elementals and fiends,
+155,soot-apparition,15,7,creature,Elementals and fiends,gas-apparition
+156,sulfur-ram,16,7,creature,Elementals and fiends,
+157,inferno-ram,17,7,creature,Elementals and fiends,sulfur-ram
+158,wax-fiend,18,7,creature,Elementals and fiends,
+159,melted-fiend,19,7,creature,Elementals and fiends,wax-fiend
+160,eyebulb,0,8,creature,Aberrations,
+161,watcher-orb,1,8,creature,Aberrations,eyebulb
+162,ink-tentacle,2,8,creature,Aberrations,
+163,bone-tentacle,3,8,creature,Aberrations,ink-tentacle
+164,ancient-mandible,4,8,creature,Aberrations,
+165,drowned-mandible,5,8,creature,Aberrations,ancient-mandible
+166,teeth-door,6,8,creature,Aberrations,
+167,ivory-door,7,8,creature,Aberrations,teeth-door
+168,glass-jelly,8,8,creature,Aberrations,
+169,mercury-jelly,9,8,creature,Aberrations,glass-jelly
+170,dream-eater,10,8,creature,Aberrations,
+171,bad-dream-eater,11,8,creature,Aberrations,dream-eater
+172,brain-thrall,12,8,creature,Aberrations,
+173,neural-thrall,13,8,creature,Aberrations,brain-thrall
+174,ewer-mimic,14,8,creature,Aberrations,
+175,amphora-mimic,15,8,creature,Aberrations,ewer-mimic
+176,shell-shambler,16,8,creature,Aberrations,
+177,coral-shambler,17,8,creature,Aberrations,shell-shambler
+178,void-mantle,18,8,creature,Aberrations,
+179,eclipse-mantle,19,8,creature,Aberrations,void-mantle
+180,ossuary-king,0,9,boss,Bosses and champions,
+181,frost-king,1,9,boss,Bosses and champions,ossuary-king
+182,river-hydra,2,9,boss,Bosses and champions,
+183,mire-hydra,3,9,boss,Bosses and champions,river-hydra
+184,moon-matriarch,4,9,boss,Bosses and champions,
+185,sun-matriarch,5,9,boss,Bosses and champions,moon-matriarch
+186,wicker-colossus,6,9,boss,Bosses and champions,
+187,bone-colossus,7,9,boss,Bosses and champions,wicker-colossus
+188,lantern-lich,8,9,boss,Bosses and champions,
+189,mourning-lich,9,9,boss,Bosses and champions,lantern-lich
+190,ember-minotaur,10,9,boss,Bosses and champions,
+191,ivory-minotaur,11,9,boss,Bosses and champions,ember-minotaur
+192,abyss-crab,12,9,boss,Bosses and champions,
+193,reef-crab,13,9,boss,Bosses and champions,abyss-crab
+194,the-iron-saint,14,9,boss,Bosses and champions,
+195,the-rust-saint,15,9,boss,Bosses and champions,the-iron-saint
+196,briar-queen,16,9,boss,Bosses and champions,
+197,nightbriar-queen,17,9,boss,Bosses and champions,briar-queen
+198,the-last-door,18,9,boss,Bosses and champions,
+199,the-first-door,19,9,boss,Bosses and champions,the-last-door

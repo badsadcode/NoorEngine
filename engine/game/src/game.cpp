@@ -314,7 +314,7 @@ Result<std::unique_ptr<runtime::World>> make_world(const asset::Project& project
     world->add_system(std::make_unique<fx::ParticleSystem>(std::move(fx_options)));
     // Water for gameplay (Milestone 8D, part 2): the bodies and their waves, answering water_height for scripts.
     // Navigation (part 9): a level's navmesh, when it has a navmesh component (others pay nothing).
-    if (options.navigation) world->add_system(std::make_unique<NavigationSystem>(project.root()));
+    if (options.navigation) world->add_system(std::make_unique<NavigationSystem>(project.root(), registry_asset_path(project, registry)));
     world->add_system(std::make_unique<WaterSystem>(registry_asset_path(project, registry),
                                                     [refresh_ground](runtime::World& w) { return refresh_ground(w).pieces(); }));
     // Sprite animations played by scripts: their end events (Milestone 8B, part 6).

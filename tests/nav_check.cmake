@@ -75,4 +75,21 @@ foreach(lang IN ITEMS lua csharp)
         message(FATAL_ERROR "agents_${lang}: expected '${agents}'")
     endif()
 endforeach()
-message(STATUS "nav: the walker went round the wall, baked and cooked; agents round a wall and over a jump; Lua and C#")
+# Grid paths (part 9c), in the Keep scenes (Sparky's Flooded Keep, tools/samples/make_flooded_keep.py): no navmesh, two
+# tilemaps (ground and props). The cleric's way to the spider: with the iron gate shut, the long way by a ladder (and
+# never through water or lava); the gate opened (a tile set), shorter, through it; then walked. Off to the side, an
+# isometric yard and a hexagonal patch, round a wall each, ending on their goal's marker. The numbers are the
+# generator's own Dijkstra, not the engine's.
+set(args --no-audio --no-input --windowed --frames 300)
+set(keep "gate shut: complete true, 21 steps, cost 23.90, by a ladder true, dry true; gate open: 18 steps, cost 19.66, through the gate true; yard cost 13.24, on the goal true; hexes cost 11.00, on the goal true; there true")
+foreach(lang IN ITEMS lua csharp)
+    if(lang STREQUAL "lua")
+        play(keep_lua "${PLAYER}" "${WORK}/project" --scene Scenes/Keep.noorscene)
+    else()
+        play(keep_csharp "${GAME}" --scene Scenes/Keep_CSharp.noorscene)
+    endif()
+    if(NOT line STREQUAL keep)
+        message(FATAL_ERROR "keep_${lang}: expected '${keep}'")
+    endif()
+endforeach()
+message(STATUS "nav: the walker went round the wall, baked and cooked; agents round a wall and over a jump; grid paths in the Keep; Lua and C#")

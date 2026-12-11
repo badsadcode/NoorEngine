@@ -1,0 +1,2412 @@
+{
+  "title": "Ashen Depths",
+  "columns": 20,
+  "rows": 10,
+  "index_base": 0,
+  "margin": 0,
+  "spacing": 0,
+  "atlas_files": {
+    "8": {
+      "path": "ashen-depths-8x8.png",
+      "tile_size": [
+        8,
+        8
+      ]
+    },
+    "16": {
+      "path": "ashen-depths-16x16.png",
+      "tile_size": [
+        16,
+        16
+      ]
+    }
+  },
+  "neighbor_bits": {
+    "N": 1,
+    "E": 2,
+    "S": 4,
+    "W": 8
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "slate-floor",
+      "column": 0,
+      "row": 0,
+      "layer": "terrain",
+      "category": "floor",
+      "suggested_flags": [
+        "walk"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "slate-floor-chipped",
+      "column": 1,
+      "row": 0,
+      "layer": "terrain",
+      "category": "floor",
+      "suggested_flags": [
+        "walk"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "slate-floor-cracked",
+      "column": 2,
+      "row": 0,
+      "layer": "terrain",
+      "category": "floor",
+      "suggested_flags": [
+        "walk"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "slate-floor-mossy",
+      "column": 3,
+      "row": 0,
+      "layer": "terrain",
+      "category": "floor",
+      "suggested_flags": [
+        "walk"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "crypt-flagstones",
+      "column": 4,
+      "row": 0,
+      "layer": "terrain",
+      "category": "floor",
+      "suggested_flags": [
+        "walk"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "crypt-carved",
+      "column": 5,
+      "row": 0,
+      "layer": "terrain",
+      "category": "floor",
+      "suggested_flags": [
+        "walk"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "keep-brick-floor",
+      "column": 6,
+      "row": 0,
+      "layer": "terrain",
+      "category": "floor",
+      "suggested_flags": [
+        "walk"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "checker-floor",
+      "column": 7,
+      "row": 0,
+      "layer": "terrain",
+      "category": "floor",
+      "suggested_flags": [
+        "walk"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "oak-floor",
+      "column": 8,
+      "row": 0,
+      "layer": "terrain",
+      "category": "floor",
+      "suggested_flags": [
+        "walk"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "oak-floor-damaged",
+      "column": 9,
+      "row": 0,
+      "layer": "terrain",
+      "category": "floor",
+      "suggested_flags": [
+        "walk"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "packed-earth",
+      "column": 10,
+      "row": 0,
+      "layer": "terrain",
+      "category": "floor",
+      "suggested_flags": [
+        "walk"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "cave-gravel",
+      "column": 11,
+      "row": 0,
+      "layer": "terrain",
+      "category": "floor",
+      "suggested_flags": [
+        "walk"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "grass",
+      "column": 12,
+      "row": 0,
+      "layer": "terrain",
+      "category": "floor",
+      "suggested_flags": [
+        "walk"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "grass-clover",
+      "column": 13,
+      "row": 0,
+      "layer": "terrain",
+      "category": "floor",
+      "suggested_flags": [
+        "walk"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "moss",
+      "column": 14,
+      "row": 0,
+      "layer": "terrain",
+      "category": "floor",
+      "suggested_flags": [
+        "walk"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "sand",
+      "column": 15,
+      "row": 0,
+      "layer": "terrain",
+      "category": "floor",
+      "suggested_flags": [
+        "walk"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "snow",
+      "column": 16,
+      "row": 0,
+      "layer": "terrain",
+      "category": "floor",
+      "suggested_flags": [
+        "walk"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "ice",
+      "column": 17,
+      "row": 0,
+      "layer": "terrain",
+      "category": "floor",
+      "suggested_flags": [
+        "walk",
+        "slip"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "marsh",
+      "column": 18,
+      "row": 0,
+      "layer": "terrain",
+      "category": "floor",
+      "suggested_flags": [
+        "walk",
+        "slow"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "ash",
+      "column": 19,
+      "row": 0,
+      "layer": "terrain",
+      "category": "floor",
+      "suggested_flags": [
+        "walk"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "wall-isolated",
+      "column": 0,
+      "row": 1,
+      "layer": "terrain",
+      "category": "wall",
+      "suggested_flags": [
+        "block",
+        "opaque"
+      ],
+      "neighbor_mask": 0,
+      "adjacency_family": "wall"
+    },
+    {
+      "id": 21,
+      "name": "wall-n",
+      "column": 1,
+      "row": 1,
+      "layer": "terrain",
+      "category": "wall",
+      "suggested_flags": [
+        "block",
+        "opaque"
+      ],
+      "neighbor_mask": 1,
+      "adjacency_family": "wall"
+    },
+    {
+      "id": 22,
+      "name": "wall-e",
+      "column": 2,
+      "row": 1,
+      "layer": "terrain",
+      "category": "wall",
+      "suggested_flags": [
+        "block",
+        "opaque"
+      ],
+      "neighbor_mask": 2,
+      "adjacency_family": "wall"
+    },
+    {
+      "id": 23,
+      "name": "wall-ne",
+      "column": 3,
+      "row": 1,
+      "layer": "terrain",
+      "category": "wall",
+      "suggested_flags": [
+        "block",
+        "opaque"
+      ],
+      "neighbor_mask": 3,
+      "adjacency_family": "wall"
+    },
+    {
+      "id": 24,
+      "name": "wall-s",
+      "column": 4,
+      "row": 1,
+      "layer": "terrain",
+      "category": "wall",
+      "suggested_flags": [
+        "block",
+        "opaque"
+      ],
+      "neighbor_mask": 4,
+      "adjacency_family": "wall"
+    },
+    {
+      "id": 25,
+      "name": "wall-ns",
+      "column": 5,
+      "row": 1,
+      "layer": "terrain",
+      "category": "wall",
+      "suggested_flags": [
+        "block",
+        "opaque"
+      ],
+      "neighbor_mask": 5,
+      "adjacency_family": "wall"
+    },
+    {
+      "id": 26,
+      "name": "wall-es",
+      "column": 6,
+      "row": 1,
+      "layer": "terrain",
+      "category": "wall",
+      "suggested_flags": [
+        "block",
+        "opaque"
+      ],
+      "neighbor_mask": 6,
+      "adjacency_family": "wall"
+    },
+    {
+      "id": 27,
+      "name": "wall-nes",
+      "column": 7,
+      "row": 1,
+      "layer": "terrain",
+      "category": "wall",
+      "suggested_flags": [
+        "block",
+        "opaque"
+      ],
+      "neighbor_mask": 7,
+      "adjacency_family": "wall"
+    },
+    {
+      "id": 28,
+      "name": "wall-w",
+      "column": 8,
+      "row": 1,
+      "layer": "terrain",
+      "category": "wall",
+      "suggested_flags": [
+        "block",
+        "opaque"
+      ],
+      "neighbor_mask": 8,
+      "adjacency_family": "wall"
+    },
+    {
+      "id": 29,
+      "name": "wall-nw",
+      "column": 9,
+      "row": 1,
+      "layer": "terrain",
+      "category": "wall",
+      "suggested_flags": [
+        "block",
+        "opaque"
+      ],
+      "neighbor_mask": 9,
+      "adjacency_family": "wall"
+    },
+    {
+      "id": 30,
+      "name": "wall-ew",
+      "column": 10,
+      "row": 1,
+      "layer": "terrain",
+      "category": "wall",
+      "suggested_flags": [
+        "block",
+        "opaque"
+      ],
+      "neighbor_mask": 10,
+      "adjacency_family": "wall"
+    },
+    {
+      "id": 31,
+      "name": "wall-new",
+      "column": 11,
+      "row": 1,
+      "layer": "terrain",
+      "category": "wall",
+      "suggested_flags": [
+        "block",
+        "opaque"
+      ],
+      "neighbor_mask": 11,
+      "adjacency_family": "wall"
+    },
+    {
+      "id": 32,
+      "name": "wall-sw",
+      "column": 12,
+      "row": 1,
+      "layer": "terrain",
+      "category": "wall",
+      "suggested_flags": [
+        "block",
+        "opaque"
+      ],
+      "neighbor_mask": 12,
+      "adjacency_family": "wall"
+    },
+    {
+      "id": 33,
+      "name": "wall-nsw",
+      "column": 13,
+      "row": 1,
+      "layer": "terrain",
+      "category": "wall",
+      "suggested_flags": [
+        "block",
+        "opaque"
+      ],
+      "neighbor_mask": 13,
+      "adjacency_family": "wall"
+    },
+    {
+      "id": 34,
+      "name": "wall-esw",
+      "column": 14,
+      "row": 1,
+      "layer": "terrain",
+      "category": "wall",
+      "suggested_flags": [
+        "block",
+        "opaque"
+      ],
+      "neighbor_mask": 14,
+      "adjacency_family": "wall"
+    },
+    {
+      "id": 35,
+      "name": "wall-nesw",
+      "column": 15,
+      "row": 1,
+      "layer": "terrain",
+      "category": "wall",
+      "suggested_flags": [
+        "block",
+        "opaque"
+      ],
+      "neighbor_mask": 15,
+      "adjacency_family": "wall"
+    },
+    {
+      "id": 36,
+      "name": "wall-brick",
+      "column": 16,
+      "row": 1,
+      "layer": "terrain",
+      "category": "wall",
+      "suggested_flags": [
+        "block",
+        "opaque"
+      ]
+    },
+    {
+      "id": 37,
+      "name": "wall-cavern",
+      "column": 17,
+      "row": 1,
+      "layer": "terrain",
+      "category": "wall",
+      "suggested_flags": [
+        "block",
+        "opaque"
+      ]
+    },
+    {
+      "id": 38,
+      "name": "wall-obsidian",
+      "column": 18,
+      "row": 1,
+      "layer": "terrain",
+      "category": "wall",
+      "suggested_flags": [
+        "block",
+        "opaque"
+      ]
+    },
+    {
+      "id": 39,
+      "name": "wall-hedge",
+      "column": 19,
+      "row": 1,
+      "layer": "terrain",
+      "category": "wall",
+      "suggested_flags": [
+        "block",
+        "opaque"
+      ]
+    },
+    {
+      "id": 40,
+      "name": "water-isolated",
+      "column": 0,
+      "row": 2,
+      "layer": "terrain",
+      "category": "water",
+      "suggested_flags": [
+        "block",
+        "swim"
+      ],
+      "neighbor_mask": 0,
+      "adjacency_family": "water"
+    },
+    {
+      "id": 41,
+      "name": "water-n",
+      "column": 1,
+      "row": 2,
+      "layer": "terrain",
+      "category": "water",
+      "suggested_flags": [
+        "block",
+        "swim"
+      ],
+      "neighbor_mask": 1,
+      "adjacency_family": "water"
+    },
+    {
+      "id": 42,
+      "name": "water-e",
+      "column": 2,
+      "row": 2,
+      "layer": "terrain",
+      "category": "water",
+      "suggested_flags": [
+        "block",
+        "swim"
+      ],
+      "neighbor_mask": 2,
+      "adjacency_family": "water"
+    },
+    {
+      "id": 43,
+      "name": "water-ne",
+      "column": 3,
+      "row": 2,
+      "layer": "terrain",
+      "category": "water",
+      "suggested_flags": [
+        "block",
+        "swim"
+      ],
+      "neighbor_mask": 3,
+      "adjacency_family": "water"
+    },
+    {
+      "id": 44,
+      "name": "water-s",
+      "column": 4,
+      "row": 2,
+      "layer": "terrain",
+      "category": "water",
+      "suggested_flags": [
+        "block",
+        "swim"
+      ],
+      "neighbor_mask": 4,
+      "adjacency_family": "water"
+    },
+    {
+      "id": 45,
+      "name": "water-ns",
+      "column": 5,
+      "row": 2,
+      "layer": "terrain",
+      "category": "water",
+      "suggested_flags": [
+        "block",
+        "swim"
+      ],
+      "neighbor_mask": 5,
+      "adjacency_family": "water"
+    },
+    {
+      "id": 46,
+      "name": "water-es",
+      "column": 6,
+      "row": 2,
+      "layer": "terrain",
+      "category": "water",
+      "suggested_flags": [
+        "block",
+        "swim"
+      ],
+      "neighbor_mask": 6,
+      "adjacency_family": "water"
+    },
+    {
+      "id": 47,
+      "name": "water-nes",
+      "column": 7,
+      "row": 2,
+      "layer": "terrain",
+      "category": "water",
+      "suggested_flags": [
+        "block",
+        "swim"
+      ],
+      "neighbor_mask": 7,
+      "adjacency_family": "water"
+    },
+    {
+      "id": 48,
+      "name": "water-w",
+      "column": 8,
+      "row": 2,
+      "layer": "terrain",
+      "category": "water",
+      "suggested_flags": [
+        "block",
+        "swim"
+      ],
+      "neighbor_mask": 8,
+      "adjacency_family": "water"
+    },
+    {
+      "id": 49,
+      "name": "water-nw",
+      "column": 9,
+      "row": 2,
+      "layer": "terrain",
+      "category": "water",
+      "suggested_flags": [
+        "block",
+        "swim"
+      ],
+      "neighbor_mask": 9,
+      "adjacency_family": "water"
+    },
+    {
+      "id": 50,
+      "name": "water-ew",
+      "column": 10,
+      "row": 2,
+      "layer": "terrain",
+      "category": "water",
+      "suggested_flags": [
+        "block",
+        "swim"
+      ],
+      "neighbor_mask": 10,
+      "adjacency_family": "water"
+    },
+    {
+      "id": 51,
+      "name": "water-new",
+      "column": 11,
+      "row": 2,
+      "layer": "terrain",
+      "category": "water",
+      "suggested_flags": [
+        "block",
+        "swim"
+      ],
+      "neighbor_mask": 11,
+      "adjacency_family": "water"
+    },
+    {
+      "id": 52,
+      "name": "water-sw",
+      "column": 12,
+      "row": 2,
+      "layer": "terrain",
+      "category": "water",
+      "suggested_flags": [
+        "block",
+        "swim"
+      ],
+      "neighbor_mask": 12,
+      "adjacency_family": "water"
+    },
+    {
+      "id": 53,
+      "name": "water-nsw",
+      "column": 13,
+      "row": 2,
+      "layer": "terrain",
+      "category": "water",
+      "suggested_flags": [
+        "block",
+        "swim"
+      ],
+      "neighbor_mask": 13,
+      "adjacency_family": "water"
+    },
+    {
+      "id": 54,
+      "name": "water-esw",
+      "column": 14,
+      "row": 2,
+      "layer": "terrain",
+      "category": "water",
+      "suggested_flags": [
+        "block",
+        "swim"
+      ],
+      "neighbor_mask": 14,
+      "adjacency_family": "water"
+    },
+    {
+      "id": 55,
+      "name": "water-nesw",
+      "column": 15,
+      "row": 2,
+      "layer": "terrain",
+      "category": "water",
+      "suggested_flags": [
+        "block",
+        "swim"
+      ],
+      "neighbor_mask": 15,
+      "adjacency_family": "water"
+    },
+    {
+      "id": 56,
+      "name": "water-deep",
+      "column": 16,
+      "row": 2,
+      "layer": "terrain",
+      "category": "water",
+      "suggested_flags": [
+        "block",
+        "swim"
+      ]
+    },
+    {
+      "id": 57,
+      "name": "water-shallow",
+      "column": 17,
+      "row": 2,
+      "layer": "terrain",
+      "category": "water",
+      "suggested_flags": [
+        "walk",
+        "slow"
+      ]
+    },
+    {
+      "id": 58,
+      "name": "water-ripple",
+      "column": 18,
+      "row": 2,
+      "layer": "terrain",
+      "category": "water",
+      "suggested_flags": [
+        "block",
+        "swim"
+      ]
+    },
+    {
+      "id": 59,
+      "name": "bridge-wood",
+      "column": 19,
+      "row": 2,
+      "layer": "terrain",
+      "category": "water",
+      "suggested_flags": [
+        "walk"
+      ]
+    },
+    {
+      "id": 60,
+      "name": "lava-isolated",
+      "column": 0,
+      "row": 3,
+      "layer": "terrain",
+      "category": "lava",
+      "suggested_flags": [
+        "block",
+        "hazard"
+      ],
+      "neighbor_mask": 0,
+      "adjacency_family": "lava"
+    },
+    {
+      "id": 61,
+      "name": "lava-n",
+      "column": 1,
+      "row": 3,
+      "layer": "terrain",
+      "category": "lava",
+      "suggested_flags": [
+        "block",
+        "hazard"
+      ],
+      "neighbor_mask": 1,
+      "adjacency_family": "lava"
+    },
+    {
+      "id": 62,
+      "name": "lava-e",
+      "column": 2,
+      "row": 3,
+      "layer": "terrain",
+      "category": "lava",
+      "suggested_flags": [
+        "block",
+        "hazard"
+      ],
+      "neighbor_mask": 2,
+      "adjacency_family": "lava"
+    },
+    {
+      "id": 63,
+      "name": "lava-ne",
+      "column": 3,
+      "row": 3,
+      "layer": "terrain",
+      "category": "lava",
+      "suggested_flags": [
+        "block",
+        "hazard"
+      ],
+      "neighbor_mask": 3,
+      "adjacency_family": "lava"
+    },
+    {
+      "id": 64,
+      "name": "lava-s",
+      "column": 4,
+      "row": 3,
+      "layer": "terrain",
+      "category": "lava",
+      "suggested_flags": [
+        "block",
+        "hazard"
+      ],
+      "neighbor_mask": 4,
+      "adjacency_family": "lava"
+    },
+    {
+      "id": 65,
+      "name": "lava-ns",
+      "column": 5,
+      "row": 3,
+      "layer": "terrain",
+      "category": "lava",
+      "suggested_flags": [
+        "block",
+        "hazard"
+      ],
+      "neighbor_mask": 5,
+      "adjacency_family": "lava"
+    },
+    {
+      "id": 66,
+      "name": "lava-es",
+      "column": 6,
+      "row": 3,
+      "layer": "terrain",
+      "category": "lava",
+      "suggested_flags": [
+        "block",
+        "hazard"
+      ],
+      "neighbor_mask": 6,
+      "adjacency_family": "lava"
+    },
+    {
+      "id": 67,
+      "name": "lava-nes",
+      "column": 7,
+      "row": 3,
+      "layer": "terrain",
+      "category": "lava",
+      "suggested_flags": [
+        "block",
+        "hazard"
+      ],
+      "neighbor_mask": 7,
+      "adjacency_family": "lava"
+    },
+    {
+      "id": 68,
+      "name": "lava-w",
+      "column": 8,
+      "row": 3,
+      "layer": "terrain",
+      "category": "lava",
+      "suggested_flags": [
+        "block",
+        "hazard"
+      ],
+      "neighbor_mask": 8,
+      "adjacency_family": "lava"
+    },
+    {
+      "id": 69,
+      "name": "lava-nw",
+      "column": 9,
+      "row": 3,
+      "layer": "terrain",
+      "category": "lava",
+      "suggested_flags": [
+        "block",
+        "hazard"
+      ],
+      "neighbor_mask": 9,
+      "adjacency_family": "lava"
+    },
+    {
+      "id": 70,
+      "name": "lava-ew",
+      "column": 10,
+      "row": 3,
+      "layer": "terrain",
+      "category": "lava",
+      "suggested_flags": [
+        "block",
+        "hazard"
+      ],
+      "neighbor_mask": 10,
+      "adjacency_family": "lava"
+    },
+    {
+      "id": 71,
+      "name": "lava-new",
+      "column": 11,
+      "row": 3,
+      "layer": "terrain",
+      "category": "lava",
+      "suggested_flags": [
+        "block",
+        "hazard"
+      ],
+      "neighbor_mask": 11,
+      "adjacency_family": "lava"
+    },
+    {
+      "id": 72,
+      "name": "lava-sw",
+      "column": 12,
+      "row": 3,
+      "layer": "terrain",
+      "category": "lava",
+      "suggested_flags": [
+        "block",
+        "hazard"
+      ],
+      "neighbor_mask": 12,
+      "adjacency_family": "lava"
+    },
+    {
+      "id": 73,
+      "name": "lava-nsw",
+      "column": 13,
+      "row": 3,
+      "layer": "terrain",
+      "category": "lava",
+      "suggested_flags": [
+        "block",
+        "hazard"
+      ],
+      "neighbor_mask": 13,
+      "adjacency_family": "lava"
+    },
+    {
+      "id": 74,
+      "name": "lava-esw",
+      "column": 14,
+      "row": 3,
+      "layer": "terrain",
+      "category": "lava",
+      "suggested_flags": [
+        "block",
+        "hazard"
+      ],
+      "neighbor_mask": 14,
+      "adjacency_family": "lava"
+    },
+    {
+      "id": 75,
+      "name": "lava-nesw",
+      "column": 15,
+      "row": 3,
+      "layer": "terrain",
+      "category": "lava",
+      "suggested_flags": [
+        "block",
+        "hazard"
+      ],
+      "neighbor_mask": 15,
+      "adjacency_family": "lava"
+    },
+    {
+      "id": 76,
+      "name": "lava-vent",
+      "column": 16,
+      "row": 3,
+      "layer": "terrain",
+      "category": "lava",
+      "suggested_flags": [
+        "block",
+        "hazard"
+      ]
+    },
+    {
+      "id": 77,
+      "name": "obsidian-floor",
+      "column": 17,
+      "row": 3,
+      "layer": "terrain",
+      "category": "lava",
+      "suggested_flags": [
+        "walk"
+      ]
+    },
+    {
+      "id": 78,
+      "name": "acid-pool",
+      "column": 18,
+      "row": 3,
+      "layer": "terrain",
+      "category": "lava",
+      "suggested_flags": [
+        "block",
+        "hazard"
+      ]
+    },
+    {
+      "id": 79,
+      "name": "void",
+      "column": 19,
+      "row": 3,
+      "layer": "terrain",
+      "category": "lava",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 80,
+      "name": "door-wood",
+      "column": 0,
+      "row": 4,
+      "layer": "object",
+      "category": "doors-and-traps",
+      "suggested_flags": [
+        "block",
+        "interact"
+      ]
+    },
+    {
+      "id": 81,
+      "name": "door-open",
+      "column": 1,
+      "row": 4,
+      "layer": "object",
+      "category": "doors-and-traps",
+      "suggested_flags": [
+        "walk",
+        "interact"
+      ]
+    },
+    {
+      "id": 82,
+      "name": "door-locked",
+      "column": 2,
+      "row": 4,
+      "layer": "object",
+      "category": "doors-and-traps",
+      "suggested_flags": [
+        "block",
+        "interact"
+      ]
+    },
+    {
+      "id": 83,
+      "name": "gate-iron",
+      "column": 3,
+      "row": 4,
+      "layer": "object",
+      "category": "doors-and-traps",
+      "suggested_flags": [
+        "block",
+        "interact"
+      ]
+    },
+    {
+      "id": 84,
+      "name": "door-secret",
+      "column": 4,
+      "row": 4,
+      "layer": "object",
+      "category": "doors-and-traps",
+      "suggested_flags": [
+        "block",
+        "interact"
+      ]
+    },
+    {
+      "id": 85,
+      "name": "portcullis",
+      "column": 5,
+      "row": 4,
+      "layer": "object",
+      "category": "doors-and-traps",
+      "suggested_flags": [
+        "block",
+        "interact"
+      ]
+    },
+    {
+      "id": 86,
+      "name": "archway",
+      "column": 6,
+      "row": 4,
+      "layer": "object",
+      "category": "doors-and-traps",
+      "suggested_flags": [
+        "walk"
+      ]
+    },
+    {
+      "id": 87,
+      "name": "stairs-down",
+      "column": 7,
+      "row": 4,
+      "layer": "object",
+      "category": "doors-and-traps",
+      "suggested_flags": [
+        "walk",
+        "transition"
+      ]
+    },
+    {
+      "id": 88,
+      "name": "stairs-up",
+      "column": 8,
+      "row": 4,
+      "layer": "object",
+      "category": "doors-and-traps",
+      "suggested_flags": [
+        "walk",
+        "transition"
+      ]
+    },
+    {
+      "id": 89,
+      "name": "ladder",
+      "column": 9,
+      "row": 4,
+      "layer": "object",
+      "category": "doors-and-traps",
+      "suggested_flags": [
+        "walk",
+        "transition"
+      ]
+    },
+    {
+      "id": 90,
+      "name": "hatch",
+      "column": 10,
+      "row": 4,
+      "layer": "object",
+      "category": "doors-and-traps",
+      "suggested_flags": [
+        "block",
+        "interact"
+      ]
+    },
+    {
+      "id": 91,
+      "name": "portal",
+      "column": 11,
+      "row": 4,
+      "layer": "object",
+      "category": "doors-and-traps",
+      "suggested_flags": [
+        "walk",
+        "transition"
+      ]
+    },
+    {
+      "id": 92,
+      "name": "floor-lever",
+      "column": 12,
+      "row": 4,
+      "layer": "object",
+      "category": "doors-and-traps",
+      "suggested_flags": [
+        "walk",
+        "interact"
+      ]
+    },
+    {
+      "id": 93,
+      "name": "pressure-plate",
+      "column": 13,
+      "row": 4,
+      "layer": "object",
+      "category": "doors-and-traps",
+      "suggested_flags": [
+        "walk",
+        "trigger"
+      ]
+    },
+    {
+      "id": 94,
+      "name": "pit-spikes",
+      "column": 14,
+      "row": 4,
+      "layer": "object",
+      "category": "doors-and-traps",
+      "suggested_flags": [
+        "hazard",
+        "block"
+      ]
+    },
+    {
+      "id": 95,
+      "name": "trap-spikes",
+      "column": 15,
+      "row": 4,
+      "layer": "object",
+      "category": "doors-and-traps",
+      "suggested_flags": [
+        "walk",
+        "hazard"
+      ]
+    },
+    {
+      "id": 96,
+      "name": "trap-saw",
+      "column": 16,
+      "row": 4,
+      "layer": "object",
+      "category": "doors-and-traps",
+      "suggested_flags": [
+        "walk",
+        "hazard"
+      ]
+    },
+    {
+      "id": 97,
+      "name": "trap-rune",
+      "column": 17,
+      "row": 4,
+      "layer": "object",
+      "category": "doors-and-traps",
+      "suggested_flags": [
+        "walk",
+        "hazard"
+      ]
+    },
+    {
+      "id": 98,
+      "name": "trap-bear",
+      "column": 18,
+      "row": 4,
+      "layer": "object",
+      "category": "doors-and-traps",
+      "suggested_flags": [
+        "walk",
+        "hazard"
+      ]
+    },
+    {
+      "id": 99,
+      "name": "grate",
+      "column": 19,
+      "row": 4,
+      "layer": "object",
+      "category": "doors-and-traps",
+      "suggested_flags": [
+        "walk"
+      ]
+    },
+    {
+      "id": 100,
+      "name": "torch",
+      "column": 0,
+      "row": 5,
+      "layer": "object",
+      "category": "props",
+      "suggested_flags": [
+        "walk",
+        "light"
+      ]
+    },
+    {
+      "id": 101,
+      "name": "brazier",
+      "column": 1,
+      "row": 5,
+      "layer": "object",
+      "category": "props",
+      "suggested_flags": [
+        "block",
+        "light"
+      ]
+    },
+    {
+      "id": 102,
+      "name": "lantern",
+      "column": 2,
+      "row": 5,
+      "layer": "object",
+      "category": "props",
+      "suggested_flags": [
+        "walk",
+        "light"
+      ]
+    },
+    {
+      "id": 103,
+      "name": "candles",
+      "column": 3,
+      "row": 5,
+      "layer": "object",
+      "category": "props",
+      "suggested_flags": [
+        "walk",
+        "light"
+      ]
+    },
+    {
+      "id": 104,
+      "name": "barrel",
+      "column": 4,
+      "row": 5,
+      "layer": "object",
+      "category": "props",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 105,
+      "name": "crate",
+      "column": 5,
+      "row": 5,
+      "layer": "object",
+      "category": "props",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 106,
+      "name": "urn",
+      "column": 6,
+      "row": 5,
+      "layer": "object",
+      "category": "props",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 107,
+      "name": "sarcophagus",
+      "column": 7,
+      "row": 5,
+      "layer": "object",
+      "category": "props",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 108,
+      "name": "statue",
+      "column": 8,
+      "row": 5,
+      "layer": "object",
+      "category": "props",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 109,
+      "name": "bookshelf",
+      "column": 9,
+      "row": 5,
+      "layer": "object",
+      "category": "props",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 110,
+      "name": "table",
+      "column": 10,
+      "row": 5,
+      "layer": "object",
+      "category": "props",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 111,
+      "name": "stool",
+      "column": 11,
+      "row": 5,
+      "layer": "object",
+      "category": "props",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 112,
+      "name": "bed",
+      "column": 12,
+      "row": 5,
+      "layer": "object",
+      "category": "props",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 113,
+      "name": "altar",
+      "column": 13,
+      "row": 5,
+      "layer": "object",
+      "category": "props",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 114,
+      "name": "fountain",
+      "column": 14,
+      "row": 5,
+      "layer": "object",
+      "category": "props",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 115,
+      "name": "well",
+      "column": 15,
+      "row": 5,
+      "layer": "object",
+      "category": "props",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 116,
+      "name": "mushroom",
+      "column": 16,
+      "row": 5,
+      "layer": "object",
+      "category": "props",
+      "suggested_flags": [
+        "walk"
+      ]
+    },
+    {
+      "id": 117,
+      "name": "shrub",
+      "column": 17,
+      "row": 5,
+      "layer": "object",
+      "category": "props",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 118,
+      "name": "bones",
+      "column": 18,
+      "row": 5,
+      "layer": "object",
+      "category": "props",
+      "suggested_flags": [
+        "walk"
+      ]
+    },
+    {
+      "id": 119,
+      "name": "web",
+      "column": 19,
+      "row": 5,
+      "layer": "object",
+      "category": "props",
+      "suggested_flags": [
+        "walk",
+        "slow"
+      ]
+    },
+    {
+      "id": 120,
+      "name": "hero-knight",
+      "column": 0,
+      "row": 6,
+      "layer": "actor",
+      "category": "heroes-and-npcs",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 121,
+      "name": "hero-rogue",
+      "column": 1,
+      "row": 6,
+      "layer": "actor",
+      "category": "heroes-and-npcs",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 122,
+      "name": "hero-mage",
+      "column": 2,
+      "row": 6,
+      "layer": "actor",
+      "category": "heroes-and-npcs",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 123,
+      "name": "hero-ranger",
+      "column": 3,
+      "row": 6,
+      "layer": "actor",
+      "category": "heroes-and-npcs",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 124,
+      "name": "hero-cleric",
+      "column": 4,
+      "row": 6,
+      "layer": "actor",
+      "category": "heroes-and-npcs",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 125,
+      "name": "hero-berserker",
+      "column": 5,
+      "row": 6,
+      "layer": "actor",
+      "category": "heroes-and-npcs",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 126,
+      "name": "hero-paladin",
+      "column": 6,
+      "row": 6,
+      "layer": "actor",
+      "category": "heroes-and-npcs",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 127,
+      "name": "hero-necromancer",
+      "column": 7,
+      "row": 6,
+      "layer": "actor",
+      "category": "heroes-and-npcs",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 128,
+      "name": "hero-monk",
+      "column": 8,
+      "row": 6,
+      "layer": "actor",
+      "category": "heroes-and-npcs",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 129,
+      "name": "hero-alchemist",
+      "column": 9,
+      "row": 6,
+      "layer": "actor",
+      "category": "heroes-and-npcs",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 130,
+      "name": "npc-merchant",
+      "column": 10,
+      "row": 6,
+      "layer": "actor",
+      "category": "heroes-and-npcs",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 131,
+      "name": "npc-smith",
+      "column": 11,
+      "row": 6,
+      "layer": "actor",
+      "category": "heroes-and-npcs",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 132,
+      "name": "npc-healer",
+      "column": 12,
+      "row": 6,
+      "layer": "actor",
+      "category": "heroes-and-npcs",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 133,
+      "name": "npc-prisoner",
+      "column": 13,
+      "row": 6,
+      "layer": "actor",
+      "category": "heroes-and-npcs",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 134,
+      "name": "npc-innkeeper",
+      "column": 14,
+      "row": 6,
+      "layer": "actor",
+      "category": "heroes-and-npcs",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 135,
+      "name": "npc-miner",
+      "column": 15,
+      "row": 6,
+      "layer": "actor",
+      "category": "heroes-and-npcs",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 136,
+      "name": "npc-guard",
+      "column": 16,
+      "row": 6,
+      "layer": "actor",
+      "category": "heroes-and-npcs",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 137,
+      "name": "familiar-cat",
+      "column": 17,
+      "row": 6,
+      "layer": "actor",
+      "category": "heroes-and-npcs",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 138,
+      "name": "familiar-dog",
+      "column": 18,
+      "row": 6,
+      "layer": "actor",
+      "category": "heroes-and-npcs",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 139,
+      "name": "summoned-wisp",
+      "column": 19,
+      "row": 6,
+      "layer": "actor",
+      "category": "heroes-and-npcs",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 140,
+      "name": "goblin",
+      "column": 0,
+      "row": 7,
+      "layer": "actor",
+      "category": "monsters",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 141,
+      "name": "orc",
+      "column": 1,
+      "row": 7,
+      "layer": "actor",
+      "category": "monsters",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 142,
+      "name": "skeleton",
+      "column": 2,
+      "row": 7,
+      "layer": "actor",
+      "category": "monsters",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 143,
+      "name": "slime",
+      "column": 3,
+      "row": 7,
+      "layer": "actor",
+      "category": "monsters",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 144,
+      "name": "giant-rat",
+      "column": 4,
+      "row": 7,
+      "layer": "actor",
+      "category": "monsters",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 145,
+      "name": "bat",
+      "column": 5,
+      "row": 7,
+      "layer": "actor",
+      "category": "monsters",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 146,
+      "name": "spider",
+      "column": 6,
+      "row": 7,
+      "layer": "actor",
+      "category": "monsters",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 147,
+      "name": "ghost",
+      "column": 7,
+      "row": 7,
+      "layer": "actor",
+      "category": "monsters",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 148,
+      "name": "zombie",
+      "column": 8,
+      "row": 7,
+      "layer": "actor",
+      "category": "monsters",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 149,
+      "name": "mimic",
+      "column": 9,
+      "row": 7,
+      "layer": "actor",
+      "category": "monsters",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 150,
+      "name": "cultist",
+      "column": 10,
+      "row": 7,
+      "layer": "actor",
+      "category": "monsters",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 151,
+      "name": "stone-golem",
+      "column": 11,
+      "row": 7,
+      "layer": "actor",
+      "category": "monsters",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 152,
+      "name": "ogre",
+      "column": 12,
+      "row": 7,
+      "layer": "actor",
+      "category": "monsters",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 153,
+      "name": "serpent",
+      "column": 13,
+      "row": 7,
+      "layer": "actor",
+      "category": "monsters",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 154,
+      "name": "scorpion",
+      "column": 14,
+      "row": 7,
+      "layer": "actor",
+      "category": "monsters",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 155,
+      "name": "fire-elemental",
+      "column": 15,
+      "row": 7,
+      "layer": "actor",
+      "category": "monsters",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 156,
+      "name": "ice-elemental",
+      "column": 16,
+      "row": 7,
+      "layer": "actor",
+      "category": "monsters",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 157,
+      "name": "wyvern",
+      "column": 17,
+      "row": 7,
+      "layer": "actor",
+      "category": "monsters",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 158,
+      "name": "horned-demon",
+      "column": 18,
+      "row": 7,
+      "layer": "actor",
+      "category": "monsters",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 159,
+      "name": "lich",
+      "column": 19,
+      "row": 7,
+      "layer": "actor",
+      "category": "monsters",
+      "suggested_flags": [
+        "block"
+      ]
+    },
+    {
+      "id": 160,
+      "name": "chest-closed",
+      "column": 0,
+      "row": 8,
+      "layer": "object",
+      "category": "loot-and-consumables",
+      "suggested_flags": [
+        "block",
+        "interact"
+      ]
+    },
+    {
+      "id": 161,
+      "name": "chest-open",
+      "column": 1,
+      "row": 8,
+      "layer": "object",
+      "category": "loot-and-consumables",
+      "suggested_flags": [
+        "walk",
+        "interact"
+      ]
+    },
+    {
+      "id": 162,
+      "name": "coin",
+      "column": 2,
+      "row": 8,
+      "layer": "object",
+      "category": "loot-and-consumables",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 163,
+      "name": "coin-pile",
+      "column": 3,
+      "row": 8,
+      "layer": "object",
+      "category": "loot-and-consumables",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 164,
+      "name": "gem-red",
+      "column": 4,
+      "row": 8,
+      "layer": "object",
+      "category": "loot-and-consumables",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 165,
+      "name": "gem-blue",
+      "column": 5,
+      "row": 8,
+      "layer": "object",
+      "category": "loot-and-consumables",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 166,
+      "name": "gem-green",
+      "column": 6,
+      "row": 8,
+      "layer": "object",
+      "category": "loot-and-consumables",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 167,
+      "name": "key-brass",
+      "column": 7,
+      "row": 8,
+      "layer": "object",
+      "category": "loot-and-consumables",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 168,
+      "name": "key-silver",
+      "column": 8,
+      "row": 8,
+      "layer": "object",
+      "category": "loot-and-consumables",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 169,
+      "name": "potion-health",
+      "column": 9,
+      "row": 8,
+      "layer": "object",
+      "category": "loot-and-consumables",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 170,
+      "name": "potion-mana",
+      "column": 10,
+      "row": 8,
+      "layer": "object",
+      "category": "loot-and-consumables",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 171,
+      "name": "potion-poison",
+      "column": 11,
+      "row": 8,
+      "layer": "object",
+      "category": "loot-and-consumables",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 172,
+      "name": "potion-haste",
+      "column": 12,
+      "row": 8,
+      "layer": "object",
+      "category": "loot-and-consumables",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 173,
+      "name": "scroll",
+      "column": 13,
+      "row": 8,
+      "layer": "object",
+      "category": "loot-and-consumables",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 174,
+      "name": "spellbook",
+      "column": 14,
+      "row": 8,
+      "layer": "object",
+      "category": "loot-and-consumables",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 175,
+      "name": "food-bread",
+      "column": 15,
+      "row": 8,
+      "layer": "object",
+      "category": "loot-and-consumables",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 176,
+      "name": "food-apple",
+      "column": 16,
+      "row": 8,
+      "layer": "object",
+      "category": "loot-and-consumables",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 177,
+      "name": "food-meat",
+      "column": 17,
+      "row": 8,
+      "layer": "object",
+      "category": "loot-and-consumables",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 178,
+      "name": "bandage",
+      "column": 18,
+      "row": 8,
+      "layer": "object",
+      "category": "loot-and-consumables",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 179,
+      "name": "bomb",
+      "column": 19,
+      "row": 8,
+      "layer": "object",
+      "category": "loot-and-consumables",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 180,
+      "name": "sword",
+      "column": 0,
+      "row": 9,
+      "layer": "object",
+      "category": "gear-and-effects",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 181,
+      "name": "dagger",
+      "column": 1,
+      "row": 9,
+      "layer": "object",
+      "category": "gear-and-effects",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 182,
+      "name": "axe",
+      "column": 2,
+      "row": 9,
+      "layer": "object",
+      "category": "gear-and-effects",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 183,
+      "name": "mace",
+      "column": 3,
+      "row": 9,
+      "layer": "object",
+      "category": "gear-and-effects",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 184,
+      "name": "spear",
+      "column": 4,
+      "row": 9,
+      "layer": "object",
+      "category": "gear-and-effects",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 185,
+      "name": "bow",
+      "column": 5,
+      "row": 9,
+      "layer": "object",
+      "category": "gear-and-effects",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 186,
+      "name": "staff",
+      "column": 6,
+      "row": 9,
+      "layer": "object",
+      "category": "gear-and-effects",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 187,
+      "name": "shield",
+      "column": 7,
+      "row": 9,
+      "layer": "object",
+      "category": "gear-and-effects",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 188,
+      "name": "helmet",
+      "column": 8,
+      "row": 9,
+      "layer": "object",
+      "category": "gear-and-effects",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 189,
+      "name": "armor",
+      "column": 9,
+      "row": 9,
+      "layer": "object",
+      "category": "gear-and-effects",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 190,
+      "name": "boots",
+      "column": 10,
+      "row": 9,
+      "layer": "object",
+      "category": "gear-and-effects",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 191,
+      "name": "ring",
+      "column": 11,
+      "row": 9,
+      "layer": "object",
+      "category": "gear-and-effects",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 192,
+      "name": "amulet",
+      "column": 12,
+      "row": 9,
+      "layer": "object",
+      "category": "gear-and-effects",
+      "suggested_flags": [
+        "pickup"
+      ]
+    },
+    {
+      "id": 193,
+      "name": "projectile-arrow",
+      "column": 13,
+      "row": 9,
+      "layer": "object",
+      "category": "gear-and-effects",
+      "suggested_flags": [
+        "effect"
+      ]
+    },
+    {
+      "id": 194,
+      "name": "projectile-fire",
+      "column": 14,
+      "row": 9,
+      "layer": "object",
+      "category": "gear-and-effects",
+      "suggested_flags": [
+        "effect"
+      ]
+    },
+    {
+      "id": 195,
+      "name": "projectile-ice",
+      "column": 15,
+      "row": 9,
+      "layer": "object",
+      "category": "gear-and-effects",
+      "suggested_flags": [
+        "effect"
+      ]
+    },
+    {
+      "id": 196,
+      "name": "effect-hit",
+      "column": 16,
+      "row": 9,
+      "layer": "object",
+      "category": "gear-and-effects",
+      "suggested_flags": [
+        "effect"
+      ]
+    },
+    {
+      "id": 197,
+      "name": "effect-poison",
+      "column": 17,
+      "row": 9,
+      "layer": "object",
+      "category": "gear-and-effects",
+      "suggested_flags": [
+        "effect"
+      ]
+    },
+    {
+      "id": 198,
+      "name": "effect-heal",
+      "column": 18,
+      "row": 9,
+      "layer": "object",
+      "category": "gear-and-effects",
+      "suggested_flags": [
+        "effect"
+      ]
+    },
+    {
+      "id": 199,
+      "name": "effect-sleep",
+      "column": 19,
+      "row": 9,
+      "layer": "object",
+      "category": "gear-and-effects",
+      "suggested_flags": [
+        "effect"
+      ]
+    }
+  ]
+}

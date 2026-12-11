@@ -71,12 +71,14 @@ after the 2D foundations ([why that order](../milestones/M9_PLAN.md#the-order-fr
 | Groups: `add_to_group`, `is_in_group`, `get_tree().get_nodes_in_group()` | Tags: `e:add_tag`, `e:has_tag`, `noor.find_all(tag)` | ✅ (part 1) |
 | Setting a CharacterBody's `global_position` (a respawn) | `e:teleport(position)` (physics owns where a character is) | ✅ (part 1) |
 | `preload("res://util.gd")`, `class_name` shared scripts | `local util = require("util")` (Lua); C# classes as usual | ✅ (part 1) |
-| `get_tree().change_scene_to_file()` | | **Changing level: not yet** (planned) |
-| Control, Label, Button, containers, themes | `noor.ui.text`, `noor.ui.rect` (a HUD drawn each frame) | **Real UI (menus, buttons, inventories): not yet** (planned) |
-| FileAccess, ConfigFile, saving a game | | **Saving and loading: not yet** (planned) |
-| NavigationAgent2D / 3D | | **Not yet** (planned) |
+| `get_tree().change_scene_to_file()` | `noor.change_scene(path [, {fade, loading, spawn}])` / `Noor.ChangeScene(...)` ([Levels](LEVELS.md)) | ✅ (part 8a) |
+| Control, Label, Button, containers, themes | UI documents: `noor.ui.open(path)` / `Ui.Open(path)` (built in the editor's UI tab), and `noor.ui.text`, `noor.ui.rect` for a HUD ([UI documents](LUA_API.md#ui-documents-menus)) | ✅ (part 6) |
+| FileAccess, ConfigFile, saving a game | `noor.save(slot, data)`, `noor.load(slot)`, `noor.settings()` / C#'s `Saves` ([Saving](SAVING.md)) | ✅ (part 7) |
+| NavigationRegion3D, NavigationAgent3D | A `navmesh` component; `nav_agent` with `noor.nav.move` ([Navigation](NAVIGATION.md)) | ✅ (parts 9a, 9b) |
+| AStarGrid2D, TileMap navigation | `noor.nav.grid_path(map, from, to)` by the tileset's `solid`, `blocked`, `costs` | ✅ (part 9c) |
+| NavigationAgent2D on a navmesh | | Not yet: grid paths for tilemaps; 2D navmeshes aren't planned yet |
 | Path2D / PathFollow2D | | Not yet (planned, with the spline tool) |
-| Autoload singletons | A "Game" entity with a script in the scene | Works today, but no cross-scene state until levels can change |
+| Autoload singletons | A "Game" entity with a script and a `keep` component: it stays when the level changes ([Levels](LEVELS.md#keeping-things-the-keep-component)) | ✅ (part 8a) |
 
 ## What's different on purpose
 

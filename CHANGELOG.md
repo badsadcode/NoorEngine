@@ -4,6 +4,26 @@ Technical, honest, newest first. "Works" means tested; anything else says what i
 
 ## [Unreleased] — Milestone 8 done (8A sky and environments, 8B particles and sprites, 8C skeletal animation, 8D water)
 
+### 2026-12-11 — Gameplay foundations, part 9c: grid paths
+**Added**
+- `nav::grid_path` (`nav/grid.h`): A* over grids of cell costs, square (4 or 8 neighbours, diagonals never cutting a
+  blocked corner) and hexagonal (6); the same path every time; the nearest reachable cell when the goal can't be reached.
+- Tilesets: `blocked` (not walked on, though nothing collides) and `costs` (`{"tile": cost}`, 1 or more).
+- `api::navigation` `grid_path`: no navmesh needed; one tilemap or the ground and its layers, world points or cells,
+  square, isometric and hexagonal maps; `{cells, points, cost, complete}`; grids kept until a map's rows change.
+  Lua `noor.nav.grid_path`, C# `Nav.GridPath` (`Nav.GridRoute`).
+- `art/ashen_depths`: Sparky's Ashen Depths, 200 roguelike tiles and the 200-sprite Bestiary & Folk (MIT, Bad Ideas
+  Works); `tools/samples/make_flooded_keep.py` makes a tileset from her index and the Keep test scenes from her demo map.
+- The editor: the tile palette's tooltips say which tiles are blocked and what they cost.
+
+**Tests:** `test_grid_paths.cpp` (6 cases: hand-worked maps, slow ground, an unreachable goal, hexagons, tileset
+fields, a 256 × 256 map timed); `player.navigation` adds the Keep scenes (Lua and C#): The Flooded Keep with the
+iron gate shut and open, an isometric yard and a hexagonal patch, against answers worked out apart in Python.
+
+**Docs:** [Navigation](docs/scripting/NAVIGATION.md#grid-paths-tilemaps-no-navmesh), [Tilemaps](docs/fx/TILEMAPS.md),
+the Lua and C# API, [Coming from Godot](docs/scripting/COMING_FROM_GODOT.md) (its out-of-date rows fixed: levels,
+saving, UI, autoloads), devlog #107.
+
 ### 2026-12-11 — Gameplay foundations, part 9b: agents and links
 **Added**
 - `nav::Crowd` (DetourCrowd): `add`, `remove`, `move`, `stop`, `step`, `state` (`AgentParams`, `AgentState` with idle,

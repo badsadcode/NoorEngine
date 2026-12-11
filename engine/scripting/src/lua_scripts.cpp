@@ -1314,6 +1314,76 @@ struct LuaScriptSystem::Impl {
                  else lua_pushvector(L, j[0].get<float>(), j[1].get<float>(), j[2].get<float>());
                  return 1;
              }},
+            // noor.nav.grid_path(map, from, to [, {diagonal = false}]) -> {points = {vectors}, cells = {{x, y}...}, cost,
+            // complete}, or nil if `from` can't be walked on (part 9c). map: a tilemap entity, or {ground, layers...};
+            // from/to: world points (vectors) or cells ({x, y}).
+            {"grid_path", [](lua_State* L) {
+                 Json r{{"op", "grid_path"}};
+                 if (lua_istable(L, 1)) {
+                     r["map"] = Json::array();
+                     for (int i = 1;; ++i) {
+                         lua_rawgeti(L, 1, i);
+                         if (lua_isnil(L, -1)) {
+                             lua_pop(L, 1);
+                             break;
+                         }
+                         r["map"].push_back(check_entity(L, -1).to_string());
+                         lua_pop(L, 1);
+                     }
+                 } else {
+                     r["map"] = check_entity(L, 1).to_string();
+                 }
+                 const auto end = [&](int idx, const char* point, const char* cell) {
+                     if (lua_isvector(L, idx)) {
+                         const auto v = check_vec(L, idx);
+                         r[point] = {v.x, v.y, v.z};
+                         return;
+                     }
+                     luaL_checktype(L, idx, LUA_TTABLE);
+                     lua_rawgeti(L, idx, 1);
+                     lua_rawgeti(L, idx, 2);
+                     r[cell] = {static_cast<int>(luaL_checkinteger(L, -2)), static_cast<int>(luaL_checkinteger(L, -1))};
+                     lua_pop(L, 2);
+                 };
+                 end(2, "from", "from_cell");
+                 end(3, "to", "to_cell");
+                 if (lua_istable(L, 4)) {
+                     lua_getfield(L, 4, "diagonal");
+                     if (!lua_isnil(L, -1)) r["diagonal"] = static_cast<bool>(lua_toboolean(L, -1));
+                     lua_pop(L, 1);
+                 }
+                 auto answer = api::navigation(world_of(L), r);
+                 if (auto* why = std::get_if<std::string>(&answer)) luaL_errorL(L, "%s", why->c_str());
+                 const auto& j = std::get<Json>(answer);
+                 if (j.is_null()) {
+                     lua_pushnil(L);
+                     return 1;
+                 }
+                 lua_createtable(L, 0, 4);
+                 lua_createtable(L, static_cast<int>(j["points"].size()), 0);
+                 int i = 1;
+                 for (const auto& p : j["points"]) {
+                     lua_pushvector(L, p[0].get<float>(), p[1].get<float>(), p[2].get<float>());
+                     lua_rawseti(L, -2, i++);
+                 }
+                 lua_setfield(L, -2, "points");
+                 lua_createtable(L, static_cast<int>(j["cells"].size()), 0);
+                 i = 1;
+                 for (const auto& c : j["cells"]) {
+                     lua_createtable(L, 2, 0);
+                     lua_pushinteger(L, c[0].get<int>());
+                     lua_rawseti(L, -2, 1);
+                     lua_pushinteger(L, c[1].get<int>());
+                     lua_rawseti(L, -2, 2);
+                     lua_rawseti(L, -2, i++);
+                 }
+                 lua_setfield(L, -2, "cells");
+                 lua_pushnumber(L, j["cost"].get<double>());
+                 lua_setfield(L, -2, "cost");
+                 lua_pushboolean(L, j["complete"].get<bool>());
+                 lua_setfield(L, -2, "complete");
+                 return 1;
+             }},
             {nullptr, nullptr},
         };
         lua_newtable(L);

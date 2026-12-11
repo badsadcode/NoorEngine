@@ -1,0 +1,808 @@
+{
+  "noor_scene": 2,
+  "id": "d7d54679-2c3b-59f4-b259-5090f3a816bd",
+  "name": "Keep_CSharp",
+  "entities": [
+    {
+      "id": "181b2738-6850-53e8-a823-d4a46e0a330a",
+      "name": "Camera",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          20
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "camera": {
+          "projection": "orthographic",
+          "height": 18,
+          "near": 0.1,
+          "far": 60,
+          "ev100": 14
+        }
+      }
+    },
+    {
+      "id": "ac3ce5cb-b384-51c3-a432-d450c5f312a5",
+      "name": "Sun",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          30
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "light": {
+          "type": "directional",
+          "color": "#FFFFFF",
+          "illuminance": 90000,
+          "shadows": false
+        }
+      }
+    },
+    {
+      "id": "80c1f28d-febc-576f-9676-457ed32db906",
+      "name": "Ground",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -12.0,
+          -8.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "tilemap": {
+          "tileset": "7a1fbec3-a20e-5d64-9af9-270bdc2fd1df",
+          "rows": [
+            ". . . . . . . . . . . . . . . . . . . . . . . . .",
+            ". 26 30 30 30 30 30 30 30 30 30 30 34 30 30 30 30 30 30 30 30 30 30 32 .",
+            ". 25 46 54 54 54 54 54 54 52 0 0 25 4 4 4 4 4 5 4 4 4 4 25 .",
+            ". 25 47 55 55 55 55 55 55 53 0 1 21 4 4 4 4 4 4 4 5 4 4 25 .",
+            ". 25 47 55 55 55 59 59 59 59 0 2 0 0 4 4 5 4 4 4 4 4 4 25 .",
+            ". 25 47 55 51 49 0 2 0 0 0 0 0 0 4 4 4 4 4 5 5 4 5 25 .",
+            ". 25 43 49 0 2 0 0 0 0 0 0 24 4 4 4 5 4 4 4 5 4 4 25 .",
+            ". 25 1 3 0 0 3 0 0 0 1 0 25 4 4 5 4 3 0 4 4 4 4 25 .",
+            ". 27 30 28 1 0 22 30 30 30 30 34 35 30 30 30 28 0 0 22 30 30 30 33 .",
+            ". 25 6 6 0 0 6 6 6 6 6 27 33 8 8 8 8 0 3 8 8 8 9 25 .",
+            ". 25 6 66 74 74 74 77 74 72 6 23 29 8 8 8 8 8 8 9 8 9 8 25 .",
+            ". 25 6 67 75 75 75 77 75 73 2 0 0 0 8 8 8 9 8 8 8 8 9 25 .",
+            ". 25 6 63 71 76 75 77 75 69 0 0 1 0 8 8 8 8 8 8 8 8 9 25 .",
+            ". 25 6 6 6 63 71 77 69 6 6 26 32 8 8 8 8 8 8 8 8 8 8 25 .",
+            ". 25 6 6 6 6 6 6 6 6 6 27 33 8 8 9 8 8 8 8 8 8 8 25 .",
+            ". 23 30 30 30 30 30 30 30 30 30 31 31 30 30 30 30 30 30 30 30 30 30 29 .",
+            ". . . . . . . . . . . . . . . . . . . . . . . . ."
+          ],
+          "unlit": true,
+          "collision": false
+        }
+      }
+    },
+    {
+      "id": "55ab609d-9965-5c88-a455-b457b6ffe560",
+      "name": "Props",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -12.0,
+          -8.0,
+          0.05
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "tilemap": {
+          "tileset": "7a1fbec3-a20e-5d64-9af9-270bdc2fd1df",
+          "rows": [
+            ". . . . . . . . . . . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . 100 . 100 . . . . . . 107 . 101 . .",
+            ". . . . . . 167 . . . . . 86 . . . . . . . . . . . .",
+            ". . . . . . . . . . . . 81 . . . . . . . . . . . .",
+            ". . 115 . . . . . . . . 105 . . . . . . . . . . 100 . .",
+            ". . . 104 . . . . . . . . . . 118 . . . . . . 169 . . .",
+            ". . . . 89 89 . . . . . . . . . . . 81 93 . . . . . .",
+            ". . . . . . . . . . . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . 104 . . . 100 . . 168 . . . 160 . . .",
+            ". . . . . . . . . . . . 83 . . . . . . . . . 101 . .",
+            ". . . . . . . . . . . . 82 . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . 105 . . 119 . . 170 . 113 . . .",
+            ". . . . . 101 . . . 87 . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . . . . . . . . . . ."
+          ],
+          "unlit": true,
+          "collision": false
+        }
+      }
+    },
+    {
+      "id": "5be569f5-f576-5f2f-9fa0-6616e004643e",
+      "name": "FireElemental",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -3.0,
+          -3.0,
+          0.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "2c5f0227-aeaf-5a6b-878d-b6a3ffc7beda",
+          "frame": 155,
+          "billboard": "none",
+          "cast_shadows": false,
+          "unlit": true
+        }
+      }
+    },
+    {
+      "id": "e9b4f1f6-87b8-59ec-b080-012f09c89c85",
+      "name": "Ghost",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          8.0,
+          2.0,
+          0.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "2c5f0227-aeaf-5a6b-878d-b6a3ffc7beda",
+          "frame": 147,
+          "billboard": "none",
+          "cast_shadows": false,
+          "unlit": true
+        }
+      }
+    },
+    {
+      "id": "bea008c8-61f7-583e-9f3c-669363aa2908",
+      "name": "GiantRat",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -7.0,
+          2.0,
+          0.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "2c5f0227-aeaf-5a6b-878d-b6a3ffc7beda",
+          "frame": 144,
+          "billboard": "none",
+          "cast_shadows": false,
+          "unlit": true
+        }
+      }
+    },
+    {
+      "id": "6eb1b576-67a8-5fcf-8e2b-b04dd359936c",
+      "name": "HeroBerserker",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -5.0,
+          -3.0,
+          0.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "2c5f0227-aeaf-5a6b-878d-b6a3ffc7beda",
+          "frame": 125,
+          "billboard": "none",
+          "cast_shadows": false,
+          "unlit": true
+        }
+      }
+    },
+    {
+      "id": "aac181a3-905f-5692-8297-6d037c706153",
+      "name": "Cleric",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -9.0,
+          -1.0,
+          0.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "2c5f0227-aeaf-5a6b-878d-b6a3ffc7beda",
+          "frame": 124,
+          "billboard": "none",
+          "cast_shadows": false,
+          "unlit": true
+        }
+      }
+    },
+    {
+      "id": "50ae4de9-c5a4-50de-a4df-f0f8d2d06176",
+      "name": "HeroKnight",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          3.0,
+          4.0,
+          0.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "2c5f0227-aeaf-5a6b-878d-b6a3ffc7beda",
+          "frame": 120,
+          "billboard": "none",
+          "cast_shadows": false,
+          "unlit": true
+        }
+      }
+    },
+    {
+      "id": "e81f192d-d9d2-5fd4-b1d7-30fdeb6beb8c",
+      "name": "HeroMage",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          4.0,
+          3.0,
+          0.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "2c5f0227-aeaf-5a6b-878d-b6a3ffc7beda",
+          "frame": 122,
+          "billboard": "none",
+          "cast_shadows": false,
+          "unlit": true
+        }
+      }
+    },
+    {
+      "id": "c96558a8-f745-5b09-97e2-d668dfb5b60d",
+      "name": "HeroRanger",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -4.0,
+          3.0,
+          0.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "2c5f0227-aeaf-5a6b-878d-b6a3ffc7beda",
+          "frame": 123,
+          "billboard": "none",
+          "cast_shadows": false,
+          "unlit": true
+        }
+      }
+    },
+    {
+      "id": "6702071b-4a98-5c45-bb10-1970c1646afa",
+      "name": "Mimic",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          8.0,
+          -3.0,
+          0.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "2c5f0227-aeaf-5a6b-878d-b6a3ffc7beda",
+          "frame": 149,
+          "billboard": "none",
+          "cast_shadows": false,
+          "unlit": true
+        }
+      }
+    },
+    {
+      "id": "6368b355-f968-5407-984c-b8a10e6d9f3a",
+      "name": "Skeleton",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          7.0,
+          4.0,
+          0.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "2c5f0227-aeaf-5a6b-878d-b6a3ffc7beda",
+          "frame": 142,
+          "billboard": "none",
+          "cast_shadows": false,
+          "unlit": true
+        }
+      }
+    },
+    {
+      "id": "b5bc33a9-d1f9-550a-9e25-211d7ef7fe00",
+      "name": "Slime",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -3.0,
+          5.0,
+          0.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "2c5f0227-aeaf-5a6b-878d-b6a3ffc7beda",
+          "frame": 143,
+          "billboard": "none",
+          "cast_shadows": false,
+          "unlit": true
+        }
+      }
+    },
+    {
+      "id": "3b681265-bf36-54dc-b6d4-e83ee08c8a1d",
+      "name": "Spider",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          3.0,
+          -5.0,
+          0.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "2c5f0227-aeaf-5a6b-878d-b6a3ffc7beda",
+          "frame": 146,
+          "billboard": "none",
+          "cast_shadows": false,
+          "unlit": true
+        }
+      }
+    },
+    {
+      "id": "6846cf3b-a14f-59d9-a639-fa6f54ec54e5",
+      "name": "Yard",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          40,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "tilemap": {
+          "tileset": "7a1fbec3-a20e-5d64-9af9-270bdc2fd1df",
+          "layout": "isometric",
+          "cell": [
+            2,
+            1
+          ],
+          "rows": [
+            "0 0 0 0 0 0",
+            "0 0 0 20 0 0",
+            "0 0 0 20 0 0",
+            "0 0 0 20 0 0",
+            "0 0 0 20 0 0",
+            "0 0 0 20 0 0"
+          ],
+          "unlit": true,
+          "collision": false
+        }
+      }
+    },
+    {
+      "id": "745fd0cd-bf23-5493-8343-12d88ecc8e34",
+      "name": "YardStart",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          40.0,
+          0.0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {}
+    },
+    {
+      "id": "433188d5-7f81-56e3-8dc5-3beae2a8dd54",
+      "name": "YardGoal",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          45.0,
+          2.5,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {}
+    },
+    {
+      "id": "2c18993a-d496-52af-bedd-f5938f98ba39",
+      "name": "Hexes",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          60,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "tilemap": {
+          "tileset": "7a1fbec3-a20e-5d64-9af9-270bdc2fd1df",
+          "layout": "hexagonal",
+          "cell": [
+            1,
+            1
+          ],
+          "rows": [
+            "0 0 0 0 0 0",
+            "0 0 0 20 0 0",
+            "0 0 0 20 0 0",
+            "0 0 0 20 0 0",
+            "0 0 0 20 0 0",
+            "0 0 0 20 0 0"
+          ],
+          "unlit": true,
+          "collision": false
+        }
+      }
+    },
+    {
+      "id": "a2813c4e-75fc-50ac-8710-b45c1740f7b3",
+      "name": "HexesStart",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          60,
+          0.0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {}
+    },
+    {
+      "id": "6826d29e-4c6e-585e-a403-529712e7087d",
+      "name": "HexesGoal",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          65,
+          0.0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {}
+    },
+    {
+      "id": "096c466c-815e-517e-a1d9-1460cc87ee2f",
+      "name": "Director",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "script": {
+          "file": "Scripts/CsKeep.cs"
+        }
+      }
+    }
+  ]
+}
