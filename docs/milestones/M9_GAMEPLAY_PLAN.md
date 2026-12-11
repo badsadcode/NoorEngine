@@ -303,6 +303,30 @@ UI documents (RmlUi behind our API, [ADR-041](../decisions/ADR-041-game-ui.md)),
 driven by scripts in Lua and C#, with the effects that make menus look good, built in the editor's UI tab, and driven by
 mouse, keyboard and gamepads, with bindings players can change and keep. Next: part 7, saving and loading.
 
+## Part 7a result (2026-12-11)
+Done. **Saved games:** `noor.save(slot, data [, version])` / `noor.load(slot)` (data and `{slot, saved, version, game,
+from_backup}`), `noor.saves()`, `noor.delete_save(slot)`; C#'s `Saves.Save` / `Load` (`As<T>()`) / `List` / `Delete`. One
+JSON file per slot in the player's folder (`%APPDATA%\NoorEngine\<game>\saves`; the editor's Play: the project's
+`.noor/user`, so testing never touches a player's saves), versioned twice: `noor_save` is the engine's format (upgraded by
+the engine; newer ones refused) and `version` the game's data version (scripts upgrade their data: the docs show how).
+**Written safely:** `fs::write_file_safely` writes the new save beside the old one, flushes it to the disk itself
+(`FlushFileBuffers` / `fsync`), keeps the old one as `.bak` and swaps them in one write-through atomic step; a damaged
+save falls back to its backup with a warning. **Settings** (`noor.settings()` / `noor.save_settings(t)`, C#'s
+`Saves.Settings`) live apart from saves. One request for Lua and C# alike (`runtime::api::saves`, rt API v20). Slot names
+are checked (Windows' reserved names too). [Saving and loading](../scripting/SAVING.md).
+
+Proved: slot names; saves read back to the bit (doubles, big integers, text); the save before kept; a crash at each of a
+save's three steps losing nothing, and the next save working; damaged saves (cut short, garbage, not a save, gone) falling
+back to the backup, and both damaged reported; a format 1 save kept in the tests loading (it must forever); a newer format
+refused; listing, deleting, settings and their backup; the scripts' request (unit, `test_saves.cpp`); a game's next
+version loading and upgrading its first version's save, in Lua in the project and C# in a built game, each loading the
+other's saves, the files on the disk, and a save cut in half falling back with a warning (`player.saves`). Measured: a
+small save 3 to 5 ms (the disk's wait), 1.5 MB 16 to 18 ms.
+
+Exceptions: saving waits for the disk on the calling script (no background saving yet: a quiet moment is the advice);
+entities in a save are just their id's text; slot names are plain letters (a player's own name for a save goes in its
+data). Next: **7b**, the `persist` component, which brings a level back as it was saved.
+
 ## Highest risks (settle early)
 
 1. **UI: our own or a library.** A retained UI with layout, focus, gamepad navigation, text input and themes is a big

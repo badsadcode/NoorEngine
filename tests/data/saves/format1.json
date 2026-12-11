@@ -1,0 +1,16 @@
+{
+  "data": {
+    "coins": 42,
+    "level": "Scenes/Cave.noorscene",
+    "player": {
+      "health": 0.75,
+      "inventory": ["lantern", "rope", "map"],
+      "position": [12.5, 1.5, -3.25]
+    },
+    "seen_intro": true
+  },
+  "game": "Format 1 fixture",
+  "noor_save": 1,
+  "saved": "2026-12-11T12:00:00Z",
+  "version": 3
+}

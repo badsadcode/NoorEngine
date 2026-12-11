@@ -4,6 +4,7 @@
 #include "noor/foundation/log.h"
 #include "noor/audio/audio.h"
 #include "noor/physics/physics.h"
+#include "noor/runtime/saves.h"
 #include "noor/runtime/script_api.h"
 
 #include <lua.h>
@@ -290,6 +291,25 @@ struct LuaScriptSystem::Impl {
     static int input_request(lua_State* L, const Json& request) {
         auto r = api::input(world_of(L), request);
         if (auto* why = std::get_if<std::string>(&r)) luaL_errorL(L, "%s", why->c_str());
+        push_json(L, std::get<Json>(r));
+        return 1;
+    }
+
+    // Saving and loading (part 7a): api::saves, the same as C#'s. A slot name that isn't allowed is a mistake in the
+    // script (an error); a disk or file problem is something a game handles: nil (or false) and the reason.
+    static const char* check_slot(lua_State* L, int idx) {
+        const char* slot = luaL_checkstring(L, idx);
+        if (auto why = runtime::saves::slot_problem(slot)) luaL_errorL(L, "%s", why->c_str());
+        return slot;
+    }
+    static int saves_request(lua_State* L, const Json& request, bool fail_value_is_false) {
+        auto r = api::saves(world_of(L), request);
+        if (auto* why = std::get_if<std::string>(&r)) {
+            if (fail_value_is_false) lua_pushboolean(L, 0);
+            else lua_pushnil(L);
+            lua_pushlstring(L, why->data(), why->size());
+            return 2;
+        }
         push_json(L, std::get<Json>(r));
         return 1;
     }
@@ -1040,6 +1060,41 @@ struct LuaScriptSystem::Impl {
                  if (s) lua_pushvector(L, s->flow.x, s->flow.y, s->flow.z);
                  else lua_pushnil(L);
                  return 1;
+             }},
+            // ---- Saving and loading (part 7a) ----
+            // noor.save(slot, data [, version]) -> true, or false and why
+            {"save", [](lua_State* L) {
+                 Json r{{"op", "save"}, {"slot", check_slot(L, 1)}, {"data", lua_isnoneornil(L, 2) ? Json(nullptr) : to_json(L, 2)}};
+                 if (!lua_isnoneornil(L, 3)) r["version"] = static_cast<std::int64_t>(luaL_checkinteger(L, 3));
+                 return saves_request(L, r, true);
+             }},
+            // noor.load(slot) -> data, info; nil if there's no such save; nil and why if it can't be read
+            {"load", [](lua_State* L) {
+                 auto r = api::saves(world_of(L), Json{{"op", "load"}, {"slot", check_slot(L, 1)}});
+                 if (auto* why = std::get_if<std::string>(&r)) {
+                     lua_pushnil(L);
+                     lua_pushlstring(L, why->data(), why->size());
+                     return 2;
+                 }
+                 const auto& j = std::get<Json>(r);
+                 if (j.is_null()) {
+                     lua_pushnil(L);
+                     return 1;
+                 }
+                 push_json(L, j["data"]);
+                 push_json(L, j["info"]);
+                 return 2;
+             }},
+            // noor.saves() -> {info...}, newest first
+            {"saves", [](lua_State* L) { return saves_request(L, Json{{"op", "list"}}, false); }},
+            // noor.delete_save(slot) -> true if there was one
+            {"delete_save", [](lua_State* L) { return saves_request(L, Json{{"op", "delete"}, {"slot", check_slot(L, 1)}}, true); }},
+            // noor.settings() -> the player's settings table (empty at first)
+            {"settings", [](lua_State* L) { return saves_request(L, Json{{"op", "settings"}}, false); }},
+            // noor.save_settings(t) -> true, or false and why
+            {"save_settings", [](lua_State* L) {
+                 luaL_checktype(L, 1, LUA_TTABLE);
+                 return saves_request(L, Json{{"op", "save_settings"}, {"settings", to_json(L, 1)}}, true);
              }},
             {nullptr, nullptr},
         };

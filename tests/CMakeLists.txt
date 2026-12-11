@@ -61,6 +61,7 @@ add_executable(noor_unit_tests
     unit/test_ui_scripts.cpp
     unit/test_page_source.cpp
     unit/test_gamepads.cpp
+    unit/test_saves.cpp
 )
 # ctest splits test names on ';', so a doctest case with one in its name silently runs nothing.
 file(GLOB noor_unit_sources ${CMAKE_CURRENT_SOURCE_DIR}/unit/*.cpp)
@@ -935,6 +936,14 @@ if(TARGET noor_scripting_managed)
             -DPROJECT=${CMAKE_CURRENT_SOURCE_DIR}/data/ui_project -DPLATFORMER=${PROJECT_SOURCE_DIR}/samples/NoorPlatformer
             -DWORK=${CMAKE_CURRENT_BINARY_DIR}/player_gamepads -P ${CMAKE_CURRENT_SOURCE_DIR}/pad_check.cmake)
     set_tests_properties(player.gamepads PROPERTIES LABELS "gpu;player;input" TIMEOUT 180 FIXTURES_REQUIRED built_ui_project)
+
+    # Saving and loading (gameplay foundations, part 7a): a game's next version loads and upgrades its first version's
+    # save (Lua in the project, C# in a built game, and each other's saves), the files on the disk, a damaged save.
+    add_test(NAME player.saves
+        COMMAND ${CMAKE_COMMAND} -DPLAYER=$<TARGET_FILE:noor_player> "-DGAME=${CMAKE_CURRENT_BINARY_DIR}/built_ui_project/UI Test.exe"
+            -DPROJECT=${CMAKE_CURRENT_SOURCE_DIR}/data/ui_project -DWORK=${CMAKE_CURRENT_BINARY_DIR}/player_saves
+            -P ${CMAKE_CURRENT_SOURCE_DIR}/save_check.cmake)
+    set_tests_properties(player.saves PROPERTIES LABELS "gpu;player" TIMEOUT 180 FIXTURES_REQUIRED built_ui_project)
 
     # The sample game, NoorFPS-lite (Milestone 4, part 8): built like a user would, then both the
     # C# scene and its Lua twin play their demo and must score.

@@ -558,6 +558,70 @@ public static unsafe class Input
 }
 
 /// <summary>
+/// Saved games and the player's settings (gameplay foundations, part 7a). A save is one file per slot in the player's
+/// folder (%APPDATA%\NoorEngine\&lt;game&gt;\saves; the editor's Play: the project's .noor/user), written so that a crash
+/// or a power cut never leaves half of one, with the save before it kept as a backup. Settings live apart from saves.
+/// Problems (a slot name that isn't allowed, a disk that refuses, a broken save with no backup) throw
+/// InvalidOperationException with the reason.
+/// </summary>
+public static unsafe class Saves
+{
+    /// <summary>A save's details: when (ISO 8601, UTC), the game's data version, and whether the save itself was
+    /// broken so the one before it was read.</summary>
+    public sealed record Info(string Slot, string Game, int Version, string Saved, bool FromBackup);
+
+    /// <summary>A loaded save: its data (As&lt;T&gt;() reads it into your own class) and its details.</summary>
+    public sealed record Game(JsonNode? Data, Info Info)
+    {
+        public T? As<T>() => Data == null ? default : System.Text.Json.JsonSerializer.Deserialize<T>(Data);
+    }
+
+    /// <summary>Saves `data` (a JsonNode, or any object: its public properties) to `slot`. `version`: your game's data
+    /// version, read back as Info.Version so a newer game can upgrade an older save's data.</summary>
+    public static void Save(string slot, object? data, int version = 1) =>
+        Op(new JsonObject { ["op"] = "save", ["slot"] = slot, ["data"] = ToNode(data), ["version"] = version });
+
+    /// <summary>The save in `slot`, or null if there is none.</summary>
+    public static Game? Load(string slot)
+    {
+        var r = Op(new JsonObject { ["op"] = "load", ["slot"] = slot });
+        return r == null ? null : new Game(r["data"]?.DeepClone(), ToInfo(r["info"]!));
+    }
+
+    /// <summary>Every save, newest first.</summary>
+    public static Info[] List() => (Op(new JsonObject { ["op"] = "list" }) as JsonArray ?? []).Select(i => ToInfo(i!)).ToArray();
+
+    /// <summary>Deletes the save in `slot` and its backup: true if there was one.</summary>
+    public static bool Delete(string slot) => Op(new JsonObject { ["op"] = "delete", ["slot"] = slot })!.GetValue<bool>();
+
+    /// <summary>The player's settings (empty at first).</summary>
+    public static JsonObject Settings() => Op(new JsonObject { ["op"] = "settings" }) as JsonObject ?? new JsonObject();
+
+    /// <summary>Keeps the player's settings (volume, screen, language...), apart from saved games.</summary>
+    public static void SaveSettings(JsonObject settings) =>
+        Op(new JsonObject { ["op"] = "save_settings", ["settings"] = settings.DeepClone() });
+
+    private static JsonNode? ToNode(object? data) => data switch
+    {
+        null => null,
+        JsonNode n => n.DeepClone(),
+        _ => System.Text.Json.JsonSerializer.SerializeToNode(data, data.GetType()),
+    };
+
+    private static Info ToInfo(JsonNode i) => new(i["slot"]!.GetValue<string>(), i["game"]!.GetValue<string>(),
+                                                  i["version"]!.GetValue<int>(), i["saved"]!.GetValue<string>(),
+                                                  i["from_backup"]!.GetValue<bool>());
+
+    private static JsonNode? Op(JsonObject request)
+    {
+        byte* result;
+        fixed (byte* r = Engine.Utf8(request.ToJsonString())) result = Engine.A.SavesOp(r);
+        if (result == null) throw new InvalidOperationException(Engine.Str(Engine.A.LastError()));
+        return JsonNode.Parse(Engine.Str(result)!);
+    }
+}
+
+/// <summary>
 /// The HUD: text and rectangles drawn over the game this frame (call every frame you want them
 /// shown). Positions and sizes in UI units: the screen is 720 tall, as wide as its shape gives.
 /// Anchor: top_left, top, top_right, left, center, right, bottom_left, bottom, bottom_right; it is

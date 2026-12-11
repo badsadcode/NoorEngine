@@ -58,6 +58,8 @@ Result<std::unique_ptr<runtime::World>> make_world(const asset::Project& project
     auto world = std::make_unique<runtime::World>(scene::expand_prefabs(scene, prefabs.resolver()).scene, std::move(*input_map));
     world->input().set_base(std::move(*base_map));
     world->set_input_overrides(overrides);
+    world->set_user_dir(options.user_dir);  // saves and settings (part 7a)
+    world->set_game_name(project.info().name);
     // Spawning prefabs while playing (gameplay foundations, part 1): by id, or by path through the registry. The library
     // and registry outlive the world (the caller owns them).
     world->set_prefabs(prefabs.resolver(), [&registry](std::string_view path) -> std::optional<Guid> {

@@ -84,6 +84,10 @@ running. A hook that runs longer than 0.25 s is stopped (endless loops).
 | `noor.input.released(action [, player])` | Action went up this frame |
 | `noor.input.axis(name [, player])` | `-1..1` for keys and sticks; mouse movement in pixels for `look_x` / `look_y` |
 | `noor.input.pads()`, `bindings`, `rebind`, `reset_bindings`, `save_bindings`, `last_pressed` | Gamepads and rebinding: [Input](INPUT.md) |
+| `noor.save(slot, data [, version])` | Saves a table to a slot (`"slot1"`): `true`, or `false` and why. `version`: your game's data version ([Saving](SAVING.md)) |
+| `noor.load(slot)` | The saved table and its details (`{slot, saved, version, game, from_backup}`); `nil` if there's no such save, `nil` and why if it can't be read |
+| `noor.saves()`, `noor.delete_save(slot)` | Every save's details, newest first; deletes a save (and its backup) |
+| `noor.settings()`, `noor.save_settings(t)` | The player's settings table (`{}` at first), kept apart from saves |
 | `noor.raycast(origin, direction, max_distance [, ignore])` | The first physics body hit: `{entity, point, normal, distance}`, or `nil` |
 | `noor.shape_cast(shape, from, to [, ignore])` | A shape swept from `from` to `to`: the first hit, as raycast (`distance` along the way). `shape` is a table like a collider: `{shape = "circle", radius = 0.3}`, box, sphere, capsule, rectangle |
 | `noor.overlap(shape, at [, ignore])` | A list of the entities whose bodies overlap `shape` placed at `at` |

@@ -1,6 +1,8 @@
 #include "noor/runtime/script_api.h"
 
 #include "noor/asset/tileset_asset.h"
+#include "noor/foundation/log.h"
+#include "noor/runtime/saves.h"
 #include "noor/scene/prefab.h"
 
 #include <algorithm>
@@ -407,6 +409,49 @@ bool input_down(World& w, std::string_view a, int player) { return w.input().dow
 bool input_pressed(World& w, std::string_view a, int player) { return w.input().pressed(a, player); }
 bool input_released(World& w, std::string_view a, int player) { return w.input().released(a, player); }
 float input_axis(World& w, std::string_view a, int player) { return w.input().axis(a, player); }
+
+namespace {
+asset::Json info_json(const saves::Info& i) {
+    return {{"slot", i.slot}, {"game", i.game}, {"version", i.version}, {"saved", i.saved}, {"from_backup", i.from_backup}};
+}
+} // namespace
+
+std::variant<asset::Json, std::string> saves(World& w, const asset::Json& request) {
+    if (!request.is_object() || !request.contains("op") || !request["op"].is_string()) return std::string("saves: a request needs an \"op\"");
+    const std::string op = request["op"];
+    const auto& dir = w.user_dir();
+    if (op == "list") {
+        asset::Json out = asset::Json::array();
+        for (const auto& i : saves::list(dir)) out.push_back(info_json(i));
+        return out;
+    }
+    if (op == "settings") return saves::read_settings(dir);
+    if (op == "save_settings") {
+        if (auto s = saves::write_settings(dir, request.value("settings", asset::Json::object())); !s) return s.error().message;
+        return asset::Json(true);
+    }
+    const std::string slot = request.contains("slot") && request["slot"].is_string() ? request["slot"].get<std::string>() : std::string();
+    if (auto why = saves::slot_problem(slot)) return *why;
+    if (op == "save") {
+        const auto& v = request.contains("version") ? request["version"] : asset::Json(1);
+        if (!v.is_number_integer() || v.get<std::int64_t>() < 1 || v.get<std::int64_t>() > 1'000'000)
+            return std::string("save: the version is a whole number from 1 (the game's data version)");
+        const asset::Json data = request.contains("data") ? request["data"] : asset::Json(nullptr);
+        if (auto s = saves::write(dir, slot, w.game_name(), v.get<int>(), data); !s) return s.error().message;
+        return asset::Json(true);
+    }
+    if (op == "load") {
+        auto loaded = saves::read(dir, slot);
+        if (!loaded) {
+            if (loaded.error().code == ErrorCode::NotFound) return asset::Json(nullptr);
+            return loaded.error().message;
+        }
+        for (const auto& m : loaded->migrations) NOOR_LOG_INFO("Save", "'{}' upgraded: {}", slot, m);
+        return asset::Json{{"data", std::move(loaded->data)}, {"info", info_json(loaded->info)}};
+    }
+    if (op == "delete") return asset::Json(saves::remove(dir, slot));
+    return std::format("saves: no op \"{}\" (save, load, list, delete, settings, save_settings)", op);
+}
 
 std::variant<asset::Json, std::string> input(World& w, const asset::Json& request) {
     if (!request.is_object() || !request.contains("op") || !request["op"].is_string()) return std::string("input: a request needs an \"op\"");

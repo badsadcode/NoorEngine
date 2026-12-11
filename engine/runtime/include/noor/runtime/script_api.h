@@ -125,6 +125,18 @@ bool emitter_burst(World& w, const Guid& e, int count);
 //   {"op": "last_pressed", "player"?}            -> what was pressed this frame ("J", "Pad.North"...), or null
 [[nodiscard]] std::variant<asset::Json, std::string> input(World& w, const asset::Json& request);
 [[nodiscard]] double time(World& w);
+
+// ---- Saving and loading (gameplay foundations, part 7a; saves.h) ----
+// Saved games and the player's settings, Lua's and C#'s alike, as one request:
+//   {"op": "save", "slot", "data", "version"?}  -> true         (version: the game's data version, 1 if not given)
+//   {"op": "load", "slot"}                      -> {"data", "info"}, or null if there's no such save
+//   {"op": "list"}                              -> [info...], newest first
+//   {"op": "delete", "slot"}                    -> true if there was a save
+//   {"op": "settings"}                          -> the player's settings (an object, empty at first)
+//   {"op": "save_settings", "settings"}         -> true
+// info: {"slot", "game", "version", "saved" (ISO 8601 UTC), "from_backup" (the save was broken: the one before it)}.
+// A slot name that isn't allowed, a broken save without a backup, a disk that refuses: the reason.
+[[nodiscard]] std::variant<asset::Json, std::string> saves(World& w, const asset::Json& request);
 void capture_mouse(World& w, bool capture);
 [[nodiscard]] bool mouse_captured(World& w);
 

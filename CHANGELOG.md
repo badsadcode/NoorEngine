@@ -4,6 +4,22 @@ Technical, honest, newest first. "Works" means tested; anything else says what i
 
 ## [Unreleased] — Milestone 8 done (8A sky and environments, 8B particles and sprites, 8C skeletal animation, 8D water)
 
+### 2026-12-11 — Gameplay foundations, part 7a: saved games and settings
+**Added**
+- `fs::write_file_safely` (`SafeWrite`): written beside, flushed to the disk itself, the old file kept as `.bak`, one
+  write-through atomic swap; test-only crash points.
+- `runtime/saves.h`: save slots (`write`, `read` with the backup as fallback, `list`, `remove`, `slot_problem`), the
+  `noor_save` format 1 with migrations, the player's settings (`read_settings`, `write_settings`).
+- `World::set_user_dir` / `user_dir`, `set_game_name`; `runtime::api::saves` (save, load, list, delete, settings,
+  save_settings); Lua `noor.save`, `noor.load`, `noor.saves`, `noor.delete_save`, `noor.settings`, `noor.save_settings`;
+  C# `Saves` (`Save`, `Load` → `Saves.Game` with `As<T>()`, `List`, `Delete`, `Settings`, `SaveSettings`); rt API v20.
+- [docs/scripting/SAVING.md](docs/scripting/SAVING.md).
+
+**Changed:** the editor's Play has a player's folder, the project's `.noor/user` (saves, settings, changed bindings).
+
+**Tests:** `test_saves.cpp` (9 cases); `player.saves` (`tests/save_check.cmake`, `tests/data/ui_project` SaveV1/SaveV2
+scenes in Lua and C#); `tests/data/saves/format1.json`, a save that must always load.
+
 ### 2026-11-21 — Gameplay foundations, part 6e: gamepads and rebinding
 **Added**
 - `platform::Gamepads` (SDL3): hot-plugging, four slots, a pad back in its old slot; `platform::user_data_dir`.

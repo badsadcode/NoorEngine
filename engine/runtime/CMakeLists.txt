@@ -7,6 +7,7 @@ noor_add_module(runtime
         src/behaviours.cpp
         src/script_api.cpp
         src/tween.cpp
+        src/saves.cpp
     PUBLIC_DEPS
         noor::foundation
         noor::asset

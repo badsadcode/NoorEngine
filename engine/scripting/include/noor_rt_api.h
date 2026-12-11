@@ -21,7 +21,7 @@
 extern "C" {
 #endif
 
-#define NOOR_RT_API_VERSION 19u /* 2: sound; 3: HUD; 4: sprites, emitter bursts; 5: cross-fades, animation parameters; 6: bones, animation events; 7: water; 8: characters in water; 9: rivers' flow; 10: jump release, drop (push kinds 3, 4); 11: shape casts, overlaps, character contacts; 12: tiles; 13: spawning, teleport, tags; 14: pause, time scale, real time; 15: messages, calls; 16: tweens, last_error; 17: timelines; 18: game UI documents; 19: players, gamepads, rebinding */
+#define NOOR_RT_API_VERSION 20u /* 2: sound; 3: HUD; 4: sprites, emitter bursts; 5: cross-fades, animation parameters; 6: bones, animation events; 7: water; 8: characters in water; 9: rivers' flow; 10: jump release, drop (push kinds 3, 4); 11: shape casts, overlaps, character contacts; 12: tiles; 13: spawning, teleport, tags; 14: pause, time scale, real time; 15: messages, calls; 16: tweens, last_error; 17: timelines; 18: game UI documents; 19: players, gamepads, rebinding; 20: saves and settings */
 
 typedef struct noor_rt_entity { uint64_t lo, hi; } noor_rt_entity;
 typedef struct noor_rt_vec3 { float x, y, z; } noor_rt_vec3;
@@ -200,6 +200,10 @@ typedef struct noor_rt_api {
     int32_t (*input_player)(int32_t query, const char* action, int32_t player);
     float (*axis_player)(const char* name, int32_t player);
     const char* (*input_op)(const char* request_json);
+    /* v20 (gameplay foundations, part 7a): saved games and the player's settings as one JSON request
+     * (runtime::api::saves: save, load, list, delete, settings, save_settings): its result as JSON text ("null": no
+     * such save), or NULL with the reason in last_error(). */
+    const char* (*saves_op)(const char* request_json);
 } noor_rt_api;
 
 typedef struct noor_rt_host {

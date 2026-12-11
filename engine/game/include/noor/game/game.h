@@ -38,8 +38,10 @@ struct WorldOptions {
     // The editor's live heights for a terrain (its sculpting may not be saved yet), from its component
     // and settings; null (or no callback): generated from the settings and files, like a game.
     std::function<std::shared_ptr<const terrain::Heights>(const asset::Json& component, const terrain::Settings& settings)> terrain_heights;
-    // The player's own settings folder (part 6e): their changed bindings are read from input.json there, over the
-    // project's, and saved there. Empty: the project's bindings only, nothing saved.
+    // The player's own folder (part 6e): their changed bindings are read from input.json there, over the project's,
+    // and saved there; their saved games (saves/) and settings (settings.json) live there too (part 7a). Empty: the
+    // project's bindings only, nothing saved. Built games: %APPDATA%\NoorEngine\<game>; the editor's Play: the
+    // project's .noor/user (derived data, never committed), so testing never touches a player's saves.
     std::filesystem::path user_dir;
 };
 

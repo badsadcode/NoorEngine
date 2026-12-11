@@ -80,7 +80,8 @@ noor.input.reset_bindings("jump")                   -- the game's own back (no n
 ```
 
 A control does one thing: rebinding something already used elsewhere moves it. `save_bindings()` writes only what
-differs from the game's own map to `input.json` in the player's folder (`%APPDATA%\NoorEngine\<game>` on Windows),
+differs from the game's own map to `input.json` in the player's folder (`%APPDATA%\NoorEngine\<game>` on Windows; the
+editor's Play: the project's `.noor\user`, see [Saving](SAVING.md#where-saves-live)),
 read over the game's map at the next start; a broken file there is ignored with a warning, never a crash.
 
 | Lua | C# |

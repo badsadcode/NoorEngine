@@ -118,6 +118,12 @@ public:
     // Where players' own bindings are saved (part 6e: rebinding from a settings menu); empty: they can't be saved.
     void set_input_overrides(std::filesystem::path file) { input_overrides_ = std::move(file); }
     [[nodiscard]] const std::filesystem::path& input_overrides() const noexcept { return input_overrides_; }
+    // The player's own folder (part 7a): saves/ and settings.json there; empty: nothing can be saved. And the game's
+    // name, written into its saves.
+    void set_user_dir(std::filesystem::path dir) { user_dir_ = std::move(dir); }
+    [[nodiscard]] const std::filesystem::path& user_dir() const noexcept { return user_dir_; }
+    void set_game_name(std::string name) { game_name_ = std::move(name); }
+    [[nodiscard]] const std::string& game_name() const noexcept { return game_name_; }
     [[nodiscard]] double time() const noexcept { return time_; }           // seconds of game time
 
     // ---- Pause and time scale (gameplay foundations, part 2) ----
@@ -304,6 +310,8 @@ private:
     std::vector<Queued> queued_;
     UiDocuments* ui_documents_ = nullptr;
     std::filesystem::path input_overrides_;
+    std::filesystem::path user_dir_;
+    std::string game_name_;
     std::map<std::uint32_t, Guid> ui_owners_;
     void emit_events_as_messages();
     double time_scale_ = 1.0;
