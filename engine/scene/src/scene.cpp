@@ -71,7 +71,7 @@ Result<Entity> entity_from_json(const Json& j, std::size_t index, std::string_vi
     return e;
 }
 
-Json entity_to_json(const Entity& e) {
+Json entity_json_of(const Entity& e) {
     Json j;
     j["id"] = e.id.to_string();
     j["name"] = e.name;
@@ -121,8 +121,11 @@ namespace detail {
 Result<Entity> parse_entity(const asset::Json& j, std::size_t index, std::string_view source) {
     return entity_from_json(j, index, source);
 }
-asset::Json write_entity(const Entity& e) { return entity_to_json(e); }
+asset::Json write_entity(const Entity& e) { return entity_json_of(e); }
 } // namespace detail
+
+asset::Json entity_to_json(const Entity& e) { return detail::write_entity(e); }
+Result<Entity> entity_from_json(const asset::Json& j, std::string_view source) { return detail::parse_entity(j, 0, source); }
 
 Result<Scene> Scene::from_text(std::string_view text, std::string_view source) {
     auto json = asset::parse_json(text, source);
@@ -163,7 +166,7 @@ std::string Scene::to_text() const {
     json["id"] = id.to_string();
     json["name"] = name;
     Json list = Json::array();
-    for (const auto& e : entities) list.push_back(entity_to_json(e));
+    for (const auto& e : entities) list.push_back(entity_json_of(e));
     json["entities"] = std::move(list);
     return asset::to_text(json);
 }

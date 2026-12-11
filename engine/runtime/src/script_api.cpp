@@ -2,6 +2,7 @@
 
 #include "noor/asset/tileset_asset.h"
 #include "noor/foundation/log.h"
+#include "noor/runtime/persist.h"
 #include "noor/runtime/saves.h"
 #include "noor/scene/prefab.h"
 
@@ -437,7 +438,9 @@ std::variant<asset::Json, std::string> saves(World& w, const asset::Json& reques
         if (!v.is_number_integer() || v.get<std::int64_t>() < 1 || v.get<std::int64_t>() > 1'000'000)
             return std::string("save: the version is a whole number from 1 (the game's data version)");
         const asset::Json data = request.contains("data") ? request["data"] : asset::Json(nullptr);
-        if (auto s = saves::write(dir, slot, w.game_name(), v.get<int>(), data); !s) return s.error().message;
+        // The level's persisted entities go with it (part 7b): what's in the world now, scripts' on_save included.
+        const asset::Json world = persist::capture(w);
+        if (auto s = saves::write(dir, slot, w.game_name(), v.get<int>(), data, world); !s) return s.error().message;
         return asset::Json(true);
     }
     if (op == "load") {
@@ -447,7 +450,20 @@ std::variant<asset::Json, std::string> saves(World& w, const asset::Json& reques
             return loaded.error().message;
         }
         for (const auto& m : loaded->migrations) NOOR_LOG_INFO("Save", "'{}' upgraded: {}", slot, m);
-        return asset::Json{{"data", std::move(loaded->data)}, {"info", info_json(loaded->info)}};
+        asset::Json info = info_json(loaded->info);
+        // The level comes back at the start of the next frame (part 7b), if the save has one, it's of this scene, and the
+        // script didn't ask only to read the save ("restore": false: a save menu showing what's in a slot).
+        info["restored"] = false;
+        if (!loaded->world.is_null() && request.value("restore", true)) {
+            if (auto why = persist::restore_problem(w, loaded->world)) {
+                NOOR_LOG_WARN("Save", "'{}': the level isn't brought back: {}", slot, *why);
+                info["level_problem"] = *why;
+            } else {
+                w.restore(std::move(loaded->world), loaded->info.version);
+                info["restored"] = true;
+            }
+        }
+        return asset::Json{{"data", std::move(loaded->data)}, {"info", std::move(info)}};
     }
     if (op == "delete") return asset::Json(saves::remove(dir, slot));
     return std::format("saves: no op \"{}\" (save, load, list, delete, settings, save_settings)", op);

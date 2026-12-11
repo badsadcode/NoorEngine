@@ -1,4 +1,5 @@
 #include "noor/runtime/world.h"
+#include "noor/runtime/persist.h"
 
 #include "noor/foundation/log.h"
 
@@ -184,7 +185,15 @@ void World::frame(double dt, const InputState& input) {
         ui_.clear();
     }
     input_.begin_frame(input);
+    // A saved level coming back (part 7b): its entities first (destroyed ones gone at once), then the new ones start
+    // like any spawned entity, then bodies' motion and scripts' state, all before anything runs this frame.
+    asset::Json restoring = std::exchange(pending_restore_, nullptr);
+    if (!restoring.is_null()) {
+        persist::restore_entities(*this, restoring);
+        flush_destroyed();
+    }
     start_new_entities();
+    if (!restoring.is_null()) persist::restore_motion_and_state(*this, restoring, pending_restore_version_);
     // Messages queued since last frame (UI events): before anything runs, so scripts see them this frame.
     for (auto& q : std::exchange(queued_, {})) emit(q.emitter, q.name, q.data);
     // Gamepads plugged in or out (part 6e): game-wide messages {player, name}.

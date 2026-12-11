@@ -40,6 +40,11 @@ struct Entity {
     [[nodiscard]] bool has(std::string_view type) const { return components.contains(std::string(type)); }
 };
 
+// One entity as JSON in the scene format, and back (scenes, prefabs and saved games share it). Numbers are written so
+// they read back to the bit.
+[[nodiscard]] asset::Json entity_to_json(const Entity& e);
+[[nodiscard]] Result<Entity> entity_from_json(const asset::Json& j, std::string_view source);
+
 class Scene {
 public:
     Guid id = Guid::generate();

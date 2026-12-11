@@ -221,6 +221,29 @@ public:
     void set_teleporter(Teleporter t) { teleporter_ = std::move(t); }
     [[nodiscard]] const Teleporter& teleporter() const noexcept { return teleporter_; }
 
+    // ---- Saved levels (gameplay foundations, part 7b; persist.h) ----
+    // Bodies' motion for saves, from whoever keeps bodies (physics registers itself): an entity's motion as JSON (null:
+    // it has no body or character), and putting it back (the body to the entity's transform, its velocities as saved).
+    using MotionGetter = std::function<asset::Json(World&, const Guid&)>;
+    using MotionSetter = std::function<void(World&, const Guid&, const asset::Json&)>;
+    void set_motion_access(MotionGetter get, MotionSetter set) {
+        motion_get_ = std::move(get);
+        motion_set_ = std::move(set);
+    }
+    [[nodiscard]] asset::Json motion(const Guid& e) { return motion_get_ ? motion_get_(*this, e) : asset::Json(nullptr); }
+    void set_motion(const Guid& e, const asset::Json& m) {
+        if (motion_set_) motion_set_(*this, e, m);
+    }
+    // A captured world (persist::capture) brought back at the start of the next frame, before anything runs; `version`:
+    // the game's data version of the save, given to scripts' on_load. A second call before then replaces the first.
+    void restore(asset::Json captured, int version) {
+        pending_restore_ = std::move(captured);
+        pending_restore_version_ = version;
+    }
+    // How many entities have been spawned (next_spawn_id's count): saved and set back with a level.
+    [[nodiscard]] std::uint64_t spawned_count() const noexcept { return spawned_; }
+    void set_spawned_count(std::uint64_t n) noexcept { spawned_ = n; }
+
     // ---- Messages (gameplay foundations, part 3; Godot's signals) ----
     // A listener waits for messages called `name` from one entity (`emitter`) or game-wide (nullopt). It belongs to the
     // entity `owner` (the listening script's), and goes when either is destroyed. `system` gets it (System::deliver),
@@ -312,6 +335,10 @@ private:
     std::filesystem::path input_overrides_;
     std::filesystem::path user_dir_;
     std::string game_name_;
+    MotionGetter motion_get_;
+    MotionSetter motion_set_;
+    asset::Json pending_restore_;
+    int pending_restore_version_ = 1;
     std::map<std::uint32_t, Guid> ui_owners_;
     void emit_events_as_messages();
     double time_scale_ = 1.0;

@@ -92,7 +92,7 @@ TEST_CASE("saves: a crash at any step of saving loses nothing") {
         REQUIRE(saves::write(dir.path, "slot1", "g", 1, sample(1)));
         REQUIRE(saves::write(dir.path, "slot1", "g", 1, sample(2)));
         // The third save "crashes": the second must still be the save, whole.
-        auto s = saves::write(dir.path, "slot1", "g", 1, sample(3), crash);
+        auto s = saves::write(dir.path, "slot1", "g", 1, sample(3), nullptr, crash);
         REQUIRE_FALSE(s);
         CHECK(s.error().code == ErrorCode::Cancelled);
         auto loaded = saves::read(dir.path, "slot1");

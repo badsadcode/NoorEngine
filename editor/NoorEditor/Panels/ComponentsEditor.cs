@@ -588,6 +588,30 @@ public sealed class ComponentsEditor : StackPanel
             };
             body.Children.Add(export);
         }
+        else if (type == "persist" && value is JsonObject persistValue && editable)
+        {
+            // Saved with the game (gameplay foundations part 7b): what it means, and which components come back.
+            body.Children.Add(new TextBlock
+            {
+                Text = "Saved with the game: this entity and everything under it come back as they were when the game was " +
+                       "saved (picked up, moved, spawned while playing, a script's on_save).",
+                FontSize = 11, TextWrapping = TextWrapping.Wrap, Classes = { "muted" },
+            });
+            var current = (persistValue["components"] as JsonArray)?.Select(n => n?.GetValue<string>() ?? "").Where(n => n.Length > 0).ToArray() ?? [];
+            var only = new TextBox { Text = string.Join(", ", current), PlaceholderText = "every component", FontSize = 12 };
+            ToolTip.SetTip(only, "Only these components are put back on entities still in the level (comma-separated: light, sprite...). " +
+                                 "Empty: all of them. Entities that come back get all theirs.");
+            only.LostFocus += (_, _) =>
+            {
+                var names = (only.Text ?? "").Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).Distinct().ToArray();
+                if (names.SequenceEqual(current)) return;
+                SetComponent("persist", names.Length == 0 ? new JsonObject()
+                                                         : new JsonObject { ["components"] = new JsonArray(names.Select(n => (JsonNode?)JsonValue.Create(n)).ToArray()) });
+            };
+            var label = new TextBlock { Text = "Only", FontSize = 12, Width = 40, VerticalAlignment = VerticalAlignment.Center };
+            DockPanel.SetDock(label, Avalonia.Controls.Dock.Left);
+            body.Children.Add(new DockPanel { Children = { label, only } });
+        }
         else if (value is JsonObject obj && editable)
         {
             if (type == "terrain") body.Children.Add(SculptEditor());
@@ -1021,7 +1045,10 @@ public sealed class ComponentsEditor : StackPanel
             if (string.IsNullOrWhiteSpace(path)) return;
             SetComponent("ui_document", new JsonObject { ["document"] = path.Trim(), ["visible"] = true });
         };
-        button.Flyout = new MenuFlyout { Items = { lua, csharp, physics, sound, shapes, page, marker, custom } };
+        // Saved with the game (gameplay foundations part 7b): the entity and everything under it come back as saved.
+        var persist = new MenuItem { Header = "Saved with the game (persist)", IsEnabled = _entity?.Components.ContainsKey("persist") == false };
+        persist.Click += (_, _) => SetComponent("persist", new JsonObject());
+        button.Flyout = new MenuFlyout { Items = { lua, csharp, physics, sound, shapes, page, persist, marker, custom } };
         return button;
     }
 

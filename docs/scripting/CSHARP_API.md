@@ -48,6 +48,8 @@ params (`JsonObject`); `Param(name, fallback)` reads a number.
 | `OnCollisionEnter/Exit(Entity other)`, `OnTriggerEnter/Exit(Entity other)` | Physics contacts and triggers |
 | `OnAnimationEnd(string animation)` | A non-looping animation has finished: a sprite's or a model clip this script played, or a controller state (any layer) |
 | `OnAnimationEvent(string name)` | A named moment of the playing animation was passed (footsteps...) |
+| `object? OnSave()` | The game is being saved and this entity persists: return what to remember ([Saving](SAVING.md#the-level-persist)) |
+| `OnLoad(JsonNode? state, int version)` | A saved level came back: what `OnSave` returned, and the save's data version (after `OnStart`) |
 
 An exception stops that script for that entity (the Console shows the exception, the hook and the
 line); the game keeps running.
@@ -72,7 +74,7 @@ line); the game keeps running.
 | `Input.Axis(name, player = 1)` | `move_x`, `move_y` (−1..1, keys and sticks), `look_x`, `look_y` (mouse) |
 | `Input.Pads()`, `Bindings`, `Rebind`, `ResetBindings`, `SaveBindings`, `LastPressed` | Gamepads and rebinding ([Input](INPUT.md)) |
 | `Input.CaptureMouse(bool)`, `Input.MouseCaptured` | Mouse capture for looking; Esc releases |
-| `Saves.Save(slot, data, version = 1)`, `Saves.Load(slot)` | Saved games: any object or `JsonNode`; `Load` gives `Saves.Game?` (`Data`, `Info`, `As<T>()`), null if there's none ([Saving](SAVING.md), rt API v20) |
+| `Saves.Save(slot, data, version = 1)`, `Saves.Load(slot, restore = true)` | Saved games: any object or `JsonNode`; `Load` gives `Saves.Game?` (`Data`, `Info`, `As<T>()`), null if there's none; the level's persisted entities come back next frame unless `restore` is false ([Saving](SAVING.md), rt API v20) |
 | `Saves.List()`, `Saves.Delete(slot)`, `Saves.Settings()`, `Saves.SaveSettings(obj)` | Every save, newest first; deleting one; the player's settings, apart from saves |
 
 ## `Entity`

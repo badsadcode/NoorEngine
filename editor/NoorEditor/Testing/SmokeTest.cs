@@ -988,6 +988,30 @@ internal static class SmokeTest
         await TilemapChecks(window, check, shot);
         await TimelineChecks(window, check, shot);
         await UiChecks(window, check, shot);
+        PersistChecks(window, check);
+    }
+
+    // Gameplay foundations, part 7b: Inspector ▸ Add component ▸ Saved with the game puts a persist component on the
+    // entity, "Only" limits it to some components, and undo takes it away.
+    private static void PersistChecks(MainWindow window, Action<bool, string> check)
+    {
+        var doc = window.Doc;
+        var target = doc.Scene.Entities.FirstOrDefault(e => !e.Components.ContainsKey("persist") && e.Components.ContainsKey("primitive"));
+        if (target == null)
+        {
+            check(false, "persist: a shape to mark");
+            return;
+        }
+        doc.Select(target.Id);
+        var comps = window.Inspector!.Components;
+        check(comps.SetComponent("persist", new JsonObject()) && doc.Selected!.Components["persist"] is JsonObject { Count: 0 },
+              "persist: Add component > Saved with the game adds an empty persist component (everything is saved)");
+        check(comps.SetComponent("persist", new JsonObject { ["components"] = new JsonArray("primitive") }) &&
+              doc.Selected!.Components["persist"]?["components"]?[0]?.GetValue<string>() == "primitive",
+              "persist: Only limits it to the components named");
+        doc.Undo();
+        doc.Undo();
+        check(!doc.Selected!.Components.ContainsKey("persist"), "persist: undo takes it away");
     }
 
     // Gameplay foundations, part 6d: the UI tab builds a menu on a blank page (a panel, a title, two buttons, ids, text,

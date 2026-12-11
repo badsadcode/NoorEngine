@@ -65,6 +65,8 @@ store on `self` belong to that entity. Engine-set fields: `self.entity`, `self.p
 | `on_trigger_enter(other)`, `on_trigger_exit(other)` | Something enters / leaves a trigger collider |
 | `on_animation_end(name)` | A non-looping animation has finished: a sprite's or a model clip this entity's script played, or a controller state (any layer) (before `on_late_update`) |
 | `on_water(state)` | A character's state in the water changed: "dry", "wading", "swimming", "under" (8D) |
+| `on_save()` | The game is being saved and this entity persists: return a table of what to remember ([Saving](SAVING.md#the-level-persist)) |
+| `on_load(state, version)` | A saved level came back: `state` is what `on_save` returned, `version` the save's data version (after `on_start`) |
 | `on_animation_event(name)` | A named moment of the playing animation was passed (footsteps...: the animator's `"events"`, or a controller state's) |
 
 Errors stop that script for that entity (the Console shows file, line and stack); the game keeps
@@ -85,7 +87,7 @@ running. A hook that runs longer than 0.25 s is stopped (endless loops).
 | `noor.input.axis(name [, player])` | `-1..1` for keys and sticks; mouse movement in pixels for `look_x` / `look_y` |
 | `noor.input.pads()`, `bindings`, `rebind`, `reset_bindings`, `save_bindings`, `last_pressed` | Gamepads and rebinding: [Input](INPUT.md) |
 | `noor.save(slot, data [, version])` | Saves a table to a slot (`"slot1"`): `true`, or `false` and why. `version`: your game's data version ([Saving](SAVING.md)) |
-| `noor.load(slot)` | The saved table and its details (`{slot, saved, version, game, from_backup}`); `nil` if there's no such save, `nil` and why if it can't be read |
+| `noor.load(slot [, restore])` | The saved table and its details (`{slot, saved, version, game, from_backup, restored}`); `nil` if there's no such save, `nil` and why if it can't be read. The level's persisted entities come back next frame unless `restore` is `false` |
 | `noor.saves()`, `noor.delete_save(slot)` | Every save's details, newest first; deletes a save (and its backup) |
 | `noor.settings()`, `noor.save_settings(t)` | The player's settings table (`{}` at first), kept apart from saves |
 | `noor.raycast(origin, direction, max_distance [, ignore])` | The first physics body hit: `{entity, point, normal, distance}`, or `nil` |

@@ -48,6 +48,7 @@ Result<Loaded> read_one(const stdfs::path& file, std::string_view slot) {
     if (!json->contains("data")) return fail(ErrorCode::ParseError, std::format("{}: no \"data\"", file.generic_string()));
     Loaded out;
     out.data = std::move((*json)["data"]);
+    if (json->contains("world")) out.world = std::move((*json)["world"]);
     out.info.slot = std::string(slot);
     out.info.game = json->value("game", std::string{});
     out.info.version = (*json)["version"].is_number_integer() ? (*json)["version"].get<int>() : 1;
@@ -80,7 +81,7 @@ stdfs::path save_file(const stdfs::path& user_dir, std::string_view slot) {
 }
 
 Status write(const stdfs::path& user_dir, std::string_view slot, std::string_view game, int version, const Json& data,
-             fs::SafeWrite::Crash crash) {
+             const Json& world, fs::SafeWrite::Crash crash) {
     if (auto why = slot_problem(slot)) return fail(ErrorCode::InvalidArgument, *why);
     if (user_dir.empty()) return fail(ErrorCode::Unsupported, "this game has no folder to save in");
     Json file = Json::object();
@@ -89,6 +90,7 @@ Status write(const stdfs::path& user_dir, std::string_view slot, std::string_vie
     file["version"] = version;
     file["saved"] = asset::utc_now_iso8601();
     file["data"] = data;
+    if (!world.is_null()) file["world"] = world;
     fs::SafeWrite options;
     options.crash = crash;
     return fs::write_file_safely(save_file(user_dir, slot), asset::to_text(file), options);

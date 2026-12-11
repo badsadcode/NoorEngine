@@ -33,7 +33,7 @@ that use all of it; every existing golden and yardstick unchanged.
 | 5 ✅ | **Animating any property** (Godot's AnimationPlayer): a `.noortimeline` asset of keyframed tracks (a door's rotation, a light's colour, a component's field, a function call at a moment) played by an `animation_player` component; an editor Timeline panel to key and scrub | A timeline plays the same values as its keys (interpolated by hand); events fire once each; the editor keys a door opening and the game plays it |
 | 6 ✅ | **Game UI**: retained widgets (panel, label, button, image, slider, toggle, list, text box), layout (anchors, stacks, grids), themes, **focus and keyboard / gamepad navigation**; `.noorui` files built in a UI editor or from scripts; it lives in the display's picture (2D part 6) | A pause menu and an inventory made in the editor work with mouse, keyboard and gamepad; layout at three resolutions by readback; cost of 500 widgets measured |
 | 6b ✅ | **Gamepads and rebinding**: SDL gamepads in the input map (buttons, sticks, triggers, dead zones), several players, hot-plugging, rebinding at run time from a settings menu (saved) | A simulated gamepad drives the platformer and the menus; a pad unplugged and back; rebinding survives a restart |
-| 7 | **Saving and loading**: `noor.save(slot, table)` / `noor.load(slot)` (versioned JSON in the user's save folder, written atomically, a backup kept); a `persist` component that saves chosen entities' state (transform, chosen fields) and restores it; settings saved apart from games | A save from one version loads in the next (a migration test); a crash while saving loses nothing (the atomic write, simulated); a level restored to the bit |
+| 7 ✅ | **Saving and loading**: `noor.save(slot, table)` / `noor.load(slot)` (versioned JSON in the user's save folder, written atomically, a backup kept); a `persist` component that saves chosen entities' state (transform, chosen fields) and restores it; settings saved apart from games | A save from one version loads in the next (a migration test); a crash while saving loses nothing (the atomic write, simulated); a level restored to the bit |
 | 8 | **Levels**: `noor.change_scene(path)` with a fade and a loading screen, additive scenes (load a room into the level), entities that survive a change (`"keep": true`, Godot's autoload), spawn points | Three levels walked through and back with the game's state intact; no leaks across 100 changes; the first frame after a change measured |
 | 9 | **Navigation and agents**: navmeshes baked from colliders and terrain (Recast/Detour, zlib licence), a `nav_agent` component (path following, simple avoidance, off-mesh links for jumps and ladders), grid paths for tilemaps (2D, isometric); the navmesh drawn in the editor, baked by a button and by `noor_cli` | Agents reach their goals round obstacles in 3D and on a tilemap; paths against hand-made answers; a crowd of 100 agents measured; built game identical |
 | 10 | **Samples, templates and review**: NoorPlatformer grows a respawn, a pause menu, a second level and a saved best time; NoorIsometric grows enemies that find their way to Coth and a door to a second room; a 3D sample (Alden on Hillside, or NoorFPS-lite) gets a menu, saving and a companion who follows by navmesh; templates **First-Person** and **Third-Person** (spec 24.1), made of these | The gate |
@@ -325,7 +325,37 @@ small save 3 to 5 ms (the disk's wait), 1.5 MB 16 to 18 ms.
 
 Exceptions: saving waits for the disk on the calling script (no background saving yet: a quiet moment is the advice);
 entities in a save are just their id's text; slot names are plain letters (a player's own name for a save goes in its
-data). Next: **7b**, the `persist` component, which brings a level back as it was saved.
+data). Next: **7b**, the `persist` component, which brings a level back as it was saved (below).
+
+## Part 7b result (2026-12-11)
+Done. **The `persist` component** (Inspector ▸ Add component ▸ **Saved with the game**; an **Only** field limits which
+components come back): an entity with it, and everything under it, is saved with every `noor.save` (the save's
+`"world"`: each entity in the scene format, its body's motion, its script's `on_save()` / C#'s `OnSave()`), and
+`noor.load` brings it back at the start of the next frame, if the save is of the scene being played: persisted
+entities that weren't there are destroyed, saved ones are set back (name, layer, tags, parent, transform, components)
+or made again with their ids, the spawn counter is set back, the new ones start, then bodies get their motion back
+(teleported, linear and angular velocity) and scripts their state (`on_load(state, version)`, C#'s `OnLoad`).
+`noor.load(slot, false)` / `Saves.Load(slot, restore: false)` only reads. A save of another scene loads its data, not
+its level (`info.restored`, `info.level_problem`). `runtime/persist.h`; `World::restore`, motion access (physics
+registers it), `spawned_count`; `scene::entity_to_json` / `entity_from_json` public.
+
+Proved: a level saved, played on (picked up, moved, spawned, changed) and loaded comes back to the bit: entity data
+equal, what was gone gone, what was spawned back with its id and the next spawn's id the same, what was spawned later
+gone, "only" components, scripts' state after the new entities started, motion put back, a save of another scene and
+damaged ones refused, reading without restoring (unit, `test_persist.cpp`); a level saved while a crate falls, then
+changed, comes back in a second run (coin A gone, coin B back, the door script's count), and the crate lands on the same
+bit after 20 physics steps with and without the trip through the save, in Lua in the project and C# in a built game,
+both languages the same (`player.persist`; with the velocity's restore switched off, it fails by 1.5 m); the Inspector
+adds and limits the component, undo removes it (smoke test).
+
+Exceptions: only the scene that was saved comes back (changing levels is part 8); the physics engine's own caches
+(contacts, sleeping) aren't saved, so a body resting on another may settle a little differently after loading (bodies in
+the air go on to the bit); a persisted entity reparented by a script to one that's made again later in the scene's
+order isn't reordered; characters' jump state starts again.
+
+## Part 7: done
+Saved games and settings that survive crashes and power cuts and older versions of the game (7a), and levels that come
+back as they were saved (7b), from Lua and C#, in the editor's Play and built games. Next: part 8, levels.
 
 ## Highest risks (settle early)
 

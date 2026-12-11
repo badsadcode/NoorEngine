@@ -1060,6 +1060,39 @@ void PhysicsSystem::set_velocity(const Guid& entity, math::Vec3 v) {
 
 void PhysicsSystem::attached(runtime::World& world) {
     world.set_teleporter([this](runtime::World& w, const Guid& e, math::Vec3 p, std::optional<math::Quat> r) { return teleport(w, e, p, r); });
+    // Saved levels (gameplay foundations, part 7b): a body's motion, and putting it back where its entity is.
+    world.set_motion_access(
+        [this](runtime::World&, const Guid& e) -> Json {
+            if (const auto b = impl_->bodies.find(e); b != impl_->bodies.end()) {
+                if (b->second.type == Impl::Type::Static) return Json{{"body", "static"}};
+                const auto& bi = impl_->system.GetBodyInterface();
+                const auto v = from_j(bi.GetLinearVelocity(b->second.id));
+                const auto a = from_j(bi.GetAngularVelocity(b->second.id));
+                return Json{{"body", "moving"}, {"velocity", {v.x, v.y, v.z}}, {"angular", {a.x, a.y, a.z}}};
+            }
+            if (impl_->characters.contains(e)) return Json{{"character", true}};
+            return nullptr;
+        },
+        [this](runtime::World& w, const Guid& e, const Json& m) {
+            auto* entity = w.find(e);
+            if (!entity) return;
+            // The entity's transform is already as saved, to the bit: the body goes there, and the transform is kept
+            // as it is (going through world space and back could move it by a rounding).
+            const scene::Transform exact = entity->transform;
+            const auto p = runtime::api::world_position(w, e);
+            const auto r = runtime::api::world_rotation(w, e);
+            if (!p || !r || !teleport(w, e, *p, *r)) return;
+            if (auto* again = w.find(e)) again->transform = exact;
+            const auto b = impl_->bodies.find(e);
+            if (b == impl_->bodies.end() || b->second.type == Impl::Type::Static) return;
+            auto& bi = impl_->system.GetBodyInterface();
+            const auto vec = [&](const char* key) -> std::optional<math::Vec3> {
+                if (!m.contains(key) || !m[key].is_array() || m[key].size() != 3) return std::nullopt;
+                return math::Vec3{m[key][0].get<float>(), m[key][1].get<float>(), m[key][2].get<float>()};
+            };
+            if (const auto v = vec("velocity")) bi.SetLinearVelocity(b->second.id, to_j(*v));
+            if (const auto a = vec("angular")) bi.SetAngularVelocity(b->second.id, to_j(*a));
+        });
 }
 
 bool PhysicsSystem::teleport(runtime::World& world, const Guid& entity, math::Vec3 position, std::optional<math::Quat> rotation) {

@@ -4,6 +4,21 @@ Technical, honest, newest first. "Works" means tested; anything else says what i
 
 ## [Unreleased] — Milestone 8 done (8A sky and environments, 8B particles and sprites, 8C skeletal animation, 8D water)
 
+### 2026-12-11 — Gameplay foundations, part 7b: levels that come back (persist)
+**Added**
+- The `persist` component (`runtime/persist.h`: `capture`, `restore_problem`, `restore_entities`,
+  `restore_motion_and_state`): the entity and everything under it saved with the game, brought back by loading.
+- `World::restore` (at the start of the next frame), `set_motion_access` / `motion` / `set_motion` (physics registers
+  bodies' linear and angular velocity), `spawned_count` / `set_spawned_count`.
+- Saves carry `"world"`; `api::saves` load: `"restore"`, `info.restored`, `info.level_problem`; Lua `noor.load(slot,
+  restore)`, scripts' `on_save` / `on_load(state, version)`; C# `NoorScript.OnSave` / `OnLoad`, `Saves.Load(slot,
+  restore)`, `Saves.Info.Restored` / `LevelProblem`.
+- `scene::entity_to_json` / `entity_from_json` (public).
+- The editor: Inspector ▸ Add component ▸ **Saved with the game**, and the component's card (what it means, **Only**).
+
+**Tests:** `test_persist.cpp` (3 cases); `player.persist` (`tests/persist_check.cmake`, `tests/data/ui_project` Persist
+scenes in Lua and C#); the smoke test's persist checks.
+
 ### 2026-12-11 — Gameplay foundations, part 7a: saved games and settings
 **Added**
 - `fs::write_file_safely` (`SafeWrite`): written beside, flushed to the disk itself, the old file kept as `.bak`, one

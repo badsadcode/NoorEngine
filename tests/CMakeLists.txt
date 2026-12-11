@@ -62,6 +62,7 @@ add_executable(noor_unit_tests
     unit/test_page_source.cpp
     unit/test_gamepads.cpp
     unit/test_saves.cpp
+    unit/test_persist.cpp
 )
 # ctest splits test names on ';', so a doctest case with one in its name silently runs nothing.
 file(GLOB noor_unit_sources ${CMAKE_CURRENT_SOURCE_DIR}/unit/*.cpp)
@@ -944,6 +945,15 @@ if(TARGET noor_scripting_managed)
             -DPROJECT=${CMAKE_CURRENT_SOURCE_DIR}/data/ui_project -DWORK=${CMAKE_CURRENT_BINARY_DIR}/player_saves
             -P ${CMAKE_CURRENT_SOURCE_DIR}/save_check.cmake)
     set_tests_properties(player.saves PROPERTIES LABELS "gpu;player" TIMEOUT 180 FIXTURES_REQUIRED built_ui_project)
+
+    # Saved levels (gameplay foundations, part 7b): a level saved mid-fall and loaded comes back to the bit (Lua in the
+    # project, C# in a built game): things picked up after the save return, a script's state returns, a falling crate
+    # lands on the same bit with and without the trip through the save.
+    add_test(NAME player.persist
+        COMMAND ${CMAKE_COMMAND} -DPLAYER=$<TARGET_FILE:noor_player> "-DGAME=${CMAKE_CURRENT_BINARY_DIR}/built_ui_project/UI Test.exe"
+            -DPROJECT=${CMAKE_CURRENT_SOURCE_DIR}/data/ui_project -DWORK=${CMAKE_CURRENT_BINARY_DIR}/player_persist
+            -P ${CMAKE_CURRENT_SOURCE_DIR}/persist_check.cmake)
+    set_tests_properties(player.persist PROPERTIES LABELS "gpu;player" TIMEOUT 180 FIXTURES_REQUIRED built_ui_project)
 
     # The sample game, NoorFPS-lite (Milestone 4, part 8): built like a user would, then both the
     # C# scene and its Lua twin play their demo and must score.

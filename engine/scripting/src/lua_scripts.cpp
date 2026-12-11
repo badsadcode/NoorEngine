@@ -1068,9 +1068,11 @@ struct LuaScriptSystem::Impl {
                  if (!lua_isnoneornil(L, 3)) r["version"] = static_cast<std::int64_t>(luaL_checkinteger(L, 3));
                  return saves_request(L, r, true);
              }},
-            // noor.load(slot) -> data, info; nil if there's no such save; nil and why if it can't be read
+            // noor.load(slot [, restore]) -> data, info; nil if there's no such save; nil and why if it can't be read.
+            // The level's persisted entities come back next frame (part 7b) unless restore is false.
             {"load", [](lua_State* L) {
-                 auto r = api::saves(world_of(L), Json{{"op", "load"}, {"slot", check_slot(L, 1)}});
+                 const bool restore = lua_isnoneornil(L, 2) || lua_toboolean(L, 2) != 0;
+                 auto r = api::saves(world_of(L), Json{{"op", "load"}, {"slot", check_slot(L, 1)}, {"restore", restore}});
                  if (auto* why = std::get_if<std::string>(&r)) {
                      lua_pushnil(L);
                      lua_pushlstring(L, why->data(), why->size());

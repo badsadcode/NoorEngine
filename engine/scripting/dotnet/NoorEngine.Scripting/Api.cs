@@ -90,6 +90,12 @@ public abstract class NoorScript
     public virtual void OnAnimationEvent(string name) { }
     /// <summary>A character's state in the water changed: "dry", "wading", "swimming" or "under" (its head under).</summary>
     public virtual void OnWater(string state) { }
+    /// <summary>The game is being saved and this entity persists (the persist component, part 7b): return what this
+    /// script needs to remember (any object, or a JsonNode), or null for nothing. Data, not running code.</summary>
+    public virtual object? OnSave() => null;
+    /// <summary>A saved level came back: `state` is what OnSave returned then, `version` the save's data version.
+    /// Called after OnStart, with every persisted entity and body already where it was saved.</summary>
+    public virtual void OnLoad(JsonNode? state, int version) { }
 }
 
 /// <summary>
@@ -568,7 +574,8 @@ public static unsafe class Saves
 {
     /// <summary>A save's details: when (ISO 8601, UTC), the game's data version, and whether the save itself was
     /// broken so the one before it was read.</summary>
-    public sealed record Info(string Slot, string Game, int Version, string Saved, bool FromBackup);
+    public sealed record Info(string Slot, string Game, int Version, string Saved, bool FromBackup, bool Restored = false,
+                              string? LevelProblem = null);
 
     /// <summary>A loaded save: its data (As&lt;T&gt;() reads it into your own class) and its details.</summary>
     public sealed record Game(JsonNode? Data, Info Info)
@@ -581,10 +588,12 @@ public static unsafe class Saves
     public static void Save(string slot, object? data, int version = 1) =>
         Op(new JsonObject { ["op"] = "save", ["slot"] = slot, ["data"] = ToNode(data), ["version"] = version });
 
-    /// <summary>The save in `slot`, or null if there is none.</summary>
-    public static Game? Load(string slot)
+    /// <summary>The save in `slot`, or null if there is none. The level's persisted entities (the persist component)
+    /// come back at the start of the next frame, unless `restore` is false (a save menu only showing what's in a slot);
+    /// Info.Restored says whether they will.</summary>
+    public static Game? Load(string slot, bool restore = true)
     {
-        var r = Op(new JsonObject { ["op"] = "load", ["slot"] = slot });
+        var r = Op(new JsonObject { ["op"] = "load", ["slot"] = slot, ["restore"] = restore });
         return r == null ? null : new Game(r["data"]?.DeepClone(), ToInfo(r["info"]!));
     }
 
@@ -610,7 +619,8 @@ public static unsafe class Saves
 
     private static Info ToInfo(JsonNode i) => new(i["slot"]!.GetValue<string>(), i["game"]!.GetValue<string>(),
                                                   i["version"]!.GetValue<int>(), i["saved"]!.GetValue<string>(),
-                                                  i["from_backup"]!.GetValue<bool>());
+                                                  i["from_backup"]!.GetValue<bool>(), i["restored"]?.GetValue<bool>() ?? false,
+                                                  i["level_problem"]?.GetValue<string>());
 
     private static JsonNode? Op(JsonObject request)
     {

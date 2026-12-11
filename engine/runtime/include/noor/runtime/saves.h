@@ -5,7 +5,8 @@
 // fs::write_file_safely (a crash or a power cut leaves the old save or the new one, never half of one), with the
 // previous save kept beside it as <slot>.json.bak. Reading a broken save falls back to that backup, with a warning.
 //
-//   {"noor_save": 1, "game": "NoorPlatformer", "version": 2, "saved": "2026-12-11T20:15:03Z", "data": {...}}
+//   {"noor_save": 1, "game": "NoorPlatformer", "version": 2, "saved": "2026-12-11T20:15:03Z", "data": {...},
+//    "world": {...}}   (part 7b: the level's persisted entities, persist.h; only when there are some)
 //
 // Two versions: `noor_save` is the file's format, the engine's to upgrade (asset::Migrations: a save from any earlier
 // engine loads in a later one); `version` is the game's own, for the game's data (a script reads it and upgrades its
@@ -42,13 +43,15 @@ struct Info {
 
 struct Loaded {
     asset::Json data;
+    asset::Json world;  // the persisted entities (persist.h, part 7b), null if the game has none
     Info info;
     std::vector<std::string> migrations;  // format upgrades applied (none for a current save)
 };
 
-// Writes `data` to the slot. `crash`: tests only (fs::SafeWrite).
+// Writes `data` (and `world`, the persisted entities: persist::capture) to the slot. `crash`: tests only (fs::SafeWrite).
 [[nodiscard]] Status write(const std::filesystem::path& user_dir, std::string_view slot, std::string_view game, int version,
-                           const asset::Json& data, fs::SafeWrite::Crash crash = fs::SafeWrite::Crash::None);
+                           const asset::Json& data, const asset::Json& world = nullptr,
+                           fs::SafeWrite::Crash crash = fs::SafeWrite::Crash::None);
 // Reads the slot (its backup if the save itself is missing or broken). NotFound if there's neither.
 [[nodiscard]] Result<Loaded> read(const std::filesystem::path& user_dir, std::string_view slot);
 // Every save there is, newest first (unreadable ones are left out, with a warning).
