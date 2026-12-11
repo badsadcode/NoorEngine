@@ -1,0 +1,70 @@
+{
+  "noor_scene": 2,
+  "id": "7e5d0000-0008-4e00-8000-000000003000",
+  "name": "Cycle",
+  "entities": [
+    {
+      "id": "7e5d0000-0008-4e00-8000-000000003001",
+      "name": "Camera",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          4,
+          12
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "keep": {},
+        "camera": {
+          "fov": 60,
+          "ev100": 14
+        }
+      }
+    },
+    {
+      "id": "7e5d0000-0008-4e00-8000-000000003002",
+      "name": "Cycler",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "keep": {},
+        "script": {
+          "file": "Scripts/Cycle.luau"
+        }
+      }
+    }
+  ]
+}

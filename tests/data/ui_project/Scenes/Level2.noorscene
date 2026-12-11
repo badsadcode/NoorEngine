@@ -1,0 +1,173 @@
+{
+  "noor_scene": 2,
+  "id": "7e5d0000-0008-4e00-8000-000000012000",
+  "name": "Level2",
+  "entities": [
+    {
+      "id": "7e5d0000-0008-4e00-8000-000000012001",
+      "name": "Floor",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "plane",
+          "size": [
+            20,
+            1,
+            20
+          ],
+          "color": "#2F4A3A"
+        }
+      }
+    },
+    {
+      "id": "7e5d0000-0008-4e00-8000-000000012002",
+      "name": "Coin",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -2,
+          0.5,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "persist": {},
+        "primitive": {
+          "shape": "sphere",
+          "radius": 0.3,
+          "color": "#E8C547"
+        }
+      }
+    },
+    {
+      "id": "7e5d0000-0008-4e00-8000-000000012003",
+      "name": "Entry",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          4.0,
+          0.9,
+          -1.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "marker": {
+          "kind": "spawn"
+        }
+      }
+    },
+    {
+      "id": "7e5d0000-0008-4e00-8000-000000012004",
+      "name": "Player",
+      "layer": "default",
+      "tags": [
+        "player"
+      ],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          0.9,
+          5
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "keep": {},
+        "primitive": {
+          "shape": "capsule",
+          "radius": 0.3,
+          "height": 1.8,
+          "color": "#2F6F73"
+        }
+      }
+    },
+    {
+      "id": "7e5d0000-0008-4e00-8000-000000012005",
+      "name": "Banner",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "ui_document": {
+          "document": "UI/level.noorui",
+          "visible": true
+        }
+      }
+    }
+  ]
+}

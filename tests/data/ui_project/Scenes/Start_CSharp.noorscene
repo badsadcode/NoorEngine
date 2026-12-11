@@ -1,0 +1,143 @@
+{
+  "noor_scene": 2,
+  "id": "7e5d0000-0008-4e00-8000-000000002000",
+  "name": "Start_CSharp",
+  "entities": [
+    {
+      "id": "7e5d0000-0008-4e00-8000-000000002001",
+      "name": "Camera",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          4,
+          12
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "keep": {},
+        "camera": {
+          "fov": 60,
+          "ev100": 14
+        }
+      }
+    },
+    {
+      "id": "7e5d0000-0008-4e00-8000-000000002002",
+      "name": "Player",
+      "layer": "default",
+      "tags": [
+        "player"
+      ],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          0.9,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "keep": {},
+        "primitive": {
+          "shape": "capsule",
+          "radius": 0.3,
+          "height": 1.8,
+          "color": "#2F6F73"
+        },
+        "persist": {}
+      }
+    },
+    {
+      "id": "7e5d0000-0008-4e00-8000-000000002003",
+      "name": "Tour",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "keep": {},
+        "script": {
+          "file": "Scripts/CsTour.cs"
+        }
+      }
+    },
+    {
+      "id": "7e5d0000-0008-4e00-8000-000000002004",
+      "name": "Title",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          2,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            3,
+            1,
+            0.2
+          ],
+          "color": "#7C4DFF"
+        }
+      }
+    }
+  ]
+}

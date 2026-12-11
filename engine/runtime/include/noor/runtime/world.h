@@ -244,6 +244,48 @@ public:
     [[nodiscard]] std::uint64_t spawned_count() const noexcept { return spawned_; }
     void set_spawned_count(std::uint64_t n) noexcept { spawned_ = n; }
 
+    // ---- Levels (gameplay foundations, part 8; levels.cpp) ----
+    // A change of level happens inside this World: its systems (scripts, physics, sound, UI) stay, the level's entities
+    // go and the new level's come. Entities with a `keep` component (and everything under them) stay through it, their
+    // scripts and all (Godot's autoload). Over the frames after change_scene: a fade to black (`fade` seconds, real
+    // time, so it runs while paused), a frame of the `loading` UI page, the swap at the start of a frame, the fade back.
+    // The swap: the level left remembers its persisted entities (level_memory: coming back finds them as they were
+    // left), everything not kept goes, the new level's entities come (one whose id is a kept entity's, or with `keep`
+    // and a kept entity's name, isn't made: the Player you brought wins over the level's own), the new level's memory
+    // (or a save's level) comes back, kept entities tagged "player" go to the spawn point (an entity of that name), and
+    // the game-wide message "scene_changed" {path, from, spawn} is sent once the new entities have started.
+    struct SceneChange {
+        std::string path;           // "Scenes/Cave.noorscene"
+        double fade = 0.0;          // seconds to black, and as many back (0: at the start of the next frame)
+        std::string loading;        // a UI page shown during the swap (over the black)
+        std::string spawn;          // where kept "player"s arrive: an entity's name in the new level
+        asset::Json restore;        // a save's level to put back after the swap (part 7b), with its data version
+        int restore_version = 1;
+    };
+    // The host says how to load a scene (game::make_world: from the project, prefabs expanded) and where it started.
+    // `exists` answers at once whether there's such a scene (so a typo is caught before the fade, not after).
+    using SceneLoader = std::function<Result<scene::Scene>(std::string_view path)>;
+    using SceneExists = std::function<bool(std::string_view path)>;
+    void set_scene_loader(SceneLoader loader, SceneExists exists = nullptr) {
+        scene_loader_ = std::move(loader);
+        scene_exists_ = std::move(exists);
+    }
+    void set_scene_path(std::string path) { scene_path_ = std::move(path); }
+    [[nodiscard]] const std::string& scene_path() const noexcept { return scene_path_; }
+    // Starts a change: why not (no such scene, already changing), or nothing.
+    [[nodiscard]] std::optional<std::string> change_scene(SceneChange change);
+    [[nodiscard]] bool changing_scene() const noexcept { return level_phase_ != LevelPhase::None && level_phase_ != LevelPhase::FadingIn; }
+    // The levels visited and left this session, by scene id: their persisted entities as left ({"entities", ...,
+    // "version"}). Saves carry them (part 8), so a save made in level 3 remembers levels 1 and 2 too.
+    [[nodiscard]] std::map<std::string, asset::Json>& level_memory() noexcept { return level_memory_; }
+    struct LevelStats {
+        int changes = 0;          // swaps done
+        double last_swap_ms = 0;  // what the last one cost (loading the scene, ending the old level, starting the new)
+    };
+    [[nodiscard]] const LevelStats& level_stats() const noexcept { return level_stats_; }
+    // How black the screen is now (0..1): the fade's rectangle, drawn over the HUD.
+    [[nodiscard]] float fade_alpha() const noexcept { return fade_alpha_; }
+
     // ---- Messages (gameplay foundations, part 3; Godot's signals) ----
     // A listener waits for messages called `name` from one entity (`emitter`) or game-wide (nullopt). It belongs to the
     // entity `owner` (the listening script's), and goes when either is destroyed. `system` gets it (System::deliver),
@@ -286,6 +328,8 @@ public:
     scene::Entity& spawn(scene::Entity entity);
     // Removes the entity and its descendants at the end of this frame.
     void destroy(const Guid& id);
+    // Destroyed this frame, it or a parent, and not yet gone (saves treat it as gone: part 7/8).
+    [[nodiscard]] bool being_destroyed(const Guid& id);
 
 private:
     void start_new_entities();
@@ -294,6 +338,7 @@ private:
 
     scene::Scene scene_;
     Input input_;
+    Guid session_id_;  // the first scene's id: what stays the same while levels change (UI pages' emitters)
     std::vector<std::unique_ptr<System>> systems_;
     std::unordered_map<Guid, std::size_t> index_;
     std::unordered_set<Guid> started_;
@@ -339,6 +384,25 @@ private:
     MotionSetter motion_set_;
     asset::Json pending_restore_;
     int pending_restore_version_ = 1;
+    // Levels (part 8)
+    enum class LevelPhase : std::uint8_t { None, FadingOut, Loading, Swap, FadingIn };
+    void step_scene_change();  // at the start of a frame
+    void swap_scene();
+    void arrive();             // after the new entities started: the spawn point, "scene_changed"
+    SceneLoader scene_loader_;
+    SceneExists scene_exists_;
+    std::string scene_path_;
+    LevelPhase level_phase_ = LevelPhase::None;
+    SceneChange pending_change_;
+    double phase_time_ = 0.0;
+    float fade_alpha_ = 0.0f;
+    std::optional<std::uint32_t> loading_page_;
+    struct Arrival {
+        std::string spawn, from;
+    };
+    std::optional<Arrival> arrival_;
+    std::map<std::string, asset::Json> level_memory_;
+    LevelStats level_stats_;
     std::map<std::uint32_t, Guid> ui_owners_;
     void emit_events_as_messages();
     double time_scale_ = 1.0;

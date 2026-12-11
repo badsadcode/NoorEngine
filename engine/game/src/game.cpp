@@ -60,6 +60,19 @@ Result<std::unique_ptr<runtime::World>> make_world(const asset::Project& project
     world->set_input_overrides(overrides);
     world->set_user_dir(options.user_dir);  // saves and settings (part 7a)
     world->set_game_name(project.info().name);
+    // Changing levels (part 8): scenes load from the project, their prefabs expanded, like the first one.
+    world->set_scene_path(options.scene_path);
+    world->set_scene_loader([&project, &prefabs](std::string_view path) -> Result<scene::Scene> {
+        auto file = project.resolve(path);
+        if (!file) return std::unexpected(file.error());
+        auto loaded = scene::Scene::load(*file);
+        if (!loaded) return std::unexpected(loaded.error());
+        return scene::expand_prefabs(*loaded, prefabs.resolver()).scene;
+    }, [&project](std::string_view path) {
+        auto file = project.resolve(path);
+        std::error_code ec;
+        return file && file->extension() == ".noorscene" && stdfs::is_regular_file(*file, ec);
+    });
     // Spawning prefabs while playing (gameplay foundations, part 1): by id, or by path through the registry. The library
     // and registry outlive the world (the caller owns them).
     world->set_prefabs(prefabs.resolver(), [&registry](std::string_view path) -> std::optional<Guid> {

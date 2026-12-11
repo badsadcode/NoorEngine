@@ -9,6 +9,7 @@ noor_add_module(runtime
         src/tween.cpp
         src/saves.cpp
         src/persist.cpp
+        src/levels.cpp
     PUBLIC_DEPS
         noor::foundation
         noor::asset

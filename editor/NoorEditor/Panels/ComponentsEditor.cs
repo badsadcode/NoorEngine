@@ -612,6 +612,15 @@ public sealed class ComponentsEditor : StackPanel
             DockPanel.SetDock(label, Avalonia.Controls.Dock.Left);
             body.Children.Add(new DockPanel { Children = { label, only } });
         }
+        else if (type == "keep" && editable)
+        {
+            body.Children.Add(new TextBlock
+            {
+                Text = "Kept between levels: when the game changes scene (noor.change_scene), this entity and everything " +
+                       "under it stay, scripts and all. Tag it \"player\" to arrive at the new level's spawn point.",
+                FontSize = 11, TextWrapping = TextWrapping.Wrap, Classes = { "muted" },
+            });
+        }
         else if (value is JsonObject obj && editable)
         {
             if (type == "terrain") body.Children.Add(SculptEditor());
@@ -1048,7 +1057,10 @@ public sealed class ComponentsEditor : StackPanel
         // Saved with the game (gameplay foundations part 7b): the entity and everything under it come back as saved.
         var persist = new MenuItem { Header = "Saved with the game (persist)", IsEnabled = _entity?.Components.ContainsKey("persist") == false };
         persist.Click += (_, _) => SetComponent("persist", new JsonObject());
-        button.Flyout = new MenuFlyout { Items = { lua, csharp, physics, sound, shapes, page, persist, marker, custom } };
+        // Kept between levels (gameplay foundations part 8): the entity and everything under it stay through a change.
+        var keep = new MenuItem { Header = "Kept between levels (keep)", IsEnabled = _entity?.Components.ContainsKey("keep") == false };
+        keep.Click += (_, _) => SetComponent("keep", new JsonObject());
+        button.Flyout = new MenuFlyout { Items = { lua, csharp, physics, sound, shapes, page, persist, keep, marker, custom } };
         return button;
     }
 

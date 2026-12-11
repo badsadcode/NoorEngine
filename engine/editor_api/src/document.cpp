@@ -132,6 +132,8 @@ Status Document::play() {
     options.script_host = script_host_;
     options.audio_device = audio_device_;
     options.user_dir = project_.root() / ".noor" / "user";  // Play's saves, settings and bindings (part 7a)
+    if (!scene_file_.empty())                                 // changing levels from Play (part 8)
+        if (auto rel = project_.relative(scene_file_)) options.scene_path = *rel;
     // Terrains collide with what is being sculpted, saved or not.
     options.terrain_heights = [this](const Json& component, const terrain::Settings&) -> std::shared_ptr<const terrain::Heights> {
         const auto id = asset::guid_field(component, "sculpt");

@@ -43,6 +43,8 @@ struct WorldOptions {
     // project's bindings only, nothing saved. Built games: %APPDATA%\NoorEngine\<game>; the editor's Play: the
     // project's .noor/user (derived data, never committed), so testing never touches a player's saves.
     std::filesystem::path user_dir;
+    // The scene being played, as a project path ("Scenes/Main.noorscene"; part 8: changing levels, saves across them).
+    std::string scene_path;
 };
 
 // The playing world for `scene` (prefabs are expanded here): Lua and C# scripts, physics, audio and

@@ -16,11 +16,16 @@ namespace {
 
 // The entities that persist in the world now: each with a persist component, and everything under one. Scene order
 // (parents before children), so a parent is always in the set before its children are looked at.
-std::vector<const scene::Entity*> persisted(const World& w) {
+std::vector<const scene::Entity*> persisted(World& w, bool without_kept = false) {
     std::vector<const scene::Entity*> out;
-    std::unordered_set<Guid> in;
+    std::unordered_set<Guid> in, kept;
     for (const auto& e : w.scene().entities) {
+        if (e.has("keep") || (e.parent && kept.contains(*e.parent))) {
+            kept.insert(e.id);
+            if (without_kept) continue;
+        }
         if (e.has("persist") || (e.parent && in.contains(*e.parent))) {
+            if (w.being_destroyed(e.id)) continue;  // picked up this frame: gone, as far as a save is concerned
             in.insert(e.id);
             out.push_back(&e);
         }
@@ -56,9 +61,9 @@ std::optional<std::unordered_set<std::string>> restorable(const Json& entity, co
 
 } // namespace
 
-Json capture(World& w) {
-    const auto list = persisted(w);
-    if (list.empty()) return nullptr;
+Json capture(World& w, bool leaving) {
+    const auto list = persisted(w, leaving);
+    if (list.empty() && !leaving) return nullptr;
     // Copies first: scripts' on_save may do anything, even spawn (the list points into the scene).
     std::vector<scene::Entity> copies;
     copies.reserve(list.size());
@@ -71,7 +76,8 @@ Json capture(World& w) {
             record["state"] = std::move(*state);
         entities.push_back(std::move(record));
     }
-    return Json{{"scene", w.scene().id.to_string()}, {"spawned", w.spawned_count()}, {"entities", std::move(entities)}};
+    return Json{{"scene", w.scene().id.to_string()}, {"path", w.scene_path()}, {"spawned", w.spawned_count()},
+                {"entities", std::move(entities)}};
 }
 
 std::optional<std::string> restore_problem(const World& w, const Json& captured) {
@@ -97,8 +103,9 @@ void restore_entities(World& w, const Json& captured) {
     std::unordered_map<std::string, const Json*> saved;
     for (const auto& r : records) saved[r["entity"].value("id", std::string())] = &r["entity"];
 
-    // 1. What persists now but didn't then: gone (the frame flushes it before anything starts).
-    for (const auto* e : persisted(w))
+    // 1. What persists now but didn't then: gone (the frame flushes it before anything starts). Kept entities (part 8)
+    // are the player's, not the level's: a level's memory never removes them.
+    for (const auto* e : persisted(w, /*without_kept=*/true))
         if (!saved.contains(e->id.to_string())) w.destroy(e->id);
 
     // 2, 3. What was saved: set back, or made again.

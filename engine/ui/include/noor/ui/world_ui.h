@@ -13,6 +13,7 @@
 
 #include <array>
 #include <memory>
+#include <unordered_set>
 #include <string>
 #include <utility>
 #include <vector>
@@ -67,13 +68,18 @@ public:
     bool set_value(std::uint32_t document, std::string_view element, const asset::Json& value) override;
     bool focus(std::uint32_t document, std::string_view element) override;
     bool click(std::uint32_t document, std::string_view element) override;
+    // An entity started (a new level's, a spawned prefab's: part 8): opens its ui_document, once.
+    void entity_started(runtime::World& world, const scene::Entity& entity) override;
+    void entity_destroyed(const Guid& entity) override { opened_.erase(entity); }
 
 private:
     void forward_events();  // the Ui's events -> the World's queued messages
+    void open_component(runtime::World& world, const scene::Entity& entity);
 
     UiDesc desc_;
     std::unique_ptr<Ui> ui_;
     runtime::World* world_ = nullptr;
+    std::unordered_set<Guid> opened_;  // entities whose ui_document was opened (attach, then as they start)
     std::int32_t x_ = 0, y_ = 0, width_ = 1280, height_ = 720;
 };
 

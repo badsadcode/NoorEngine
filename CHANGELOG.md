@@ -4,6 +4,27 @@ Technical, honest, newest first. "Works" means tested; anything else says what i
 
 ## [Unreleased] — Milestone 8 done (8A sky and environments, 8B particles and sprites, 8C skeletal animation, 8D water)
 
+### 2026-12-11 — Gameplay foundations, part 8a: changing levels
+**Added**
+- `World::change_scene` (`SceneChange`: path, fade, loading, spawn, a save's level), the scene loader and existence
+  check (`set_scene_loader`), `scene_path`, `changing_scene`, `level_memory`, `level_stats`, `fade_alpha`;
+  `runtime/src/levels.cpp`; the `keep` component; `scene_changed` / `scene_change_failed` messages.
+- `api::levels` (change, current); Lua `noor.change_scene`, `noor.scene`; C# `Noor.ChangeScene`, `Noor.Scene`,
+  `Noor.ChangingScene`, `Saves.Info.Scene`; rt API v21.
+- Saves carry the levels visited (`world.levels`, `world.path`); loading a save made in another level changes to it.
+- `UiDocuments::entity_started` / `entity_destroyed`: a level's or spawned prefab's `ui_document` opens as it starts.
+- `World::being_destroyed`; `game::WorldOptions::scene_path`; the player's report: `levels`, `world`.
+- The editor: Inspector ▸ Add component ▸ **Kept between levels**.
+- [docs/scripting/LEVELS.md](docs/scripting/LEVELS.md); [docs/ui/ICON_SPEC.md](docs/ui/ICON_SPEC.md) (the icon brief).
+
+**Fixed**
+- Entities destroyed in the frame of a save were saved as still there.
+- A slow save (waiting for the disk) could trip Lua's endless-loop watchdog.
+- After a restore, the next spawn could get an id still in use; UI pages' event ids changed with the level.
+
+**Tests:** `test_levels.cpp` (7 cases); `player.levels` (`tests/levels_check.cmake`, `tests/data/ui_project` Start,
+Level1-3, Cycle scenes, Tour in Lua and C#); the smoke test's keep check.
+
 ### 2026-12-11 — Gameplay foundations, part 7b: levels that come back (persist)
 **Added**
 - The `persist` component (`runtime/persist.h`: `capture`, `restore_problem`, `restore_entities`,

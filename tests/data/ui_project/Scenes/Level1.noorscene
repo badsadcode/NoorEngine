@@ -1,0 +1,142 @@
+{
+  "noor_scene": 2,
+  "id": "7e5d0000-0008-4e00-8000-000000011000",
+  "name": "Level1",
+  "entities": [
+    {
+      "id": "7e5d0000-0008-4e00-8000-000000011001",
+      "name": "Floor",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "plane",
+          "size": [
+            20,
+            1,
+            20
+          ],
+          "color": "#3A3550"
+        }
+      }
+    },
+    {
+      "id": "7e5d0000-0008-4e00-8000-000000011002",
+      "name": "Coin",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -2,
+          0.5,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "persist": {},
+        "primitive": {
+          "shape": "sphere",
+          "radius": 0.3,
+          "color": "#E8C547"
+        }
+      }
+    },
+    {
+      "id": "7e5d0000-0008-4e00-8000-000000011003",
+      "name": "Entry",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          2.0,
+          0.9,
+          -1.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "marker": {
+          "kind": "spawn"
+        }
+      }
+    },
+    {
+      "id": "7e5d0000-0008-4e00-8000-000000011004",
+      "name": "Player",
+      "layer": "default",
+      "tags": [
+        "player"
+      ],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          0.9,
+          5
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "keep": {},
+        "primitive": {
+          "shape": "capsule",
+          "radius": 0.3,
+          "height": 1.8,
+          "color": "#2F6F73"
+        }
+      }
+    }
+  ]
+}

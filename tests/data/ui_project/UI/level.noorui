@@ -1,0 +1,13 @@
+<rml>
+<head>
+    <title>Level banner</title>
+    <!-- A level's own page (part 8): Level2's ui_document opens it when the level arrives, and it closes when it goes. -->
+    <style>
+        body { width: 100%; height: 100%; }
+        #banner { position: absolute; top: 24dp; right: 24dp; font-size: 22dp; color: #E7E3F2; }
+    </style>
+</head>
+<body>
+    <div id="banner">Level 2</div>
+</body>
+</rml>

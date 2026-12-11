@@ -1,0 +1,13 @@
+<rml>
+<head>
+    <title>Loading</title>
+    <!-- Shown while a level loads (part 8: noor.change_scene's "loading"), over the fade's black. -->
+    <style>
+        body { width: 100%; height: 100%; display: flex; justify-content: center; align-items: flex-end; }
+        #loading { margin-bottom: 48dp; font-size: 28dp; color: #E7E3F2; }
+    </style>
+</head>
+<body>
+    <div id="loading">Loading…</div>
+</body>
+</rml>

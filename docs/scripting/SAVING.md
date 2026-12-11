@@ -142,9 +142,10 @@ public override void OnLoad(JsonNode? state, int version) => _open = state!["ope
 first, then everything put back or made again; the new ones start (`on_start`), and only then do bodies get their
 motion back and scripts their `on_load`. So `on_load` runs after `on_start`, with the whole level already in place.
 
-**Only the scene that was saved.** A save of another scene loads its data, but its level doesn't come back
-(`info.restored` is `false` and `info.level_problem` says why). Changing levels comes in part 8; until then, load a
-save in the scene it was made in. To only look at a save (a save menu showing what's in a slot), use
+**Saves and levels** (part 8): a save remembers the level it was made in and every level visited before, as they
+were left. Loaded in another level, it goes back to its own first (`info.scene` names it; [Levels](LEVELS.md)). A save
+from before part 8 has no level's path: loaded in another scene, its data loads but its level doesn't come back
+(`info.restored` is `false`, `info.level_problem` says why). To only look at a save (a save menu showing what's in a slot), use
 `noor.load(slot, false)` / `Saves.Load(slot, restore: false)`: nothing in the level changes.
 
 **Not saved:** entities without `persist` (and not under one) stay as the scene has them; running code (timers,

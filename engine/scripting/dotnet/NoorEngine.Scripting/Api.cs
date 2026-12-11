@@ -377,6 +377,27 @@ public static unsafe class Noor
     /// <summary>How fast game time runs: 1 normal, 0.25 slow motion (0..10).</summary>
     public static double TimeScale { get => Engine.A.Clock(2); set => Engine.A.SetClock(2, value); }
 
+    /// <summary>Changes the level (gameplay foundations, part 8): over `fade` seconds to black, a frame of the `loading`
+    /// UI page, the swap, and back. Entities with a keep component stay (their scripts too); kept entities tagged
+    /// "player" arrive at the entity called `spawn`. Throws InvalidOperationException if there's no such scene or a
+    /// change is already under way.</summary>
+    public static void ChangeScene(string path, double fade = 0, string? loading = null, string? spawn = null) =>
+        LevelsOp(new JsonObject { ["op"] = "change", ["path"] = path, ["fade"] = fade, ["loading"] = loading, ["spawn"] = spawn });
+
+    /// <summary>The level being played ("Scenes/Cave.noorscene").</summary>
+    public static string Scene => LevelsOp(new JsonObject { ["op"] = "current" })!["path"]!.GetValue<string>();
+
+    /// <summary>A change of level is under way (fading out, loading).</summary>
+    public static bool ChangingScene => LevelsOp(new JsonObject { ["op"] = "current" })!["changing"]!.GetValue<bool>();
+
+    private static JsonNode? LevelsOp(JsonObject request)
+    {
+        byte* result;
+        fixed (byte* r = Engine.Utf8(request.ToJsonString())) result = Engine.A.LevelsOp(r);
+        if (result == null) throw new InvalidOperationException(Engine.Str(Engine.A.LastError()));
+        return JsonNode.Parse(Engine.Str(result)!);
+    }
+
     public static Entity? Find(string name)
     {
         RtEntity e;
@@ -573,9 +594,10 @@ public static unsafe class Input
 public static unsafe class Saves
 {
     /// <summary>A save's details: when (ISO 8601, UTC), the game's data version, and whether the save itself was
-    /// broken so the one before it was read.</summary>
+    /// broken so the one before it was read. After a load: whether its level comes back (Restored), why not
+    /// (LevelProblem), and the level the game is going to when the save was made in another one (Scene; part 8).</summary>
     public sealed record Info(string Slot, string Game, int Version, string Saved, bool FromBackup, bool Restored = false,
-                              string? LevelProblem = null);
+                              string? LevelProblem = null, string? Scene = null);
 
     /// <summary>A loaded save: its data (As&lt;T&gt;() reads it into your own class) and its details.</summary>
     public sealed record Game(JsonNode? Data, Info Info)
@@ -620,7 +642,7 @@ public static unsafe class Saves
     private static Info ToInfo(JsonNode i) => new(i["slot"]!.GetValue<string>(), i["game"]!.GetValue<string>(),
                                                   i["version"]!.GetValue<int>(), i["saved"]!.GetValue<string>(),
                                                   i["from_backup"]!.GetValue<bool>(), i["restored"]?.GetValue<bool>() ?? false,
-                                                  i["level_problem"]?.GetValue<string>());
+                                                  i["level_problem"]?.GetValue<string>(), i["scene"]?.GetValue<string>());
 
     private static JsonNode? Op(JsonObject request)
     {

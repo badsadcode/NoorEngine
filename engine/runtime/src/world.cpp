@@ -8,7 +8,10 @@
 
 namespace noor::runtime {
 
-World::World(scene::Scene scene, InputMap input_map) : scene_(std::move(scene)), input_(std::move(input_map)) { reindex(); }
+World::World(scene::Scene scene, InputMap input_map)
+    : scene_(std::move(scene)), input_(std::move(input_map)), session_id_(scene_.id) {
+    reindex();
+}
 
 World::~World() {
     for (auto& s : systems_) s->shutdown(*this);
@@ -43,6 +46,16 @@ scene::Entity& World::spawn(scene::Entity entity) {
 }
 
 void World::destroy(const Guid& id) { destroy_queue_.push_back(id); }
+
+bool World::being_destroyed(const Guid& id) {
+    if (destroy_queue_.empty()) return false;
+    for (std::optional<Guid> at = id; at;) {
+        if (std::ranges::find(destroy_queue_, *at) != destroy_queue_.end()) return true;
+        const auto* e = find(*at);
+        at = e ? e->parent : std::nullopt;
+    }
+    return false;
+}
 
 std::uint64_t World::listen(std::optional<Guid> emitter, std::string name, const Guid& owner, System* system, std::uint64_t handle) {
     const std::uint64_t id = next_listener_++;
@@ -109,14 +122,19 @@ Guid World::ui_emitter(std::uint32_t document) const {
     tag.bytes[0] = 'u';
     tag.bytes[1] = 'i';
     for (int i = 0; i < 4; ++i) tag.bytes[static_cast<std::size_t>(15 - i)] = static_cast<std::uint8_t>(document >> (8 * i));
-    return Guid::derive(scene_.id, tag);
+    return Guid::derive(session_id_, tag);  // the session's, not the level's: a page kept across levels keeps its id
 }
 
 Guid World::next_spawn_id() {
-    Guid count;
-    std::uint64_t n = ++spawned_;
-    for (int i = 0; i < 8; ++i) count.bytes[static_cast<std::size_t>(15 - i)] = static_cast<std::uint8_t>(n >> (8 * i));
-    return Guid::derive(scene_.id, count);
+    // The scene's id and a count: the same in every run. An id still in use is skipped (part 7b/8: the count goes back
+    // when a saved level returns or a new level starts, and a bullet or a kept entity may still have one of its ids).
+    for (;;) {
+        Guid count;
+        const std::uint64_t n = ++spawned_;
+        for (int i = 0; i < 8; ++i) count.bytes[static_cast<std::size_t>(15 - i)] = static_cast<std::uint8_t>(n >> (8 * i));
+        const Guid id = Guid::derive(scene_.id, count);
+        if (!find(id)) return id;
+    }
 }
 
 void World::start_new_entities() {
@@ -132,6 +150,9 @@ void World::start_new_entities() {
                 s->entity_started(*this, *e);
             }
         }
+        // Its UI page (a level's or a spawned prefab's ui_document; part 8): the host's UI opens it.
+        if (ui_documents_)
+            if (scene::Entity* e = find(id)) ui_documents_->entity_started(*this, *e);
     }
 }
 
@@ -164,6 +185,8 @@ void World::flush_destroyed() {
             ++it;
         }
     }
+    if (ui_documents_)
+        for (const Guid& id : doomed) ui_documents_->entity_destroyed(id);
     std::erase_if(scene_.entities, [&](const scene::Entity& e) { return doomed.contains(e.id); });
     for (const Guid& id : doomed) started_.erase(id);
     reindex();
@@ -187,6 +210,8 @@ void World::frame(double dt, const InputState& input) {
     input_.begin_frame(input);
     // A saved level coming back (part 7b): its entities first (destroyed ones gone at once), then the new ones start
     // like any spawned entity, then bodies' motion and scripts' state, all before anything runs this frame.
+    // A change of level (part 8): a fade's step, or the swap itself, which may bring a level's memory back (below).
+    step_scene_change();
     asset::Json restoring = std::exchange(pending_restore_, nullptr);
     if (!restoring.is_null()) {
         persist::restore_entities(*this, restoring);
@@ -194,6 +219,7 @@ void World::frame(double dt, const InputState& input) {
     }
     start_new_entities();
     if (!restoring.is_null()) persist::restore_motion_and_state(*this, restoring, pending_restore_version_);
+    arrive();  // after a swap: players to the spawn point, "scene_changed" (the new level's scripts have started)
     // Messages queued since last frame (UI events): before anything runs, so scripts see them this frame.
     for (auto& q : std::exchange(queued_, {})) emit(q.emitter, q.name, q.data);
     // Gamepads plugged in or out (part 6e): game-wide messages {player, name}.
@@ -218,6 +244,17 @@ void World::frame(double dt, const InputState& input) {
 
     emit_events_as_messages();
     for (auto& s : systems_) s->late_update(*this, dt);
+    // The fade of a change of level, over everything the scripts drew (the game UI's pages still draw above it: a
+    // loading page shows on the black).
+    if (fade_alpha_ > 0.0f) {
+        UiCommand black;
+        black.kind = UiCommand::Kind::Rect;
+        black.anchor = UiAnchor::Center;
+        black.size = {100000.0f, kUiHeight * 2.0f};
+        black.color = {0.0f, 0.0f, 0.0f, fade_alpha_};
+        black.runs_while_paused = true;
+        ui_.push_back(black);
+    }
     events_.clear();
     flush_destroyed();
     time_ += dt;

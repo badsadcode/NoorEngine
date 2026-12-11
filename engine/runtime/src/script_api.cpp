@@ -439,7 +439,17 @@ std::variant<asset::Json, std::string> saves(World& w, const asset::Json& reques
             return std::string("save: the version is a whole number from 1 (the game's data version)");
         const asset::Json data = request.contains("data") ? request["data"] : asset::Json(nullptr);
         // The level's persisted entities go with it (part 7b): what's in the world now, scripts' on_save included.
-        const asset::Json world = persist::capture(w);
+        asset::Json world = persist::capture(w);
+        // And the other levels visited (part 8): as they were left, so a save made in level 3 remembers 1 and 2.
+        asset::Json levels = asset::Json::object();
+        for (const auto& [id, level] : w.level_memory())
+            if (id != w.scene().id.to_string()) levels[id] = level;
+        // A save only takes the game back to its level when there's a level to bring back: something persists, or levels
+        // are remembered. A game that saves only its own data (part 7a) stays in charge of where loading goes.
+        if (!levels.empty()) {
+            if (world.is_null()) world = {{"scene", w.scene().id.to_string()}, {"path", w.scene_path()}, {"entities", asset::Json::array()}};
+            world["levels"] = std::move(levels);
+        }
         if (auto s = saves::write(dir, slot, w.game_name(), v.get<int>(), data, world); !s) return s.error().message;
         return asset::Json(true);
     }
@@ -455,18 +465,72 @@ std::variant<asset::Json, std::string> saves(World& w, const asset::Json& reques
         // script didn't ask only to read the save ("restore": false: a save menu showing what's in a slot).
         info["restored"] = false;
         if (!loaded->world.is_null() && request.value("restore", true)) {
-            if (auto why = persist::restore_problem(w, loaded->world)) {
-                NOOR_LOG_WARN("Save", "'{}': the level isn't brought back: {}", slot, *why);
-                info["level_problem"] = *why;
+            asset::Json& world = loaded->world;
+            const int version = loaded->info.version;
+            // The other levels as the save had them (part 8): coming back to one finds it as it was in the save.
+            const auto take_levels = [&w, &world, version] {
+                w.level_memory().clear();
+                if (world.contains("levels") && world["levels"].is_object())
+                    for (auto& [id, level] : world["levels"].items()) {
+                        level["version"] = version;
+                        w.level_memory()[id] = std::move(level);
+                    }
+                world.erase("levels");
+            };
+            const std::string path = world.value("path", std::string());
+            const bool here = world.contains("scene") && world["scene"] == w.scene().id.to_string();
+            if (here) {
+                if (auto why = persist::restore_problem(w, world)) {
+                    NOOR_LOG_WARN("Save", "'{}': the level isn't brought back: {}", slot, *why);
+                    info["level_problem"] = *why;
+                } else {
+                    take_levels();
+                    w.restore(std::move(world), version);
+                    info["restored"] = true;
+                }
+            } else if (!path.empty()) {
+                // Saved in another level: go there first (the change's swap puts the saved level back).
+                take_levels();
+                World::SceneChange change;
+                change.path = path;
+                change.restore = std::move(world);
+                change.restore_version = version;
+                if (auto why = w.change_scene(std::move(change))) {
+                    NOOR_LOG_WARN("Save", "'{}': the level isn't brought back: {}", slot, *why);
+                    info["level_problem"] = *why;
+                } else {
+                    info["restored"] = true;
+                    info["scene"] = path;
+                }
             } else {
-                w.restore(std::move(loaded->world), loaded->info.version);
-                info["restored"] = true;
+                const auto why = persist::restore_problem(w, world).value_or("the save's level is of another scene");
+                NOOR_LOG_WARN("Save", "'{}': the level isn't brought back: {}", slot, why);
+                info["level_problem"] = why;
             }
         }
         return asset::Json{{"data", std::move(loaded->data)}, {"info", std::move(info)}};
     }
     if (op == "delete") return asset::Json(saves::remove(dir, slot));
     return std::format("saves: no op \"{}\" (save, load, list, delete, settings, save_settings)", op);
+}
+
+std::variant<asset::Json, std::string> levels(World& w, const asset::Json& request) {
+    if (!request.is_object() || !request.contains("op") || !request["op"].is_string()) return std::string("levels: a request needs an \"op\"");
+    const std::string op = request["op"];
+    if (op == "current") return asset::Json{{"path", w.scene_path()}, {"name", w.scene().name}, {"changing", w.changing_scene()}};
+    if (op == "change") {
+        World::SceneChange change;
+        const auto text = [&request](const char* key) {
+            return request.contains(key) && request[key].is_string() ? request[key].get<std::string>() : std::string();
+        };
+        change.path = text("path");
+        change.loading = text("loading");
+        change.spawn = text("spawn");
+        if (request.contains("fade") && request["fade"].is_number()) change.fade = request["fade"].get<double>();
+        if (auto why = w.change_scene(std::move(change))) return *why;
+        return asset::Json(true);
+    }
+    return std::format("levels: no op \"{}\" (change, current)", op);
 }
 
 std::variant<asset::Json, std::string> input(World& w, const asset::Json& request) {

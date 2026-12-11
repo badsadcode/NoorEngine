@@ -17,23 +17,27 @@ void WorldUi::detach() {
 void WorldUi::attach(runtime::World& world) {
     world_ = &world;
     world.set_ui_documents(this);
-    for (const auto& e : world.scene().entities) {
-        if (!e.has("ui_document")) continue;
-        const asset::Json& c = e.components.at("ui_document");
-        if (!c.is_object()) continue;
-        const std::string path = c.value("document", std::string());
-        if (path.empty()) {
-            NOOR_LOG_WARN("UI", "{}: its ui_document has no \"document\"", e.name);
-            continue;
-        }
-        auto d = open(path);
-        if (!d) {
-            NOOR_LOG_ERROR("UI", "{}: {}", e.name, d.error().describe());
-            continue;
-        }
-        world.own_ui_document(*d, e.id);
-        if (!c.value("visible", true)) set_visible(*d, false);
+    for (const auto& e : world.scene().entities) open_component(world, e);
+}
+
+void WorldUi::entity_started(runtime::World& world, const scene::Entity& entity) { open_component(world, entity); }
+
+void WorldUi::open_component(runtime::World& world, const scene::Entity& e) {
+    if (!e.has("ui_document") || !opened_.insert(e.id).second) return;
+    const asset::Json& c = e.components.at("ui_document");
+    if (!c.is_object()) return;
+    const std::string path = c.value("document", std::string());
+    if (path.empty()) {
+        NOOR_LOG_WARN("UI", "{}: its ui_document has no \"document\"", e.name);
+        return;
     }
+    auto d = open(path);
+    if (!d) {
+        NOOR_LOG_ERROR("UI", "{}: {}", e.name, d.error().describe());
+        return;
+    }
+    world.own_ui_document(*d, e.id);
+    if (!c.value("visible", true)) set_visible(*d, false);
 }
 
 void WorldUi::input(const Input& in) {

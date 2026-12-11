@@ -33,9 +33,11 @@ class World;
 namespace noor::runtime::persist {
 
 // Every persisted entity (and everything under each), in scene order, with its motion and script state:
-//   {"scene": "<scene id>", "spawned": n, "entities": [{"entity": {scene format}, "motion"?: {...}, "state"?: ...}]}
-// Null if nothing in the world persists.
-[[nodiscard]] asset::Json capture(World& w);
+//   {"scene": "<scene id>", "path": "Scenes/...", "spawned": n,
+//    "entities": [{"entity": {scene format}, "motion"?: {...}, "state"?: ...}]}
+// Null if nothing in the world persists. `leaving` (part 8: a change of level remembers the level left): kept entities
+// (the keep component) are left out, they travel; and an empty capture is still one (everything persisted is gone).
+[[nodiscard]] asset::Json capture(World& w, bool leaving = false);
 
 // Why a captured world can't be restored in `w` (another scene, a damaged capture), or nothing.
 [[nodiscard]] std::optional<std::string> restore_problem(const World& w, const asset::Json& captured);

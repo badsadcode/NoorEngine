@@ -11,12 +11,19 @@
 
 #include "noor/asset/json.h"
 #include "noor/foundation/error.h"
+#include "noor/foundation/guid.h"
 
 #include <cstdint>
 #include <optional>
 #include <string_view>
 
+namespace noor::scene {
+struct Entity;
+}
+
 namespace noor::runtime {
+
+class World;
 
 class UiDocuments {
 public:
@@ -46,6 +53,10 @@ public:
     virtual bool focus(std::uint32_t document, std::string_view element) = 0;
     // As if it were clicked (a menu driven by a test or a script): the click event follows next frame.
     virtual bool click(std::uint32_t document, std::string_view element) = 0;
+    // An entity started (a level's, a spawned prefab's: part 8): its ui_document component, if it has one, opens.
+    virtual void entity_started(World& /*world*/, const scene::Entity& /*entity*/) {}
+    // An entity is gone (its documents were closed): one made again with its id (a saved level) opens its page again.
+    virtual void entity_destroyed(const Guid& /*entity*/) {}
 };
 
 } // namespace noor::runtime

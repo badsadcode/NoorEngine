@@ -90,6 +90,8 @@ running. A hook that runs longer than 0.25 s is stopped (endless loops).
 | `noor.load(slot [, restore])` | The saved table and its details (`{slot, saved, version, game, from_backup, restored}`); `nil` if there's no such save, `nil` and why if it can't be read. The level's persisted entities come back next frame unless `restore` is `false` |
 | `noor.saves()`, `noor.delete_save(slot)` | Every save's details, newest first; deletes a save (and its backup) |
 | `noor.settings()`, `noor.save_settings(t)` | The player's settings table (`{}` at first), kept apart from saves |
+| `noor.change_scene(path [, {fade, loading, spawn}])` | Changes the level: `true`, or `false` and why. Kept entities stay, players go to `spawn` ([Levels](LEVELS.md)) |
+| `noor.scene()` | The level's path, and whether a change is on its way |
 | `noor.raycast(origin, direction, max_distance [, ignore])` | The first physics body hit: `{entity, point, normal, distance}`, or `nil` |
 | `noor.shape_cast(shape, from, to [, ignore])` | A shape swept from `from` to `to`: the first hit, as raycast (`distance` along the way). `shape` is a table like a collider: `{shape = "circle", radius = 0.3}`, box, sphere, capsule, rectangle |
 | `noor.overlap(shape, at [, ignore])` | A list of the entities whose bodies overlap `shape` placed at `at` |

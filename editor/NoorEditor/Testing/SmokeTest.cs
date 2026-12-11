@@ -1012,6 +1012,11 @@ internal static class SmokeTest
         doc.Undo();
         doc.Undo();
         check(!doc.Selected!.Components.ContainsKey("persist"), "persist: undo takes it away");
+        // Part 8: Add component > Kept between levels.
+        check(comps.SetComponent("keep", new JsonObject()) && doc.Selected!.Components["keep"] is JsonObject,
+              "keep: Add component > Kept between levels adds a keep component");
+        doc.Undo();
+        check(!doc.Selected!.Components.ContainsKey("keep"), "keep: undo takes it away");
     }
 
     // Gameplay foundations, part 6d: the UI tab builds a menu on a blank page (a panel, a title, two buttons, ids, text,

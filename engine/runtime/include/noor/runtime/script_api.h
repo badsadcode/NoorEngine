@@ -140,6 +140,12 @@ bool emitter_burst(World& w, const Guid& e, int count);
 // a load's also "restored", and "level_problem" when the level couldn't come back (a save of another scene).
 // A slot name that isn't allowed, a broken save without a backup, a disk that refuses: the reason.
 [[nodiscard]] std::variant<asset::Json, std::string> saves(World& w, const asset::Json& request);
+
+// ---- Levels (gameplay foundations, part 8; World::change_scene) ----
+//   {"op": "change", "path", "fade"?, "loading"?, "spawn"?}  -> true (the change happens over the next frames)
+//   {"op": "current"}                                      -> {"path", "name", "changing"}
+// No such scene, already changing: the reason.
+[[nodiscard]] std::variant<asset::Json, std::string> levels(World& w, const asset::Json& request);
 void capture_mouse(World& w, bool capture);
 [[nodiscard]] bool mouse_captured(World& w);
 

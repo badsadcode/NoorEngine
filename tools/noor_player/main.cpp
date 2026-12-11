@@ -367,6 +367,7 @@ int run(const Options& o) {
             noor::game::WorldOptions world_options;
             world_options.audio_device = o.audio;
             world_options.user_dir = o.user_dir.empty() ? noor::platform::user_data_dir(game->title) : std::filesystem::path(o.user_dir);
+            world_options.scene_path = game->scene;
             if (!game->csharp.empty()) {
                 // The game's C# scripts: start .NET (the runtime installed on this PC) with them.
                 if (auto host = noor::scripting::start_dotnet(game->csharp.parent_path(), game->csharp))
@@ -436,6 +437,11 @@ int run(const Options& o) {
                     double cpu = 0;  // 9A part 1: the game, the view and recording together (what a frame costs the CPU, vsync aside)
                 };
                 double first_frame_at = -1;  // 9A part 1: seconds from the process starting to its first frame drawn
+                // Changing levels (part 8): the frame a swap happened in, whole (the swap, the new level's first draw and
+                // its uploads), the slowest of them; and the last swap's own cost.
+                int changes_seen = 0;
+                double worst_change_frame_ms = 0;
+                bool frame_had_change = false;
                 std::vector<Timing> timings;
                 Json environment_trace = Json::array();
                 double frame_start = noor::platform::time_seconds();
@@ -563,6 +569,8 @@ int run(const Options& o) {
                         }
                     }
                     (*world)->frame(dt, game_in);
+                    frame_had_change = (*world)->level_stats().changes != changes_seen;
+                    changes_seen = (*world)->level_stats().changes;
                     if (o.stall_ms > 0)  // spin, not sleep: a sleep's length is up to the OS's timer
                         while ((noor::platform::time_seconds() - t_game) * 1000.0 < o.stall_ms) {}
                     const double t_game_done = noor::platform::time_seconds();
@@ -637,6 +645,7 @@ int run(const Options& o) {
                             else if (name == "Game UI") timings.back().ui = pass.ms;
                         }
                         timings.back().cpu = timings.back().game + timings.back().view + std::max(0.0, timings.back().record);
+                        if (frame_had_change) worst_change_frame_ms = std::max(worst_change_frame_ms, timings.back().wall);
                         frame_start = t_end;
                     }
                     if (auto cap = (*renderer)->take_capture(); cap && cap->has_value()) last_capture = std::move(**cap);
@@ -678,6 +687,10 @@ int run(const Options& o) {
                         entities[s.entities[i].name] = {p.x, p.y, p.z};
                     }
                     report["entities"] = std::move(entities);
+                    report["world"] = {{"entities", s.entities.size()}, {"listeners", (*world)->listener_count()}};
+                    report["levels"] = {{"scene", (*world)->scene_path()}, {"changes", (*world)->level_stats().changes},
+                                        {"last_swap_ms", (*world)->level_stats().last_swap_ms},
+                                        {"worst_change_frame_ms", worst_change_frame_ms}};
                     // Water's drawn surface against gameplay's (8D part 2): the last frame's depth at a grid of pixels,
                     // turned back into world points, each beside water_height at its (x, z) (the same game time).
                     if (o.water_probes > 0 && last_capture) {

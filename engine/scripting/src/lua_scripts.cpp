@@ -91,6 +91,19 @@ struct LuaScriptSystem::Impl {
     }
 
     static Impl* of(lua_State* L) { return static_cast<Impl*>(lua_callbacks(L)->userdata); }
+    // Time an engine call spends waiting for the disk (a save waits until the disk has it) isn't the script's: the
+    // endless-loop watchdog's deadline moves on by as much. (Part 8: a save on a slow disk took 370 ms, and the
+    // watchdog stopped the script that saved.)
+    struct EngineWait {
+        lua_State* L;
+        double start;
+        explicit EngineWait(lua_State* l) : L(l), start(lua_clock()) {}
+        ~EngineWait() {
+            if (auto* d = of(L); d->deadline > 0.0) d->deadline += lua_clock() - start;
+        }
+        EngineWait(const EngineWait&) = delete;
+        EngineWait& operator=(const EngineWait&) = delete;
+    };
     static physics::PhysicsSystem* physics_of(lua_State* L) { return world_of(L).system<physics::PhysicsSystem>(); }
     static audio::AudioSystem* audio_of(lua_State* L) { return world_of(L).system<audio::AudioSystem>(); }
     static runtime::World& world_of(lua_State* L) {
@@ -303,7 +316,11 @@ struct LuaScriptSystem::Impl {
         return slot;
     }
     static int saves_request(lua_State* L, const Json& request, bool fail_value_is_false) {
-        auto r = api::saves(world_of(L), request);
+        std::variant<Json, std::string> r;
+        {
+            EngineWait wait(L);
+            r = api::saves(world_of(L), request);
+        }
         if (auto* why = std::get_if<std::string>(&r)) {
             if (fail_value_is_false) lua_pushboolean(L, 0);
             else lua_pushnil(L);
@@ -1072,7 +1089,12 @@ struct LuaScriptSystem::Impl {
             // The level's persisted entities come back next frame (part 7b) unless restore is false.
             {"load", [](lua_State* L) {
                  const bool restore = lua_isnoneornil(L, 2) || lua_toboolean(L, 2) != 0;
-                 auto r = api::saves(world_of(L), Json{{"op", "load"}, {"slot", check_slot(L, 1)}, {"restore", restore}});
+                 const Json request{{"op", "load"}, {"slot", check_slot(L, 1)}, {"restore", restore}};
+                 std::variant<Json, std::string> r;
+                 {
+                     EngineWait wait(L);
+                     r = api::saves(world_of(L), request);
+                 }
                  if (auto* why = std::get_if<std::string>(&r)) {
                      lua_pushnil(L);
                      lua_pushlstring(L, why->data(), why->size());
@@ -1085,6 +1107,33 @@ struct LuaScriptSystem::Impl {
                  }
                  push_json(L, j["data"]);
                  push_json(L, j["info"]);
+                 return 2;
+             }},
+            // ---- Levels (part 8) ----
+            // noor.change_scene(path [, {fade = seconds, loading = "UI/loading.noorui", spawn = "Cave door"}])
+            //   -> true (it happens over the next frames), or false and why
+            {"change_scene", [](lua_State* L) {
+                 Json r{{"op", "change"}, {"path", luaL_checkstring(L, 1)}};
+                 if (lua_istable(L, 2)) {
+                     const Json o = to_json(L, 2);
+                     for (const char* k : {"fade", "loading", "spawn"})
+                         if (o.contains(k)) r[k] = o[k];
+                 }
+                 auto result = api::levels(world_of(L), r);
+                 if (auto* why = std::get_if<std::string>(&result)) {
+                     lua_pushboolean(L, 0);
+                     lua_pushlstring(L, why->data(), why->size());
+                     return 2;
+                 }
+                 lua_pushboolean(L, 1);
+                 return 1;
+             }},
+            // noor.scene() -> the level's path ("Scenes/Cave.noorscene"), and whether it's changing
+            {"scene", [](lua_State* L) {
+                 const auto r = std::get<Json>(api::levels(world_of(L), Json{{"op", "current"}}));
+                 const auto path = r["path"].get<std::string>();
+                 lua_pushlstring(L, path.data(), path.size());
+                 lua_pushboolean(L, r["changing"].get<bool>());
                  return 2;
              }},
             // noor.saves() -> {info...}, newest first

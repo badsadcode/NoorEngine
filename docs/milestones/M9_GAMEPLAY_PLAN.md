@@ -357,6 +357,36 @@ order isn't reordered; characters' jump state starts again.
 Saved games and settings that survive crashes and power cuts and older versions of the game (7a), and levels that come
 back as they were saved (7b), from Lua and C#, in the editor's Play and built games. Next: part 8, levels.
 
+## Part 8a result (2026-12-11)
+Done. **Changing levels** inside the running World (its systems stay: scripts, physics, sound, UI): `noor.change_scene(path,
+{fade, loading, spawn})`, C#'s `Noor.ChangeScene`; a fade to black on real time (it runs while paused), a frame of a
+loading page, the swap at the start of a frame, the fade back; `scene_changed` / `scene_change_failed` messages;
+`noor.scene()` / `Noor.Scene`. **Kept entities** (`keep`, Inspector ▸ Kept between levels) stay with their scripts'
+state; a level's own copy of a kept entity (same name) gives way to the one brought; kept `player`s go to the spawn
+point. **Levels remember** what persisted in them when left (`World::level_memory`), and **saves** carry every level
+visited: loaded elsewhere, a save goes back to its level first (`info.scene`), when it has a level to bring back
+(something persists, or levels are remembered: a save of the game's data alone leaves the game where it is). Scene ids for UI pages' events come
+from the session (a kept page keeps its listeners); a level's (or a spawned prefab's) `ui_document` opens as it starts;
+spawn ids skip ones in use. rt API v21 (`levels_op`). The player's report has the level numbers. [Levels](../scripting/LEVELS.md).
+
+Proved: a change keeps what's kept and ends the rest, the player brought wins, spawn points, the message after the new
+level started, the fade's frames (even paused), levels remembering when left and found again, a save made in one level
+loaded from another, mistakes (no such scene, a scene that won't load, a change during a change) leaving the game where
+it was, 100 changes leaving the same entities, listeners and memory of levels, spawn ids never repeating (unit,
+`test_levels.cpp`); three levels walked through and back in Lua in the project and C# in a built game, the same line in
+both (a fade and a loading page, a level's own page open, the coin remembered, one player at the spawn point, a save
+made in level 3 loaded in level 2 going back there with the player where they saved), 20 and 120 changes with the same
+entities and listeners and memory (and by hand: 120, 420 and 820 changes, 446.9, 445.8 and 446.6 MB), the frame of a
+change measured: the swap about 0.3 ms, the frame with it 50 to 100 ms (`player.levels`); the Inspector's keep (smoke
+test).
+
+Found and fixed on the way: something destroyed in the same frame as a save (or a change of level) was saved as still
+there; a save on a slow disk (370 ms on this machine's E: drive) tripped Lua's endless-loop watchdog, which now doesn't
+count time spent waiting for the disk.
+
+Exceptions: the swap's frame does all the loading (no background loading: 9A's streaming); additive rooms are 8b; in
+the editor's Play, another level's CSG is as it was last cooked.
+
 ## Highest risks (settle early)
 
 1. **UI: our own or a library.** A retained UI with layout, focus, gamepad navigation, text input and themes is a big
