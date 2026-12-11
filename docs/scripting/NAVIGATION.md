@@ -108,9 +108,15 @@ one a character controller too.
 2. That's it: the navmesh is made from everything **static and solid** in the level: colliders on entities that don't
    move (no rigidbody, or a static one), terrain, scattered rocks and trunks. Dynamic bodies, characters and triggers
    aren't part of it.
-3. **Cook it ahead** so the level starts at once: `noor_cli bake-nav <project>` (every level with a navmesh) or
-   `noor_cli bake-nav <project> Scenes/Cave.noorscene`; `noor_cli build` does it for the game. A level whose cooked
-   navmesh no longer matches (you moved a wall) is baked when it starts, with a warning saying how long it took.
+3. **Bake it** so the level starts at once. In the editor: select the entity, and press **Bake** on the Inspector's
+   Navmesh card. It bakes the scene as it is now, saved or not, and writes it where games read it. Tick **Show
+   navmesh** to see it in the viewport: see-through cyan where agents can walk (each polygon a slightly different
+   shade), jumps and ladders as yellow lines. Walls hide it, as they hide the floor. From a terminal:
+   `noor_cli bake-nav <project>` (every level with a navmesh) or `noor_cli bake-nav <project> Scenes/Cave.noorscene`;
+   `noor_cli build` does it for the game.
+4. A level whose baked navmesh no longer matches (you moved a wall) is baked again when it starts, with a warning
+   saying how long it took. The editor doesn't notice that by itself yet: after moving walls or floors, press Bake
+   again (the viewport shows the navmesh as last baked).
 
 ## Settings
 
@@ -141,7 +147,8 @@ measured yet). Cooked, a level starts without baking at all. Grid paths: corner 
 
 ## Not yet
 
-Grid paths that know where characters stand, or agents that walk grids by themselves (a script walks the points); seeing
-the navmesh in the editor and a Bake button (9d); rooms added while playing (part 8b) aren't in the navmesh until it's
+Grid paths that know where characters stand, or agents that walk grids by themselves (a script walks the points); the
+editor telling you the navmesh is out of date, and baking in the background (a big level holds the editor for as long
+as baking takes: about half a second for Hillside); rooms added while playing (part 8b) aren't in the navmesh until it's
 baked with them; one agent size per level; agents moved by physics (a character controller walking a path: for now, a
 script can follow `noor.nav.path`'s points); agents asking others to make way. How it's built: [ADR-042](../decisions/ADR-042-navigation.md).

@@ -197,6 +197,15 @@ struct RenderSnapshot {
         bool joint = false;
     };
     std::vector<Bone> bones;
+    // The level's navmesh as last cooked (gameplay foundations part 9d), when the Inspector's "Show navmesh" is on:
+    // its triangles (three positions each, world space) with each one's polygon (neighbours are told apart by shade),
+    // and its links (jumps, ladders).
+    struct NavView {
+        std::vector<math::Vec3> positions;
+        std::vector<std::uint32_t> polygon;  // one per triangle
+        std::vector<std::pair<math::Vec3, math::Vec3>> links;
+    };
+    std::shared_ptr<const NavView> navmesh;
 };
 
 // Shared between a document and any viewports showing it; outlives either side.
@@ -252,6 +261,9 @@ public:
     void end_timeline_preview();  // what a timeline preview moved, back as it was
     // Gameplay foundations, part 6d: the UI tab's pages (document_ui.cpp).
     [[nodiscard]] Result<asset::Json> ui(const asset::Json& command);
+    // The level's navmesh (gameplay foundations part 9d, document_navigation.cpp): {"op": "info"}, {"op": "show",
+    // "on"}, {"op": "bake"} (the open scene as it is now, written cooked: what noor_cli bake-nav does).
+    [[nodiscard]] Result<asset::Json> navigation(const asset::Json& command);
     [[nodiscard]] asset::Json scenes() const;
 
     [[nodiscard]] Status open_scene(std::string_view relative);
@@ -435,6 +447,15 @@ private:
     std::uint64_t preview_restart_ = 0;
     bool preview_paused_ = false;
     std::uint32_t water_debug_ = 0;  // the Water panel's debug view (8D part 7), published in every snapshot
+    // The navmesh shown in the viewport (part 9d): on or off, and what was read from the cooked file, for which scene.
+    bool show_nav_ = false;
+    std::shared_ptr<const RenderSnapshot::NavView> nav_view_;
+    std::optional<Guid> nav_view_scene_;
+    struct NavStats {
+        bool cooked = false;
+        std::size_t tiles = 0, polygons = 0, triangles = 0, links = 0;
+    } nav_stats_;
+    void load_nav_view();  // reads the scene's cooked navmesh again (none: nothing shown)
     const void* script_host_ = nullptr;      // noor_rt_host*
     mutable std::recursive_mutex play_mutex_;  // world_ (see play())
     bool audio_device_ = true;

@@ -1402,6 +1402,8 @@ void Document::publish(const scene::Scene& expanded, const std::unordered_set<Gu
     snap->preview_paused = preview_paused_;
     snap->water_debug = water_debug_;
     if (!world_) snap->bones = anim_bones_;
+    if (show_nav_ && scene_ && nav_view_scene_ != scene_->id) load_nav_view();  // another scene opened
+    if (show_nav_) snap->navmesh = nav_view_;
     // CSG models: built from their brush children in order (ADR-016), cached per model.
     csg_last_.clear();
     for (std::size_t i = 0; i < entities.size(); ++i) {

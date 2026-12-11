@@ -108,8 +108,9 @@ public:
     [[nodiscard]] std::optional<math::Vec3> closest(math::Vec3 point, float reach = 2.0f) const;
     [[nodiscard]] std::size_t tile_count() const;
     [[nodiscard]] std::size_t polygon_count() const;
-    // The walkable surface as triangles (the polygons' detail meshes), for drawing it (the editor).
-    [[nodiscard]] Geometry triangles() const;
+    // The walkable surface as triangles (the polygons' detail meshes), and its links (ids in the order they're stored),
+    // for drawing it (the editor). `polygon`: each triangle's polygon, numbered across the navmesh.
+    [[nodiscard]] Geometry triangles(std::vector<std::uint32_t>* polygon = nullptr) const;
 
 private:
     friend class Crowd;

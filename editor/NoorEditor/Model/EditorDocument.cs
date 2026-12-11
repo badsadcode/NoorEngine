@@ -412,6 +412,19 @@ public sealed class EditorDocument : IDisposable
         return JsonNode.Parse(json) as JsonObject;
     }
 
+    /// <summary>The open scene's navmesh (part 9d): {"op": "info"}, {"op": "show", "on"}, {"op": "bake"}. The result,
+    /// or null (logged, so a failed bake says why in the Console).</summary>
+    public JsonObject? Navigation(JsonObject command)
+    {
+        var json = Native.Navigation(Handle, command.ToJsonString());
+        if (json == null)
+        {
+            EngineLog.Error("Navigation", Native.LastError());
+            return null;
+        }
+        return JsonNode.Parse(json) as JsonObject;
+    }
+
     /// <summary>The scene's CSG models as the engine built them (noor_doc_csg).</summary>
     public JsonArray CsgInfo() => JsonNode.Parse(Native.Csg(Handle)) as JsonArray ?? [];
 

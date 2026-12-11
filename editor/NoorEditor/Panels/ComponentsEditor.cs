@@ -647,6 +647,7 @@ public sealed class ComponentsEditor : StackPanel
             if (type == "scatter") body.Children.Add(ScatterEditor(obj));
             if (type == "terrain") body.Children.Add(LayersEditor(obj));
             if (type == "brush") body.Children.Add(FacesEditor(obj));
+            if (type == "navmesh") body.Children.Add(NavmeshEditor());
             var addField = new Button { Content = "+ Field", Classes = { "tool" }, HorizontalAlignment = HorizontalAlignment.Left };
             addField.Click += async (_, _) => await AddField(type);
             body.Children.Add(addField);
@@ -1003,6 +1004,35 @@ public sealed class ComponentsEditor : StackPanel
         };
         buttons.Children.Add(time);
         return new StackPanel { Spacing = 4, Children = { grid, buttons } };
+    }
+
+    // The level's navmesh (gameplay foundations part 9d): what was last baked, Bake, and Show in the viewport.
+    private Control NavmeshEditor()
+    {
+        // The level's navmesh (gameplay foundations part 9d): what was last baked, Bake, and Show in the viewport.
+        var info = _doc.Navigation(new JsonObject { ["op"] = "info" });
+        var status = new TextBlock { FontSize = 11, TextWrapping = TextWrapping.Wrap, Classes = { "muted" } };
+        void Describe(JsonObject? i, string? baked = null) => status.Text = i == null ? "The navmesh can't be read (the Console says why)."
+            : i["cooked"]?.GetValue<bool>() != true ? "Not baked yet: Bake makes it (games bake it as the level starts otherwise, which takes a moment)."
+            : $"{i["tiles"]} tile(s) · {i["polygons"]?.GetValue<long>():N0} polygons · {i["links"]} link(s){baked}\n" +
+              "Bake again after moving walls or floors: games check and bake a stale one as the level starts.";
+        Describe(info);
+        var bake = new Button { Content = "Bake", Classes = { "tool" }, IsEnabled = !_doc.Playing, Margin = new Thickness(0, 0, 6, 0) };
+        ToolTip.SetTip(bake, "Bakes the navmesh from the scene as it is now (saved or not) and writes it where games read it (as noor_cli bake-nav does)");
+        bake.Click += (_, _) =>
+        {
+            var r = _doc.Navigation(new JsonObject { ["op"] = "bake" });
+            if (r == null) return;
+            Describe(r, $" · baked from {r["from_triangles"]?.GetValue<long>():N0} triangles in {r["baked_ms"]?.GetValue<double>():0} ms");
+            Interop.EngineLog.Info("Navigation", (status.Text ?? "").Split('\n')[0]);
+        };
+        var show = new CheckBox { Content = "Show navmesh", IsChecked = info?["shown"]?.GetValue<bool>() == true, FontSize = 12 };
+        ToolTip.SetTip(show, "Draws the baked navmesh in the viewport: where agents can walk, a shade per polygon, jumps and ladders as yellow lines");
+        show.IsCheckedChanged += (_, _) => Describe(_doc.Navigation(new JsonObject { ["op"] = "show", ["on"] = show.IsChecked == true }));
+        var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 4, 0, 0) };
+        row.Children.Add(bake);
+        row.Children.Add(show);
+        return new StackPanel { Children = { status, row } };
     }
 
     private Control AddComponentButton()

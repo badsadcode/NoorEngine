@@ -20,6 +20,7 @@
 #include <filesystem>
 #include <algorithm>
 #include <cstdlib>
+#include <optional>
 #include <thread>
 #include <string>
 
@@ -754,4 +755,65 @@ TEST_CASE("document api: scattered trees are removed and planted by hand, and th
     noor_doc_close(doc);
     std::error_code ec;
     stdfs::remove_all(dir, ec);
+}
+
+TEST_CASE("document api: the navmesh is baked from the Inspector and shown (part 9d)") {
+    TempDoc t;
+    REQUIRE(noor_doc_new_scene(t.doc, "Scenes/Nav.noorscene", "Nav") == 1);
+    const auto nav = [&](const Json& cmd) -> std::optional<Json> {
+        const char* r = noor_doc_navigation(t.doc, cmd.dump().c_str());
+        if (!r) return std::nullopt;
+        return Json::parse(r);
+    };
+    // No navmesh component yet: nothing to bake, and the reason says what to add.
+    auto info = nav({{"op", "info"}});
+    REQUIRE(info);
+    CHECK((*info)["uses"] == false);
+    CHECK_FALSE(nav({{"op", "bake"}}));
+    CHECK(std::string(noor_last_error()).find("navmesh component") != std::string::npos);
+
+    // A floor, a wall across it, a jump link, and a navmesh component.
+    REQUIRE(t.exec({{"op", "create"}, {"name", "Floor"}, {"transform", {{"position", {0, -0.1, 0}}}},
+                    {"components", {{"collider", {{"shape", "box"}, {"size", {20, 0.2, 20}}}}}}}));
+    REQUIRE(t.exec({{"op", "create"}, {"name", "Wall"}, {"transform", {{"position", {0, 1, -2}}}},
+                    {"components", {{"collider", {{"shape", "box"}, {"size", {1, 2, 16}}}}}}}));
+    REQUIRE(t.exec({{"op", "create"}, {"name", "Jump"}, {"transform", {{"position", {-3, 0, 4}}}},
+                    {"components", {{"nav_link", {{"end", {6, 0, 0}}, {"kind", "jump"}}}}}}));
+    REQUIRE(t.exec({{"op", "create"}, {"name", "Navmesh"}, {"components", {{"navmesh", Json::object()}}}}));
+    info = nav({{"op", "info"}});
+    CHECK((*info)["uses"] == true);
+    CHECK((*info)["cooked"] == false);
+
+    // Bake: written where games read it, and read back for showing.
+    const auto baked = nav({{"op", "bake"}});
+    REQUIRE(baked);
+    CHECK((*baked)["cooked"] == true);
+    CHECK((*baked)["tiles"].get<int>() >= 1);
+    CHECK((*baked)["polygons"].get<int>() > 1);
+    CHECK((*baked)["triangles"].get<int>() >= (*baked)["polygons"].get<int>());
+    CHECK((*baked)["links"] == 1);
+    CHECK((*baked)["from_triangles"].get<int>() >= 24);  // two boxes, 12 triangles each
+    // The scene's id is in its file (saved below); the cooked file is named after it.
+    REQUIRE(noor_doc_save_scene(t.doc) == 1);
+    const auto file = noor::fs::read_file(t.dir / "Scenes" / "Nav.noorscene");
+    REQUIRE(file);
+    const auto scene_id = Json::parse(*file)["id"].get<std::string>();
+    CHECK(stdfs::exists(t.dir / ".noor" / "cooked" / "nav" / (scene_id + ".noornav")));
+
+    // Shown and hidden; a document opened later reads the same cooked navmesh.
+    CHECK((*nav({{"op", "show"}, {"on", true}}))["shown"] == true);
+    CHECK((*nav({{"op", "show"}, {"on", false}}))["shown"] == false);
+    noor_doc* again = noor_doc_open_project(t.dir.string().c_str());
+    REQUIRE(again != nullptr);
+    REQUIRE(noor_doc_open_scene(again, "Scenes/Nav.noorscene") == 1);
+    const auto reread = Json::parse(noor_doc_navigation(again, R"({"op": "info"})"));
+    CHECK(reread["cooked"] == true);
+    CHECK(reread["polygons"] == (*baked)["polygons"]);
+    noor_doc_close(again);
+
+    // Not while playing.
+    REQUIRE(noor_doc_play(t.doc) == 1);
+    CHECK_FALSE(nav({{"op", "bake"}}));
+    noor_doc_stop(t.doc);
+    CHECK_FALSE(nav({{"op", "spin"}}));
 }

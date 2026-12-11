@@ -38,7 +38,7 @@ extern "C" {
  * 8: audio (ADR-011) in play mode; noor_doc_set_audio_device; noor_rt_api v2 (sound).
  * 9: noor_viewport_set_play (play mode ticked on the viewport's render thread, in step with the
  *    screen); "mouse_capture" viewport events. */
-#define NOOR_EDITOR_API_VERSION 33u
+#define NOOR_EDITOR_API_VERSION 34u
 
 NOOR_API uint32_t noor_editor_api_version(void);
 
@@ -232,6 +232,15 @@ NOOR_API const char* noor_doc_timeline(noor_doc* doc, const char* command);
    Edits (noor/ui/page_source.h): set_attribute, set_text, set_style, insert (a palette widget or markup), remove, move;
    each changes only its part of the page's text and is written at once, with an undo per page. NULL on error. */
 NOOR_API const char* noor_doc_ui(noor_doc* doc, const char* command);
+/* v34: the open scene's navmesh (gameplay foundations, part 9d). Commands:
+     {"op": "info"}            -> {"uses" (an entity has a navmesh component), "cooked" (baked and readable), "tiles",
+                                   "polygons", "triangles", "links", "shown"}
+     {"op": "show", "on"}      -> info; the viewport draws the cooked navmesh (see-through, a shade per polygon, links
+                                   as lines) while on
+     {"op": "bake"}            -> info and "baked_ms", "from_triangles": the scene as it is now (unsaved edits and
+                                   sculpting too) baked and written where games read it (<project>/.noor/cooked/nav/)
+   Not while playing. NULL on error (noor_last_error). */
+NOOR_API const char* noor_doc_navigation(noor_doc* doc, const char* command);
 /* v33: the viewport shows a page over the scene while editing: {"root": the project's folder, "page": "UI/x.noorui",
    "selected": [path]?} (page "" or NULL: none). It reloads when the file changes; a click on the page reports
    {"type": "ui_pick", "path": [...]} (instead of picking an entity) and the selected element is outlined. Not while

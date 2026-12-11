@@ -273,6 +273,7 @@ internal static class SmokeTest
         await SpriteChecks(window, Check, Shot);
         await AnimationPanelChecks(window, Check, Shot);
         await BrushChecks(window, Check, Shot);
+        await NavmeshChecks(window, Check, Shot);
         await FaceChecks(window, Check, Shot);
         await TerrainChecks(window, Check, Shot);
         await SculptChecks(window, Check, Shot);
@@ -1675,6 +1676,54 @@ internal static class SmokeTest
         doc.Execute(new JsonObject { ["op"] = "remove", ["entity"] = model });
         check(doc.CsgInfo().Count == 0, "brushes: deleting the model removes it");
         await Task.Delay(300);
+    }
+
+    // Gameplay foundations, part 9d: a floor, a wall and a navmesh component; the Navmesh card's Bake button bakes it
+    // (written where games read it), Show navmesh draws it in the viewport (one more see-through draw), and it goes away
+    // again with the checkbox.
+    private static async Task NavmeshChecks(MainWindow window, Action<bool, string> check, Action<Window, string> shot)
+    {
+        var doc = window.Doc;
+        long SeeThrough() => VulkanViewport.Active?.RenderStats() is { } text && JsonNode.Parse(text)?["transparent_draws"] is JsonValue v && v.TryGetValue<long>(out var n) ? n : -1;
+        var floor = doc.Create("Nav floor", new JsonObject
+        {
+            ["primitive"] = new JsonObject { ["shape"] = "box", ["size"] = new JsonArray(12.0, 0.2, 12.0), ["color"] = "#3A3550" },
+            ["collider"] = new JsonObject { ["shape"] = "box", ["size"] = new JsonArray(12.0, 0.2, 12.0) },
+        }, new Vec3(40, -0.1, 0));
+        var wall = doc.Create("Nav wall", new JsonObject
+        {
+            ["primitive"] = new JsonObject { ["shape"] = "box", ["size"] = new JsonArray(1.0, 2.0, 8.0), ["color"] = "#7C4DFF" },
+            ["collider"] = new JsonObject { ["shape"] = "box", ["size"] = new JsonArray(1.0, 2.0, 8.0) },
+        }, new Vec3(40, 1, -1));
+        var navmesh = doc.Create("Navmesh", new JsonObject { ["navmesh"] = new JsonObject() }, new Vec3(40, 0, 0));
+        if (floor == null || wall == null || navmesh == null)
+        {
+            check(false, "navmesh: a floor, a wall and a navmesh component");
+            return;
+        }
+        doc.Select(navmesh);
+        await Task.Delay(300);
+        var bake = window.Inspector!.GetVisualDescendants().OfType<Button>().FirstOrDefault(b => b.Content as string == "Bake");
+        var show = window.Inspector!.GetVisualDescendants().OfType<CheckBox>().FirstOrDefault(c => c.Content as string == "Show navmesh");
+        check(bake != null && show != null, "navmesh: the Navmesh card has Bake and Show navmesh");
+        if (bake == null || show == null) return;
+        bake.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+        var info = doc.Navigation(new JsonObject { ["op"] = "info" });
+        check(info?["cooked"]?.GetValue<bool>() == true && info["polygons"]?.GetValue<long>() > 1,
+              $"navmesh: Bake bakes it ({info?["tiles"]} tile(s), {info?["polygons"]} polygons)");
+        window.ViewportView?.Viewport.Frame(doc.Subtree(floor));
+        await Task.Delay(600);
+        var hidden = SeeThrough();
+        show.IsChecked = true;
+        await Task.Delay(800);
+        var shown = SeeThrough();
+        check(shown == hidden + 1, $"navmesh: Show navmesh draws it in the viewport (see-through draws {hidden} -> {shown})");
+        shot(window, "editor_24b_navmesh.png");
+        show.IsChecked = false;
+        await Task.Delay(500);
+        check(SeeThrough() == hidden, "navmesh: unticked, it's gone");
+        foreach (var id in new[] { navmesh, wall, floor }) doc.Execute(new JsonObject { ["op"] = "remove", ["entity"] = id });
+        await Task.Delay(200);
     }
 
     // Milestone 6, part 5: Create ▸ Terrain draws a tile of generated hills; a new seed reshapes it.

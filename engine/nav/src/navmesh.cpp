@@ -437,12 +437,23 @@ std::size_t NavMesh::polygon_count() const {
     return n;
 }
 
-Geometry NavMesh::triangles() const {
+Geometry NavMesh::triangles(std::vector<std::uint32_t>* polygon) const {
     const dtNavMesh* m = impl_->mesh;
     Geometry g;
+    std::uint32_t polygons = 0;
     for (int i = 0; i < m->getMaxTiles(); ++i) {
         const dtMeshTile* tile = m->getTile(i);
         if (!tile || !tile->header) continue;
+        for (int c = 0; c < tile->header->offMeshConCount; ++c) {
+            const dtOffMeshConnection& con = tile->offMeshCons[c];
+            Link l;
+            l.start = {con.pos[0], con.pos[1], con.pos[2]};
+            l.end = {con.pos[3], con.pos[4], con.pos[5]};
+            l.radius = con.rad;
+            l.both_ways = (con.flags & DT_OFFMESH_CON_BIDIR) != 0;
+            l.id = static_cast<std::uint32_t>(g.links.size());
+            g.links.push_back(l);
+        }
         for (int p = 0; p < tile->header->polyCount; ++p) {
             const dtPoly& poly = tile->polys[p];
             if (poly.getType() == DT_POLYTYPE_OFFMESH_CONNECTION) continue;
@@ -455,7 +466,9 @@ Geometry NavMesh::triangles() const {
                     g.indices.push_back(static_cast<std::uint32_t>(g.positions.size()));
                     g.positions.push_back({v[0], v[1], v[2]});
                 }
+                if (polygon) polygon->push_back(polygons);
             }
+            ++polygons;
         }
     }
     return g;

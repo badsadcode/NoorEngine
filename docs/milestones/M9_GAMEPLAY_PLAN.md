@@ -35,7 +35,7 @@ that use all of it; every existing golden and yardstick unchanged.
 | 6b ✅ | **Gamepads and rebinding**: SDL gamepads in the input map (buttons, sticks, triggers, dead zones), several players, hot-plugging, rebinding at run time from a settings menu (saved) | A simulated gamepad drives the platformer and the menus; a pad unplugged and back; rebinding survives a restart |
 | 7 ✅ | **Saving and loading**: `noor.save(slot, table)` / `noor.load(slot)` (versioned JSON in the user's save folder, written atomically, a backup kept); a `persist` component that saves chosen entities' state (transform, chosen fields) and restores it; settings saved apart from games | A save from one version loads in the next (a migration test); a crash while saving loses nothing (the atomic write, simulated); a level restored to the bit |
 | 8 ✅ | **Levels**: `noor.change_scene(path)` with a fade and a loading screen, additive scenes (load a room into the level), entities that survive a change (`"keep": true`, Godot's autoload), spawn points | Three levels walked through and back with the game's state intact; no leaks across 100 changes; the first frame after a change measured |
-| 9 | **Navigation and agents**: navmeshes baked from colliders and terrain (Recast/Detour, zlib licence), a `nav_agent` component (path following, simple avoidance, off-mesh links for jumps and ladders), grid paths for tilemaps (2D, isometric); the navmesh drawn in the editor, baked by a button and by `noor_cli` | Agents reach their goals round obstacles in 3D and on a tilemap; paths against hand-made answers; a crowd of 100 agents measured; built game identical |
+| 9 ✅ | **Navigation and agents**: navmeshes baked from colliders and terrain (Recast/Detour, zlib licence), a `nav_agent` component (path following, simple avoidance, off-mesh links for jumps and ladders), grid paths for tilemaps (2D, isometric); the navmesh drawn in the editor, baked by a button and by `noor_cli` | Agents reach their goals round obstacles in 3D and on a tilemap; paths against hand-made answers; a crowd of 100 agents measured; built game identical |
 | 10 | **Samples, templates and review**: NoorPlatformer grows a respawn, a pause menu, a second level and a saved best time; NoorIsometric grows enemies that find their way to Coth and a door to a second room; a 3D sample (Alden on Hillside, or NoorFPS-lite) gets a menu, saving and a companion who follows by navmesh; templates **First-Person** and **Third-Person** (spec 24.1), made of these | The gate |
 
 Why this order: spawning, time and messages (1–3) are what every later part is built from; tweens and timelines (4–5)
@@ -482,6 +482,25 @@ own Dijkstra caught before the engine was asked.
 Exceptions: paths go through cells where characters stand (they aren't part of the map: games mark taken cells
 themselves); no agent component for grids (a script walks the points, as the Keep's director does); the milestone's
 "agents reach their goals on a tilemap" is met by that script, not by a `nav_agent`.
+
+## Part 9d result (2026-12-11)
+Done. **The navmesh in the editor**: the Inspector's Navmesh card bakes it (**Bake**: the scene as it is now, saved or
+not, written where games read it; the same as `noor_cli bake-nav`) and shows it (**Show navmesh**: see-through cyan in
+the viewport, a shade per polygon, hidden by walls like the floor; jumps and ladders as yellow lines), and says what was
+baked. Editor API v34, `noor_doc_navigation`.
+
+Proved: baking refused with no navmesh component (the reason says what to add) and while playing; a floor, a wall and a
+jump link baked, the cooked file written under the scene's id, shown and hidden, and read back the same by a project
+opened again (API, `test_document_api.cpp`); in the real editor, the card's Bake button pressed, the navmesh drawn (one
+more see-through draw) and taken away again, with a screenshot (`editor.smoke`).
+
+Exceptions: the editor doesn't tell when the baked navmesh is out of date (games do, and bake again as the level
+starts); baking holds the editor while it runs (about half a second for Hillside).
+
+## Part 9: done
+Navigation: navmeshes baked from the static world, paths, agents in crowds with jump and ladder links, grid paths on
+tilemaps (square, isometric, hexagonal), and the navmesh baked and shown in the editor; Lua and C#, editor's Play and
+built games. Next: part 10.
 
 ## Highest risks (settle early)
 

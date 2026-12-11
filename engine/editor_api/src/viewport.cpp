@@ -402,6 +402,11 @@ void render_thread_main(noor_viewport* vp) {
     Mat4 face_world = Mat4::identity();
     std::uint64_t seen_face_version = ~0ull;
     std::shared_ptr<const ed::RenderSnapshot> face_snapshot;
+    // The navmesh (gameplay foundations part 9d): rebuilt when the document reads another one.
+    noor::render::MeshHandle nav_mesh;
+    noor::render::MaterialHandle nav_material;
+    const ed::RenderSnapshot::NavView* nav_built = nullptr;
+    std::shared_ptr<const ed::RenderSnapshot::NavView> nav_keep;  // what nav_built points at stays alive
     std::shared_ptr<const ed::RenderSnapshot> shown;
     std::optional<noor::game::Hud> hud;  // built on first use (bakes the font atlas)
     std::optional<noor::game::TextureLibrary> textures;    // textures and materials, made with the first snapshot
@@ -917,6 +922,41 @@ void render_thread_main(noor_viewport* vp) {
         }
         if (preview && !drag && std::chrono::steady_clock::now() - preview->released > 1500ms) preview.reset();  // edit rejected
 
+        // The navmesh, see-through and lifted a few centimetres off what it lies on, a shade per polygon so neighbours
+        // can be told apart (part 9d). Depth-tested: walls hide it, as they hide the floor.
+        {
+            const auto* want = shown && shown->navmesh ? shown->navmesh.get() : nullptr;
+            if (want != nav_built) {
+                if (nav_mesh.valid()) r.destroy_mesh(nav_mesh);
+                nav_mesh = {};
+                nav_built = want;
+                nav_keep = shown ? shown->navmesh : nullptr;
+                if (want && !want->positions.empty()) {
+                    static constexpr Vec3 kShades[] = {{1.0f, 1.0f, 1.0f}, {0.62f, 0.78f, 0.86f}, {0.82f, 1.0f, 0.86f}, {0.72f, 0.66f, 1.0f}};
+                    std::vector<noor::render::Vertex> verts;
+                    std::vector<std::uint32_t> idx;
+                    verts.reserve(want->positions.size());
+                    idx.reserve(want->positions.size());
+                    for (std::size_t t = 0; t * 3 + 2 < want->positions.size(); ++t) {
+                        const Vec3 shade = kShades[(t < want->polygon.size() ? want->polygon[t] * 2654435761u >> 7 : 0) % 4];
+                        for (int k = 0; k < 3; ++k) {
+                            idx.push_back(static_cast<std::uint32_t>(verts.size()));
+                            verts.push_back({want->positions[t * 3 + k] + Vec3{0, 0.04f, 0}, {0, 1, 0}, shade, {0, 0}, {1, 0, 0, 1}});
+                        }
+                    }
+                    if (auto h = r.create_mesh({{verts.data(), verts.size()}, idx, "Navmesh"})) nav_mesh = *h;
+                }
+                if (!nav_material.valid()) {
+                    noor::render::MaterialDesc m;
+                    m.alpha = noor::render::AlphaMode::Blend;
+                    m.double_sided = true;
+                    m.unlit = true;
+                    m.base_color = {0.25f, 0.88f, 1.0f, 0.5f};  // Noor cyan, see-through; the vertex shades vary it per polygon
+                    if (auto h = r.create_material(m)) nav_material = *h;
+                }
+            }
+        }
+
         // The highlighted brush face: rebuilt when asked for another one or the scene changed.
         {
             std::optional<Guid> want;
@@ -1418,6 +1458,12 @@ void render_thread_main(noor_viewport* vp) {
                     frame_draws.push_back(item);
                 }
             }
+            if (nav_mesh.valid()) {
+                noor::render::DrawItem nav_item{nav_mesh, Mat4::identity()};
+                nav_item.material = nav_material;
+                nav_item.cast_shadow = false;
+                frame_draws.push_back(nav_item);
+            }
             if (face_mesh.valid() && shown && !shown->camera) {
                 noor::render::DrawItem face_item{face_mesh, face_world};
                 face_item.material = face_material;
@@ -1640,6 +1686,29 @@ void render_thread_main(noor_viewport* vp) {
                 for (const auto& bone : shown->bones)  // dots on top of the lines
                     if (const auto b = ed::world_to_screen(basis, w, h, bone.to)) dot(*b, bone.joint ? 4.0f : 2.0f, bone.joint ? picked : joint);
             }
+            // The navmesh's links (part 9d): a yellow line from each jump's or ladder's start to its end, a dot at each.
+            if (shown && shown->navmesh && !shown->navmesh->links.empty()) {
+                if (!hud) {
+                    hud.emplace();
+                    if (auto s = r.set_overlay_atlas(hud->atlas_width(), hud->atlas_height(), hud->atlas()); !s)
+                        NOOR_LOG_ERROR("Viewport", "HUD font: {}", s.error().describe());
+                }
+                const float w = static_cast<float>(size.width), h = static_cast<float>(size.height);
+                const Vec4 yellow{1.0f, 0.84f, 0.25f, 1.0f};
+                const auto band = [&](const ed::ScreenPoint& a, const ed::ScreenPoint& b, float half) {
+                    const float sx = b.x - a.x, sy = b.y - a.y, len = std::max(1e-3f, std::sqrt(sx * sx + sy * sy));
+                    const float nx = -sy / len * half, ny = sx / len * half;
+                    const noor::render::OverlayVertex v0{{a.x + nx, a.y + ny}, {-1, -1}, yellow}, v1{{b.x + nx, b.y + ny}, {-1, -1}, yellow};
+                    const noor::render::OverlayVertex v2{{b.x - nx, b.y - ny}, {-1, -1}, yellow}, v3{{a.x - nx, a.y - ny}, {-1, -1}, yellow};
+                    overlay.insert(overlay.end(), {v0, v1, v2, v0, v2, v3});
+                };
+                for (const auto& [from, to] : shown->navmesh->links) {
+                    const auto a = ed::world_to_screen(basis, w, h, from + Vec3{0, 0.1f, 0}), b = ed::world_to_screen(basis, w, h, to + Vec3{0, 0.1f, 0});
+                    if (!a || !b) continue;
+                    band(*a, *b, 1.5f);
+                    for (const auto& p : {*a, *b}) band({p.x - 4, p.y, p.distance}, {p.x + 4, p.y, p.distance}, 4.0f);
+                }
+            }
             // Game UI (6d): Play's documents, or else the UI tab's page over the scene with its selected element outlined.
             ui_frame = {};
             {
@@ -1814,6 +1883,8 @@ void render_thread_main(noor_viewport* vp) {
     csg_gpu.clear();
     if (face_mesh.valid()) r.destroy_mesh(face_mesh);
     if (face_material.valid()) r.destroy_material(face_material);
+    if (nav_mesh.valid()) r.destroy_mesh(nav_mesh);
+    if (nav_material.valid()) r.destroy_material(nav_material);
     if (ghost_subtract.valid()) r.destroy_material(ghost_subtract);
     if (ghost_intersect.valid()) r.destroy_material(ghost_intersect);
     environment.reset();

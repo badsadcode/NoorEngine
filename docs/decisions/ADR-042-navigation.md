@@ -21,7 +21,7 @@ navmeshes from the start so 9A isn't blocked.
 3. **Baked from physics' static world**: every collider on a body that doesn't move, terrain tiles and scattered trunks,
    as Jolt has them (`PhysicsSystem::static_triangles`). What a character can stand on is what navigation walks on,
    with no second geometry loader to keep in step.
-4. **Cooked ahead, checked by key**: `noor_cli bake-nav`, `noor_cli build` and (9d) the editor write
+4. **Cooked ahead, checked by key**: `noor_cli bake-nav`, `noor_cli build` and the editor's Bake button (9d) write
    `.noor/cooked/nav/<scene id>.noornav`, keyed by a hash of the triangles and the settings. A level whose cooked
    navmesh still matches starts at once; one that doesn't (stale or missing) is baked as it starts, with a warning
    that says how long it took. Games never write to their own folder.

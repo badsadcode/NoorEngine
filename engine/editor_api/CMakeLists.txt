@@ -5,6 +5,7 @@ add_library(noor_editor_api SHARED
     src/document.cpp
     src/document_api.cpp
     src/document_animation.cpp
+    src/document_navigation.cpp
     src/document_tilemap.cpp
     src/document_timeline.cpp
     src/document_ui.cpp

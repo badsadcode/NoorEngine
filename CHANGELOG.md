@@ -4,6 +4,18 @@ Technical, honest, newest first. "Works" means tested; anything else says what i
 
 ## [Unreleased] — Milestone 8 done (8A sky and environments, 8B particles and sprites, 8C skeletal animation, 8D water)
 
+### 2026-12-11 — Gameplay foundations, part 9d: the navmesh in the editor
+**Added**
+- The Inspector's Navmesh card: **Bake** (the scene as it is now, saved or not, written where games read it, as
+  `noor_cli bake-nav` does) and **Show navmesh** (the viewport draws the baked navmesh: see-through cyan, a shade per
+  polygon, depth-tested; jumps and ladders as yellow lines), with what was baked (tiles, polygons, links).
+- Editor API v34: `noor_doc_navigation` (`info`, `show`, `bake`); `nav::NavMesh::triangles` also gives each triangle's
+  polygon and the links.
+
+**Tests:** `test_document_api.cpp` (bake refused without a navmesh component and while playing; baked, written, shown,
+read back by a reopened project); `editor.smoke` (Bake pressed on the card, Show navmesh adds one see-through draw and
+unticking takes it away, a screenshot).
+
 ### 2026-12-11 — Gameplay foundations, part 9c: grid paths
 **Added**
 - `nav::grid_path` (`nav/grid.h`): A* over grids of cell costs, square (4 or 8 neighbours, diagonals never cutting a

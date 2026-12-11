@@ -7,7 +7,7 @@ public static class Native
 {
     private const string Dll = "noor_editor_api";
 
-    public const uint ExpectedApiVersion = 33;
+    public const uint ExpectedApiVersion = 34;
 
     [DllImport(Dll)] public static extern uint noor_editor_api_version();
     [DllImport(Dll)] private static extern IntPtr noor_last_error();
@@ -147,8 +147,11 @@ public static class Native
     /// <summary>The Timeline panel (v32, gameplay foundations part 5): list, info, new, set, key, event, remove_key, preview.</summary>
     public static string? Timeline(IntPtr doc, string command) => Str(noor_doc_timeline(doc, command));
     [DllImport(Dll)] private static extern IntPtr noor_doc_ui(IntPtr doc, [MarshalAs(UnmanagedType.LPUTF8Str)] string command);
+    [DllImport(Dll)] private static extern IntPtr noor_doc_navigation(IntPtr doc, [MarshalAs(UnmanagedType.LPUTF8Str)] string command);
     /// <summary>The UI tab (v33, gameplay foundations part 6d): templates, list, new, tree, edit, source, set_source, undo, redo.</summary>
     public static string? Ui(IntPtr doc, string command) => Str(noor_doc_ui(doc, command));
+    /// <summary>The open scene's navmesh (v34, gameplay foundations part 9d): info, show, bake.</summary>
+    public static string? Navigation(IntPtr doc, string command) => Str(noor_doc_navigation(doc, command));
     // v26: sprite sheets (Milestone 8B, part 5).
     public static string? Sprite(IntPtr doc, string command) => Str(noor_doc_sprite(doc, command));
     // v27: the Animation panel (Milestone 8C, part 6): models, bone maps, controllers, characters, the preview.
