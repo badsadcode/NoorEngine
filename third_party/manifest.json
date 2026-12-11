@@ -243,6 +243,16 @@
       "linkage": "static (samples off; FreeType font engine)",
       "shipped": true,
       "purpose": "Game UI: .noorui documents (RML/RCSS), layout, styling, input (ADR-041), behind the ui module"
+    },
+    {
+      "name": "Recast Navigation",
+      "version": "1.6.0",
+      "source": "https://github.com/recastnavigation/recastnavigation (tag v1.6.0, SHA-256 pinned)",
+      "commit": null,
+      "license": "zlib",
+      "linkage": "static (Recast, Detour, DetourCrowd; demo, tests and examples off; DT_POLYREF64)",
+      "shipped": true,
+      "purpose": "Navigation: navmeshes baked from colliders and terrain, paths, agents (ADR-042), behind the nav module"
     }
   ]
 }

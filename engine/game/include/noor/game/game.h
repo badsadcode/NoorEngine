@@ -45,6 +45,10 @@ struct WorldOptions {
     std::filesystem::path user_dir;
     // The scene being played, as a project path ("Scenes/Main.noorscene"; part 8: changing levels, saves across them).
     std::string scene_path;
+    // False: no Lua or C# scripts run (a world made to bake from, part 9: its first frame mustn't spawn or move things).
+    bool scripts = true;
+    // False: no navigation system (a world made to bake a navmesh from bakes it itself, once).
+    bool navigation = true;
 };
 
 // The playing world for `scene` (prefabs are expanded here): Lua and C# scripts, physics, audio and

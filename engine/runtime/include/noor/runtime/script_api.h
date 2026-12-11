@@ -141,6 +141,16 @@ bool emitter_burst(World& w, const Guid& e, int count);
 // A slot name that isn't allowed, a broken save without a backup, a disk that refuses: the reason.
 [[nodiscard]] std::variant<asset::Json, std::string> saves(World& w, const asset::Json& request);
 
+// ---- Navigation (gameplay foundations, part 9) ----
+// Where things can walk, on the level's navmesh (an entity with a `navmesh` component bakes it), Lua's and C#'s alike:
+//   {"op": "path", "from", "to", "reach"?}  -> {"points": [[x, y, z]...], "complete"} (complete false: the goal can't be
+//                                             reached; the points end as near as they get), or null if an end is nowhere
+//                                             near the navmesh
+//   {"op": "closest", "point", "reach"?}    -> [x, y, z], the nearest point on the navmesh, or null
+//   {"op": "info"}                          -> {"tiles", "polygons", "baked_ms", "cooked"}
+// No navmesh in this level: the reason.
+[[nodiscard]] std::variant<asset::Json, std::string> navigation(World& w, const asset::Json& request);
+
 // ---- Levels (gameplay foundations, part 8; World::change_scene) ----
 //   {"op": "change", "path", "fade"?, "loading"?, "spawn"?}  -> true (the change happens over the next frames)
 //   {"op": "current"}                                      -> {"path", "name", "changing"}

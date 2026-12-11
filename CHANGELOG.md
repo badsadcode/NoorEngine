@@ -4,6 +4,22 @@ Technical, honest, newest first. "Works" means tested; anything else says what i
 
 ## [Unreleased] — Milestone 8 done (8A sky and environments, 8B particles and sprites, 8C skeletal animation, 8D water)
 
+### 2026-12-11 — Gameplay foundations, part 9a: navmeshes and paths
+**Added**
+- Recast Navigation 1.6.0 (zlib; hash-pinned, static, `DT_POLYREF64`); its licence and credit in built games.
+- `engine/nav` (`noor::nav`): `Settings` (`settings_from_json`), `Geometry`, `bake` (tiled), `bake_key`,
+  `serialize` / `deserialize` (`.noornav`), `NavMesh` (`path`, `closest`, `tile_count`, `polygon_count`, `triangles`).
+- `PhysicsSystem::static_triangles`; `game/navigation.h`: `NavigationSystem` (the `navmesh` component, cooked or baked
+  at the level's start), `level_nav_settings`, `nav_geometry`, `cook_navigation`, `cooked_nav_path`;
+  `game::WorldOptions::scripts` and `navigation` (worlds made to bake from).
+- `World::set_navigation` / `navigation`; `api::navigation` (path, closest, info); Lua `noor.nav.path`, `closest`,
+  `info`; C# `Nav` (`Path` → `Nav.Route`, `Closest`, `Info`); rt API v22.
+- `noor_cli bake-nav <project> [scene]`; `noor_cli build` bakes every level's navmesh.
+- [ADR-042](docs/decisions/ADR-042-navigation.md); [docs/scripting/NAVIGATION.md](docs/scripting/NAVIGATION.md).
+
+**Tests:** `test_navmesh.cpp` (4 cases, a path timed); `player.navigation` (`tests/nav_check.cmake`,
+`tests/data/ui_project` Nav scenes in Lua and C#).
+
 ### 2026-12-11 — Icons by Sparky
 **Added**
 - `art/icons/`: Sparky's icon library (198 designs, to `docs/ui/ICON_SPEC.md`): the editor's set, the game UI kit,

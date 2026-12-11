@@ -65,6 +65,7 @@ add_executable(noor_unit_tests
     unit/test_persist.cpp
     unit/test_levels.cpp
     unit/test_rooms.cpp
+    unit/test_navmesh.cpp
 )
 # ctest splits test names on ';', so a doctest case with one in its name silently runs nothing.
 file(GLOB noor_unit_sources ${CMAKE_CURRENT_SOURCE_DIR}/unit/*.cpp)
@@ -74,7 +75,7 @@ foreach(source IN LISTS noor_unit_sources)
         message(FATAL_ERROR "${source}: a TEST_CASE name contains ';' (ctest would run nothing for it): use a comma")
     endif()
 endforeach()
-target_link_libraries(noor_unit_tests PRIVATE noor::foundation noor::platform noor::asset noor::scene noor::runtime noor::physics noor::audio noor::scripting noor::game noor::csg noor::terrain noor::terrain_edit noor::procgraph noor::fx noor::ui doctest::doctest stb::image)
+target_link_libraries(noor_unit_tests PRIVATE noor::foundation noor::platform noor::asset noor::scene noor::runtime noor::nav noor::physics noor::audio noor::scripting noor::game noor::csg noor::terrain noor::terrain_edit noor::procgraph noor::fx noor::ui doctest::doctest stb::image)
 target_compile_definitions(noor_unit_tests PRIVATE NOOR_TEST_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/data")
 # Header-only pieces of render (fly_camera.h) are tested without touching the GPU.
 target_include_directories(noor_unit_tests PRIVATE ${PROJECT_SOURCE_DIR}/engine/render/include)
@@ -964,6 +965,15 @@ if(TARGET noor_scripting_managed)
             -DPROJECT=${CMAKE_CURRENT_SOURCE_DIR}/data/ui_project -DWORK=${CMAKE_CURRENT_BINARY_DIR}/player_levels
             -P ${CMAKE_CURRENT_SOURCE_DIR}/levels_check.cmake)
     set_tests_properties(player.levels PROPERTIES LABELS "gpu;player" TIMEOUT 240 FIXTURES_REQUIRED built_ui_project)
+
+    # Navigation (gameplay foundations, part 9a): a walker follows the navmesh's path round a wall, baked at the start,
+    # cooked by noor_cli bake-nav (Lua), and baked by noor_cli build (C# in the built game).
+    add_test(NAME player.navigation
+        COMMAND ${CMAKE_COMMAND} -DPLAYER=$<TARGET_FILE:noor_player> -DCLI=$<TARGET_FILE:noor_cli>
+            "-DGAME=${CMAKE_CURRENT_BINARY_DIR}/built_ui_project/UI Test.exe"
+            -DPROJECT=${CMAKE_CURRENT_SOURCE_DIR}/data/ui_project -DWORK=${CMAKE_CURRENT_BINARY_DIR}/player_navigation
+            -P ${CMAKE_CURRENT_SOURCE_DIR}/nav_check.cmake)
+    set_tests_properties(player.navigation PROPERTIES LABELS "gpu;player" TIMEOUT 240 FIXTURES_REQUIRED built_ui_project)
 
     # The sample game, NoorFPS-lite (Milestone 4, part 8): built like a user would, then both the
     # C# scene and its Lua twin play their demo and must score.

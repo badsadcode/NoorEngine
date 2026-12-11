@@ -1129,6 +1129,38 @@ bool PhysicsSystem::teleport(runtime::World& world, const Guid& entity, math::Ve
     return true;
 }
 
+Triangles PhysicsSystem::static_triangles() const {
+    const auto& d = *impl_;
+    Triangles out;
+    std::vector<JPH::BodyID> ids;
+    for (const auto& [entity, b] : d.bodies)
+        if (b.type == Impl::Type::Static && !b.sensor) ids.push_back(b.id);
+    for (const auto& [entity, list] : d.terrain_bodies) ids.insert(ids.end(), list.begin(), list.end());
+    // The same order every time (the maps aren't ordered): bakes from the same world are the same to the byte.
+    std::ranges::sort(ids, {}, [](const JPH::BodyID& id) { return id.GetIndexAndSequenceNumber(); });
+    const auto& bi = d.system.GetBodyInterfaceNoLock();
+    constexpr int kBatch = 256;
+    std::vector<JPH::Float3> verts(static_cast<std::size_t>(kBatch) * 3);
+    for (const auto& id : ids) {
+        const JPH::TransformedShape shape = bi.GetTransformedShape(id);
+        JPH::Shape::GetTrianglesContext context;
+        shape.GetTrianglesStart(context, JPH::AABox::sBiggest(), JPH::RVec3::sZero());
+        for (;;) {
+            const int n = shape.GetTrianglesNext(context, kBatch, verts.data());
+            if (n <= 0) break;
+            for (int t = 0; t < n; ++t) {
+                const auto base = static_cast<std::uint32_t>(out.positions.size());
+                for (int k = 0; k < 3; ++k) {
+                    const auto& v = verts[static_cast<std::size_t>(t * 3 + k)];
+                    out.positions.push_back({v.x, v.y, v.z});
+                }
+                out.indices.insert(out.indices.end(), {base, base + 1, base + 2});
+            }
+        }
+    }
+    return out;
+}
+
 std::optional<CharacterContacts> PhysicsSystem::character_contacts(const Guid& entity) const {
     const auto it = impl_->characters.find(entity);
     if (it == impl_->characters.end()) return std::nullopt;

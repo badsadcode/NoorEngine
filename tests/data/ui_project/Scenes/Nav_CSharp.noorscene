@@ -1,0 +1,190 @@
+{
+  "noor_scene": 2,
+  "id": "7e5d0000-0009-4e00-8000-000000002000",
+  "name": "Nav_CSharp",
+  "entities": [
+    {
+      "id": "7e5d0000-0009-4e00-8000-000000002001",
+      "name": "Camera",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          14,
+          16
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "camera": {
+          "fov": 60,
+          "ev100": 14
+        }
+      }
+    },
+    {
+      "id": "7e5d0000-0009-4e00-8000-000000002002",
+      "name": "Floor",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          -0.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            20,
+            0.2,
+            20
+          ],
+          "color": "#3A3550"
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            20,
+            0.2,
+            20
+          ]
+        }
+      }
+    },
+    {
+      "id": "7e5d0000-0009-4e00-8000-000000002003",
+      "name": "Wall",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          1,
+          -2
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            1,
+            2,
+            16
+          ],
+          "color": "#7C4DFF"
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            1,
+            2,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "id": "7e5d0000-0009-4e00-8000-000000002004",
+      "name": "Navmesh",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "navmesh": {}
+      }
+    },
+    {
+      "id": "7e5d0000-0009-4e00-8000-000000002005",
+      "name": "Walker",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -5,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "capsule",
+          "radius": 0.3,
+          "height": 1.8,
+          "color": "#F0A35E"
+        },
+        "script": {
+          "file": "Scripts/CsNavWalk.cs"
+        }
+      }
+    }
+  ]
+}

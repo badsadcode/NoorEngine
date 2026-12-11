@@ -412,6 +412,29 @@ Levels: changing scenes with fades and a loading page, kept entities and spawn p
 what persisted, and rooms added into a level in the editor or while playing; Lua and C#, editor's Play and built
 games. Next: part 9, navigation.
 
+## Part 9a result (2026-12-11)
+Done. **Navmeshes** with Recast Navigation 1.6.0 (zlib, hash-pinned, behind `noor::nav`;
+[ADR-042](../decisions/ADR-042-navigation.md)): tiled from the start (64 cells of 0.2 m; 64-bit polygon references for
+9A's worlds), baked from physics' static world (`PhysicsSystem::static_triangles`: colliders that don't move, terrain,
+scattered trunks), the same triangles and settings giving the same bytes. A level uses navigation when an entity has a
+`navmesh` component (its fields over `Settings/navigation.json`); others pay nothing. **Cooked ahead**
+(`noor_cli bake-nav`, and `noor_cli build` for every level) into `.noor/cooked/nav/<scene id>.noornav`, checked by a key
+of the triangles and settings; a stale or missing one is baked as the level starts, with a warning. **Paths** for Lua
+(`noor.nav.path`, `closest`, `info`) and C# (`Nav.Path`, `Closest`, `Info`) through one request (`api::navigation`, rt
+API v22): the points to walk, and whether the goal is reached. [Navigation](../scripting/NAVIGATION.md).
+
+Proved: a path round a wall's end past the corners worked out by hand, its length within 5 % of the hand-made one, never
+through the wall; an island that can't be reached (the path ends at the near edge); too steep a slope and too high a
+step not walkable, a gentle ramp and a low step walkable; a floor four tiles across crossed; the same bake twice
+byte-identical; a cooked file read back giving the same paths (unit, `test_navmesh.cpp`); a walker following the
+navmesh's path round a wall to its goal, baked at the level's start, then cooked by `noor_cli bake-nav`, in Lua, and
+cooked by `noor_cli build` in C# in a built game (`player.navigation`). Measured: Hillside's 157,782 triangles into 421
+tiles in about 450 ms; a path across a simple floor of 16 tiles about 2 µs.
+
+Exceptions: agents, avoidance and off-mesh links are 9b; tilemap grids 9c; the editor's drawing and Bake button 9d;
+rooms added while playing aren't in the navmesh; one agent size per level; a level change makes the new level's
+navmesh (as its first frame starts) but that isn't tested separately yet.
+
 ## Highest risks (settle early)
 
 1. **UI: our own or a library.** A retained UI with layout, focus, gamepad navigation, text input and themes is a big

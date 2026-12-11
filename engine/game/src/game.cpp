@@ -18,6 +18,7 @@
 #include "noor/render/exposure.h"
 #include "noor/game/scatter.h"
 #include "noor/game/cooked_csg.h"
+#include "noor/game/navigation.h"
 
 #include "noor/asset/gltf_import.h"
 #include "noor/asset/json.h"
@@ -85,8 +86,10 @@ Result<std::unique_ptr<runtime::World>> make_world(const asset::Project& project
         return rec ? std::optional(rec->guid) : std::nullopt;
     });
 
-    world->add_system(std::make_unique<scripting::LuaScriptSystem>(scripting::LuaScriptSystem::Options{project.root()}));
-    world->add_system(std::make_unique<scripting::CSharpScriptSystem>(static_cast<const noor_rt_host*>(options.script_host)));
+    if (options.scripts) {
+        world->add_system(std::make_unique<scripting::LuaScriptSystem>(scripting::LuaScriptSystem::Options{project.root()}));
+        world->add_system(std::make_unique<scripting::CSharpScriptSystem>(static_cast<const noor_rt_host*>(options.script_host)));
+    }
 
     // Mesh colliders read triangles from the project's GLB files (each file loaded once per world).
     // The callbacks keep pointers to `project` and `registry`: they must outlive the world.
@@ -310,6 +313,8 @@ Result<std::unique_ptr<runtime::World>> make_world(const asset::Project& project
     fx_options.wind = [asset_path = registry_asset_path(project, registry)](runtime::World& w) { return effect_wind(w, asset_path); };
     world->add_system(std::make_unique<fx::ParticleSystem>(std::move(fx_options)));
     // Water for gameplay (Milestone 8D, part 2): the bodies and their waves, answering water_height for scripts.
+    // Navigation (part 9): a level's navmesh, when it has a navmesh component (others pay nothing).
+    if (options.navigation) world->add_system(std::make_unique<NavigationSystem>(project.root()));
     world->add_system(std::make_unique<WaterSystem>(registry_asset_path(project, registry),
                                                     [refresh_ground](runtime::World& w) { return refresh_ground(w).pieces(); }));
     // Sprite animations played by scripts: their end events (Milestone 8B, part 6).

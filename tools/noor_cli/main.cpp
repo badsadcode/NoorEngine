@@ -15,6 +15,8 @@
 //   noor_cli add-prefab <project> <prefab> <scene> [x y z [yaw°]]
 //                                                    place an instance of a prefab in a scene
 //   noor_cli build <project> <output folder> [--scene <path>]
+//   noor_cli bake-nav <project> [scene]             bake the navmesh of every scene with a navmesh component (or one
+//                                                    scene) into .noor/cooked/nav (gameplay foundations part 9)
 //   noor_cli generate <project> <graph> [--out <folder>] [--threads <n>] [--no-cache]
 //                                                    run a procedural graph (Milestone 7): write its outputs
 //                                                    and a fingerprint file; results cached in .noor/cache/procgraph
@@ -39,6 +41,7 @@
 #include "noor/csg/scene_csg.h"
 #include "noor/game/cooked_csg.h"
 #include "noor/game/game.h"
+#include "noor/game/navigation.h"
 #include "noor/game/scatter.h"
 #include "noor/procgraph/procgraph.h"
 
@@ -84,6 +87,7 @@ int usage() {
                "  noor_cli add-prefab <project> <prefab> <scene> [x y z [yaw degrees]]\n"
                "  noor_cli build <project> <output folder> [--scene <path>]\n"
                "  noor_cli cook <project>\n"
+               "  noor_cli bake-nav <project> [scene path]\n"
                "  noor_cli generate <project> <graph path> [--out <folder>] [--threads <n>] [--no-cache]\n"
                "  noor_cli compare-models <model a> <model b> [--report <file.json>]\n",
                stderr);
@@ -359,6 +363,71 @@ int cook_project(const asset::Project& p, const asset::AssetRegistry& registry, 
         }
     }
     return cooked;
+}
+
+// Bakes the navmesh of each scene that has a navmesh component (or only `only`), as a game would make the level: its
+// prefabs and rooms, physics' static world after one frame, no scripts. Written cooked into `game` (a project folder:
+// the project itself, or a built game's copy). Returns how many, or -1.
+int bake_navmeshes(const stdfs::path& game, const std::string& only = {}) {
+    auto p = asset::Project::open(game);
+    if (!p) {
+        report(p.error());
+        return -1;
+    }
+    asset::AssetRegistry registry;
+    if (auto r = registry.scan(*p); !r) {
+        report(r.error());
+        return -1;
+    }
+    int baked = 0;
+    std::error_code ec;
+    for (auto it = stdfs::recursive_directory_iterator(p->scenes_dir(), ec); !ec && it != stdfs::recursive_directory_iterator(); it.increment(ec)) {
+        if (it->path().extension() != ".noorscene") continue;
+        auto rel = p->relative(it->path());
+        if (!rel || (!only.empty() && *rel != only)) continue;
+        auto scene = scene::Scene::load(it->path());
+        if (!scene) continue;  // validate reports it
+        if (std::ranges::none_of(scene->entities, [](const scene::Entity& e) { return e.has("navmesh"); })) continue;
+        scene::PrefabLibrary prefabs(*p, registry);
+        game::WorldOptions options;
+        options.audio_device = false;
+        options.scripts = false;
+        options.navigation = false;  // baked below, once
+        options.scene_path = *rel;
+        auto world = game::make_world(*p, registry, prefabs, *scene, options);
+        if (!world) {
+            report(world.error());
+            return -1;
+        }
+        (*world)->frame(0.0, {});  // bodies, terrain tiles and scatter made, nothing moved
+        auto stats = game::cook_navigation(**world, p->root());
+        if (!stats) {
+            NOOR_LOG_ERROR("CLI", "{}: navmesh: {}", *rel, stats.error().describe());
+            return -1;
+        }
+        if (*stats) {
+            std::printf("  %s: navmesh baked from %zu triangles: %zu tiles, %zu polygons in %.0f ms\n", rel->c_str(),
+                        (*stats)->triangles, (*stats)->tiles, (*stats)->polygons, (*stats)->ms);
+            ++baked;
+        }
+    }
+    return baked;
+}
+
+int cmd_bake_nav(const std::vector<std::string>& a) {
+    if (a.empty() || a.size() > 2) return usage();
+    auto p = asset::Project::open(a[0]);
+    if (!p) return report(p.error());
+    {
+        // What navmeshes are baked from needs the project cooked first (CSG models, terrain graphs).
+        asset::AssetRegistry registry;
+        if (auto r = registry.scan(*p); !r) return report(r.error());
+        if (cook_project(*p, registry, p->root()) < 0) return 1;
+    }
+    const int n = bake_navmeshes(p->root(), a.size() == 2 ? a[1] : std::string());
+    if (n < 0) return 1;
+    std::printf("Baked %d navmesh(es) into %s\n", n, (p->root() / ".noor" / "cooked" / "nav").generic_string().c_str());
+    return 0;
 }
 
 int cmd_cook(const std::vector<std::string>& a) {
@@ -857,6 +926,11 @@ int cmd_build(const std::vector<std::string>& a) {
         if (models > 0) std::printf("  %d CSG model(s) cooked\n", models);
         if (graphs > 0) std::printf("  %d graph(s) cooked\n", graphs);
     }
+    // Navmeshes (part 9), baked from the game's own copy (its cooked models and graphs) into it.
+    if (bake_navmeshes(out / "game") < 0) {
+        NOOR_LOG_ERROR("CLI", "Build stopped: a navmesh couldn't be baked");
+        return 1;
+    }
 
     const asset::Json manifest{{"noor_game", 1},
                                {"title", p->info().name},
@@ -975,6 +1049,7 @@ int main(int argc, char** argv) {
     if (cmd == "add-prefab") return cmd_add_prefab(args);
     if (cmd == "build") return cmd_build(args);
     if (cmd == "cook") return cmd_cook(args);
+    if (cmd == "bake-nav") return cmd_bake_nav(args);
     if (cmd == "generate") return cmd_generate(args);
     if (cmd == "compare-models") return cmd_compare_models(args);
     return usage();

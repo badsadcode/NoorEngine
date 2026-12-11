@@ -29,6 +29,7 @@ struct Prefab;
 #include <utility>
 #include <unordered_map>
 #include <unordered_set>
+#include <variant>
 #include <vector>
 
 namespace noor::runtime {
@@ -200,6 +201,15 @@ public:
     void set_water_query(WaterQuery query) { water_query_ = std::move(query); }
     [[nodiscard]] std::optional<WaterSample> water_at(float x, float z) const {
         return water_query_ ? water_query_(*this, x, z) : std::nullopt;
+    }
+
+    // ---- Navigation (gameplay foundations, part 9; game::NavigationSystem answers) ----
+    // Questions about where things can walk, as JSON requests (api::navigation lists them): an answer, or why not.
+    using NavigationQuery = std::function<std::variant<asset::Json, std::string>(World&, const asset::Json& request)>;
+    void set_navigation(NavigationQuery query) { navigation_ = std::move(query); }
+    [[nodiscard]] std::variant<asset::Json, std::string> navigation(const asset::Json& request) {
+        if (!navigation_) return std::string("navigation isn't available here");
+        return navigation_(*this, request);
     }
 
     // ---- Spawning prefabs (gameplay foundations, part 1) ----
@@ -385,6 +395,7 @@ private:
     std::filesystem::path input_overrides_;
     std::filesystem::path user_dir_;
     std::string game_name_;
+    NavigationQuery navigation_;
     MotionGetter motion_get_;
     MotionSetter motion_set_;
     asset::Json pending_restore_;

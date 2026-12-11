@@ -21,7 +21,7 @@
 extern "C" {
 #endif
 
-#define NOOR_RT_API_VERSION 21u /* 2: sound; 3: HUD; 4: sprites, emitter bursts; 5: cross-fades, animation parameters; 6: bones, animation events; 7: water; 8: characters in water; 9: rivers' flow; 10: jump release, drop (push kinds 3, 4); 11: shape casts, overlaps, character contacts; 12: tiles; 13: spawning, teleport, tags; 14: pause, time scale, real time; 15: messages, calls; 16: tweens, last_error; 17: timelines; 18: game UI documents; 19: players, gamepads, rebinding; 20: saves and settings; 21: levels */
+#define NOOR_RT_API_VERSION 22u /* 2: sound; 3: HUD; 4: sprites, emitter bursts; 5: cross-fades, animation parameters; 6: bones, animation events; 7: water; 8: characters in water; 9: rivers' flow; 10: jump release, drop (push kinds 3, 4); 11: shape casts, overlaps, character contacts; 12: tiles; 13: spawning, teleport, tags; 14: pause, time scale, real time; 15: messages, calls; 16: tweens, last_error; 17: timelines; 18: game UI documents; 19: players, gamepads, rebinding; 20: saves and settings; 21: levels; 22: navigation */
 
 typedef struct noor_rt_entity { uint64_t lo, hi; } noor_rt_entity;
 typedef struct noor_rt_vec3 { float x, y, z; } noor_rt_vec3;
@@ -207,6 +207,9 @@ typedef struct noor_rt_api {
     /* v21 (gameplay foundations, part 8): changing levels as one JSON request (runtime::api::levels: change, current):
      * its result as JSON text, or NULL with the reason in last_error(). */
     const char* (*levels_op)(const char* request_json);
+    /* v22 (gameplay foundations, part 9): navigation as one JSON request (runtime::api::navigation: path, closest, info):
+     * its result as JSON text ("null": no path), or NULL with the reason in last_error(). */
+    const char* (*nav_op)(const char* request_json);
 } noor_rt_api;
 
 typedef struct noor_rt_host {

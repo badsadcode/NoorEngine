@@ -151,6 +151,10 @@ public:
     // Every entity whose body overlaps the shape placed at `at` (sorted, each once).
     [[nodiscard]] std::vector<Guid> overlap(const asset::Json& shape, math::Vec3 at, std::optional<Guid> ignore = std::nullopt) const;
     [[nodiscard]] bool has_body(const Guid& entity) const;
+    // Gameplay foundations part 9: the triangles of everything static and solid (colliders on bodies that don't move,
+    // terrain tiles, scattered trunks), in world space: what navmeshes are baked from. Moving bodies, characters and
+    // triggers are left out. Only what physics has made is there (a terrain's tiles as loaded now).
+    [[nodiscard]] Triangles static_triangles() const;
     [[nodiscard]] std::optional<math::Vec3> velocity(const Guid& entity) const;
     void set_velocity(const Guid& entity, math::Vec3 v);
     void add_impulse(const Guid& entity, math::Vec3 impulse);  // kg·m/s, now

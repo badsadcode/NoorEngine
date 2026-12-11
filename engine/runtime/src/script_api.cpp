@@ -514,6 +514,11 @@ std::variant<asset::Json, std::string> saves(World& w, const asset::Json& reques
     return std::format("saves: no op \"{}\" (save, load, list, delete, settings, save_settings)", op);
 }
 
+std::variant<asset::Json, std::string> navigation(World& w, const asset::Json& request) {
+    if (!request.is_object() || !request.contains("op") || !request["op"].is_string()) return std::string("navigation: a request needs an \"op\"");
+    return w.navigation(request);
+}
+
 std::variant<asset::Json, std::string> levels(World& w, const asset::Json& request) {
     if (!request.is_object() || !request.contains("op") || !request["op"].is_string()) return std::string("levels: a request needs an \"op\"");
     const std::string op = request["op"];

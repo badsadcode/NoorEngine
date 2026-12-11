@@ -23,6 +23,7 @@ noor_add_module(game
         src/weather.cpp
         src/water.cpp
         src/cooked_csg.cpp
+        src/navigation.cpp
     PUBLIC_DEPS
         noor::asset
         noor::scene
@@ -30,6 +31,7 @@ noor_add_module(game
         noor::render
         noor::terrain
         noor::fx
+        noor::nav
     PRIVATE_DEPS
         noor::physics
         noor::audio

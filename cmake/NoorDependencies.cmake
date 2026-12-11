@@ -256,6 +256,27 @@ set(BUILD_SHARED_LIBS ${BUILD_SHARED_LIBS_BEFORE_UI})
 set(NOOR_FREETYPE_LICENSE ${freetype_SOURCE_DIR}/docs/FTL.TXT CACHE INTERNAL "FreeType's licence, the FTL we use it under (built games carry it)")
 set(NOOR_RMLUI_LICENSE ${rmlui_SOURCE_DIR}/LICENSE.txt CACHE INTERNAL "RmlUi's licence (built games carry it)")
 
+# --- Recast Navigation 1.6.0 (zlib): navmeshes, paths and crowds (gameplay foundations part 9, ADR-042). Static, its
+# demo, tests and examples off. 64-bit polygon references (DT_POLYREF64, set PUBLIC on Detour): tiled navmeshes for big,
+# streamed worlds (9A) need more tiles than 32-bit references hold. Built games carry its notice.
+set(BUILD_SHARED_LIBS_BEFORE_NAV ${BUILD_SHARED_LIBS})
+set(BUILD_SHARED_LIBS OFF)
+FetchContent_Declare(recastnavigation
+    URL      https://github.com/recastnavigation/recastnavigation/archive/refs/tags/v1.6.0.tar.gz
+    URL_HASH SHA256=d48ca0121962fa0639502c0f56c4e3ae72f98e55d88727225444f500775c0074
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+    SYSTEM)
+set(RECASTNAVIGATION_DEMO OFF CACHE BOOL "" FORCE)
+set(RECASTNAVIGATION_TESTS OFF CACHE BOOL "" FORCE)
+set(RECASTNAVIGATION_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(RECASTNAVIGATION_DT_POLYREF64 ON CACHE BOOL "" FORCE)
+# Its CMakeLists asks for CMake 3.0, which CMake 4 no longer accepts by default: allow it for this one project only.
+set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
+FetchContent_MakeAvailable(recastnavigation)
+unset(CMAKE_POLICY_VERSION_MINIMUM)
+set(BUILD_SHARED_LIBS ${BUILD_SHARED_LIBS_BEFORE_NAV})
+set(NOOR_RECAST_LICENSE ${recastnavigation_SOURCE_DIR}/License.txt CACHE INTERNAL "Recast Navigation's licence (built games carry it)")
+
 # --- doctest (MIT, tests only) ---------------------------------------------
 if(NOOR_BUILD_TESTS)
     set(DOCTEST_NO_INSTALL ON CACHE BOOL "" FORCE)

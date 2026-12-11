@@ -1237,8 +1237,56 @@ struct LuaScriptSystem::Impl {
             {"find", [](lua_State* L) { return ui_document_result(L, Json{{"op", "find"}, {"path", luaL_checkstring(L, 1)}}); }},
             {nullptr, nullptr},
         };
+        // noor.nav (part 9): paths on the level's navmesh, api::navigation (the same as C#'s Nav).
+        static const luaL_Reg nav_functions[] = {
+            // noor.nav.path(from, to [, reach]) -> {points...}, complete; nil if an end is nowhere near the navmesh
+            {"path", [](lua_State* L) {
+                 const auto a = check_vec(L, 1), b = check_vec(L, 2);
+                 Json r{{"op", "path"}, {"from", {a.x, a.y, a.z}}, {"to", {b.x, b.y, b.z}}};
+                 if (!lua_isnoneornil(L, 3)) r["reach"] = luaL_checknumber(L, 3);
+                 auto answer = api::navigation(world_of(L), r);
+                 if (auto* why = std::get_if<std::string>(&answer)) luaL_errorL(L, "%s", why->c_str());
+                 const auto& j = std::get<Json>(answer);
+                 if (j.is_null()) {
+                     lua_pushnil(L);
+                     return 1;
+                 }
+                 lua_createtable(L, static_cast<int>(j["points"].size()), 0);
+                 int i = 1;
+                 for (const auto& p : j["points"]) {
+                     lua_pushvector(L, p[0].get<float>(), p[1].get<float>(), p[2].get<float>());
+                     lua_rawseti(L, -2, i++);
+                 }
+                 lua_pushboolean(L, j["complete"].get<bool>());
+                 return 2;
+             }},
+            // noor.nav.info() -> {tiles, polygons, baked_ms, cooked}
+            {"info", [](lua_State* L) {
+                 auto answer = api::navigation(world_of(L), Json{{"op", "info"}});
+                 if (auto* why = std::get_if<std::string>(&answer)) luaL_errorL(L, "%s", why->c_str());
+                 push_json(L, std::get<Json>(answer));
+                 return 1;
+             }},
+            // noor.nav.closest(point [, reach]) -> the nearest point on the navmesh, or nil
+            {"closest", [](lua_State* L) {
+                 const auto p = check_vec(L, 1);
+                 Json r{{"op", "closest"}, {"point", {p.x, p.y, p.z}}};
+                 if (!lua_isnoneornil(L, 2)) r["reach"] = luaL_checknumber(L, 2);
+                 auto answer = api::navigation(world_of(L), r);
+                 if (auto* why = std::get_if<std::string>(&answer)) luaL_errorL(L, "%s", why->c_str());
+                 const auto& j = std::get<Json>(answer);
+                 if (j.is_null()) lua_pushnil(L);
+                 else lua_pushvector(L, j[0].get<float>(), j[1].get<float>(), j[2].get<float>());
+                 return 1;
+             }},
+            {nullptr, nullptr},
+        };
         lua_newtable(L);
         luaL_register(L, nullptr, noor_functions);
+        lua_newtable(L);
+        luaL_register(L, nullptr, nav_functions);
+        lua_setreadonly(L, -1, true);
+        lua_setfield(L, -2, "nav");
         lua_newtable(L);
         luaL_register(L, nullptr, ui_functions);
         lua_setreadonly(L, -1, true);

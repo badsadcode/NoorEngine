@@ -605,6 +605,51 @@ public static unsafe class Input
 }
 
 /// <summary>
+/// Paths on the level's navmesh (gameplay foundations, part 9): an entity with a navmesh component makes one. A level
+/// without one: InvalidOperationException.
+/// </summary>
+public static unsafe class Nav
+{
+    /// <summary>A path: its points from the start (moved onto the navmesh) to the goal, and whether it reaches it
+    /// (false: the goal can't be reached; the points end as near as they get).</summary>
+    public sealed record Route(Vector3[] Points, bool Complete);
+
+    /// <summary>The way from `from` to `to`, or null if either end is nowhere near the navmesh (within `reach` metres).</summary>
+    public static Route? Path(Vector3 from, Vector3 to, float reach = 2)
+    {
+        var r = Op(new JsonObject { ["op"] = "path", ["from"] = Vec(from), ["to"] = Vec(to), ["reach"] = reach });
+        if (r == null) return null;
+        var points = (r["points"] as JsonArray ?? []).Select(p => new Vector3(p![0]!.GetValue<float>(), p[1]!.GetValue<float>(), p[2]!.GetValue<float>())).ToArray();
+        return new Route(points, r["complete"]!.GetValue<bool>());
+    }
+
+    /// <summary>The nearest point on the navmesh, or null if there's none within `reach`.</summary>
+    public static Vector3? Closest(Vector3 point, float reach = 2)
+    {
+        var r = Op(new JsonObject { ["op"] = "closest", ["point"] = Vec(point), ["reach"] = reach }) as JsonArray;
+        return r == null ? null : new Vector3(r[0]!.GetValue<float>(), r[1]!.GetValue<float>(), r[2]!.GetValue<float>());
+    }
+
+    /// <summary>The level's navmesh: its tiles and polygons, and whether it was read cooked (false: baked as the level
+    /// started, taking BakedMs).</summary>
+    public static (int Tiles, int Polygons, double BakedMs, bool Cooked) Info()
+    {
+        var r = Op(new JsonObject { ["op"] = "info" })!;
+        return (r["tiles"]!.GetValue<int>(), r["polygons"]!.GetValue<int>(), r["baked_ms"]!.GetValue<double>(), r["cooked"]!.GetValue<bool>());
+    }
+
+    private static JsonArray Vec(Vector3 v) => new(v.X, v.Y, v.Z);
+
+    private static JsonNode? Op(JsonObject request)
+    {
+        byte* result;
+        fixed (byte* r = Engine.Utf8(request.ToJsonString())) result = Engine.A.NavOp(r);
+        if (result == null) throw new InvalidOperationException(Engine.Str(Engine.A.LastError()));
+        return JsonNode.Parse(Engine.Str(result)!);
+    }
+}
+
+/// <summary>
 /// Saved games and the player's settings (gameplay foundations, part 7a). A save is one file per slot in the player's
 /// folder (%APPDATA%\NoorEngine\&lt;game&gt;\saves; the editor's Play: the project's .noor/user), written so that a crash
 /// or a power cut never leaves half of one, with the save before it kept as a backup. Settings live apart from saves.
