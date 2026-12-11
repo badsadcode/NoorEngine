@@ -4,6 +4,17 @@ Technical, honest, newest first. "Works" means tested; anything else says what i
 
 ## [Unreleased] — Milestone 8 done (8A sky and environments, 8B particles and sprites, 8C skeletal animation, 8D water)
 
+### 2026-12-11 — Gameplay foundations, part 8b: rooms
+**Added**
+- `scene/rooms.h`: the `room` component, `room_contents`, `expand_rooms`; `World::add_scene`; rooms filled when a level
+  starts (`game::make_world`) or arrives, and in the editor's view.
+- Captures list rooms (`"rooms"`); restores put them back and take away ones added since.
+- `api::levels` "add"; Lua `noor.add_scene`; C# `Noor.AddScene`, `Entity.FromIdText`.
+- The editor: Inspector ▸ Add component ▸ **Room (another scene)** and its card.
+
+**Tests:** `test_rooms.cpp` (4 cases); the tour in `player.levels` adds and loads rooms (`tests/data/ui_project`
+Shop scene); the smoke test's room check.
+
 ### 2026-12-11 — Gameplay foundations, part 8a: changing levels
 **Added**
 - `World::change_scene` (`SceneChange`: path, fade, loading, spawn, a save's level), the scene loader and existence

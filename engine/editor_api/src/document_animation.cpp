@@ -2,6 +2,7 @@
 // humanoid bone map are, the scene's characters, saving controllers and bone map corrections, and the preview: one
 // character posed in the viewport from a clip at a time, or from its controller (running, one state, or one
 // transition), with its skeleton drawn over it. The preview poses the snapshot only: the scene isn't changed.
+#include "noor/scene/rooms.h"
 #include "document.h"
 
 #include "noor/asset/anim_controller.h"
@@ -68,6 +69,14 @@ void Document::republish() {
 
 scene::Scene Document::expanded_for_view() {
     scene::Scene expanded = scene::expand_prefabs(*scene_, prefabs_.resolver()).scene;
+    // Rooms (gameplay foundations part 8b): shown with their scenes' contents, as the game will have them.
+    (void)scene::expand_rooms(expanded, [this](std::string_view path) -> Result<scene::Scene> {
+        auto file = project_.resolve(path);
+        if (!file) return std::unexpected(file.error());
+        auto loaded = scene::Scene::load(*file);
+        if (!loaded) return std::unexpected(loaded.error());
+        return scene::expand_prefabs(*loaded, prefabs_.resolver()).scene;
+    });
     apply_anim_preview(expanded);
     return expanded;
 }

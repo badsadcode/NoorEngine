@@ -1017,6 +1017,16 @@ internal static class SmokeTest
               "keep: Add component > Kept between levels adds a keep component");
         doc.Undo();
         check(!doc.Selected!.Components.ContainsKey("keep"), "keep: undo takes it away");
+        // Part 8b: Add component > Room puts another scene here; the viewport shows its contents (more entities drawn).
+        var before = doc.Scene.Entities.Count;
+        var other = doc.SceneFiles.FirstOrDefault(f => !f.EndsWith(doc.Scene.Name + ".noorscene"));
+        if (other != null)
+        {
+            check(comps.SetComponent("room", new JsonObject { ["scene"] = other }) && doc.Selected!.Components["room"]?["scene"]?.GetValue<string>() == other,
+                  $"room: Add component > Room holds {other}");
+            doc.Undo();
+            check(!doc.Selected!.Components.ContainsKey("room") && doc.Scene.Entities.Count == before, "room: undo takes it away");
+        }
     }
 
     // Gameplay foundations, part 6d: the UI tab builds a menu on a blank page (a panel, a title, two buttons, ids, text,

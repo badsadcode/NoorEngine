@@ -332,6 +332,13 @@ public sealed unsafe class Entity : IEquatable<Entity>
     /// <summary>Spawns <paramref name="count"/> particles from the entity's emitter at the next fixed step.</summary>
     public bool Burst(int count) => Engine.A.Burst(Id, count) != 0;
 
+    /// <summary>The entity with this id text (IdText's form). It may not exist (any more): check Exists.</summary>
+    public static Entity FromIdText(string text)
+    {
+        var bytes = Convert.FromHexString(text.Replace("-", ""));
+        return new Entity(new RtEntity { Lo = BitConverter.ToUInt64(bytes, 0), Hi = BitConverter.ToUInt64(bytes, 8) });
+    }
+
     /// <summary>The entity's id (the same text as in the scene file and the Inspector).</summary>
     public string IdText
     {
@@ -383,6 +390,19 @@ public static unsafe class Noor
     /// change is already under way.</summary>
     public static void ChangeScene(string path, double fade = 0, string? loading = null, string? spawn = null) =>
         LevelsOp(new JsonObject { ["op"] = "change", ["path"] = path, ["fade"] = fade, ["loading"] = loading, ["spawn"] = spawn });
+
+    /// <summary>Adds another scene into this level as a room (part 8b): its entities under a new entity at `position`,
+    /// turned by `euler` (local to `parent` if given). Returns the room's entity: destroy it to take the room away.
+    /// Throws InvalidOperationException if there's no such scene.</summary>
+    public static Entity AddScene(string path, Vector3? position = null, Vector3? euler = null, Entity? parent = null)
+    {
+        var p = position ?? Vector3.Zero;
+        var e = euler ?? Vector3.Zero;
+        var request = new JsonObject { ["op"] = "add", ["path"] = path, ["position"] = new JsonArray(p.X, p.Y, p.Z),
+                                       ["euler"] = new JsonArray(e.X, e.Y, e.Z) };
+        if (parent is not null) request["parent"] = parent.IdText;
+        return Entity.FromIdText(LevelsOp(request)!["entity"]!.GetValue<string>());
+    }
 
     /// <summary>The level being played ("Scenes/Cave.noorscene").</summary>
     public static string Scene => LevelsOp(new JsonObject { ["op"] = "current" })!["path"]!.GetValue<string>();

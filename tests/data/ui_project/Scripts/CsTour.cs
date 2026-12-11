@@ -17,7 +17,8 @@ public class CsTour : NoorScript
 
     private readonly List<string> _visited = [];
     private int _coins, _players = 1, _step, _wait = 3;
-    private bool? _remembered, _page;
+    private bool? _remembered, _page, _levelRoom, _rooms;
+    private string? _shop;
     private bool _saved;
     private string? _loaded, _text;
 
@@ -44,14 +45,19 @@ public class CsTour : NoorScript
         {
             Noor.Find("Coin")!.Destroy();
             _coins = 1;
+            _levelRoom = Noor.Find("Counter") != null;
         }
         else if (here == "Level1") _remembered = Noor.Find("Coin") == null;
         else if (here == "Level2" && _page == null) _page = Ui.Find("UI/level.noorui") != null;
         else if (here == "Level3" && !_saved)
         {
+            var shop = Noor.AddScene("Scenes/Shop.noorscene", new System.Numerics.Vector3(0, 0, -4));
+            Noor.Find("Gem")!.Destroy();
+            _shop = shop.Name;
             Saves.Save("tour", new JsonObject { ["coins"] = _coins });
             _saved = true;
         }
+        else if (here == "Level3") _rooms = _levelRoom == true && Noor.Find(_shop!) != null && Noor.Find("Gem") == null;
         _wait = 3;
     }
 
@@ -72,7 +78,7 @@ public class CsTour : NoorScript
         else
         {
             _text = $"{string.Join(">", _visited)}; coins {_coins}; level 1 remembered {B(_remembered)}; level page {B(_page)}; " +
-                    $"players {_players}; loaded into {Short(_loaded)}";
+                    $"players {_players}; loaded into {Short(_loaded)}; rooms {B(_rooms)}";
         }
     }
 

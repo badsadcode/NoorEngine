@@ -58,6 +58,34 @@ persists there (or levels are remembered), loading it from another level goes ba
 at the start of the frame after. Kept entities stay as they are, unless they persist too (then they're put back where
 they were when the game was saved: the player at the spot they saved at).
 
+## Rooms: another scene inside this one
+
+A **room** is a scene placed inside the level, under one entity: a shop on the street, the inside of a house when its
+door opens, the same corridor piece five times. Its entities are the scene's; moving or turning the room's entity
+moves them; destroying it takes them away.
+
+- **In the editor:** select an entity (an empty one, where the room should be) and **Add component ▸ Room (another
+  scene)**. The viewport shows the room's contents; they're made from its scene each time, never copied into this one,
+  so editing the shop's scene changes every shop.
+- **While playing:**
+
+```lua
+local shop = noor.add_scene("Scenes/Shop.noorscene", vector.create(10, 0, 4), vector.create(0, 90, 0))
+shop:destroy()   -- the room and everything in it
+```
+
+```csharp
+var shop = Noor.AddScene("Scenes/Shop.noorscene", new Vector3(10, 0, 4), new Vector3(0, 90, 0));
+```
+
+A room's entities get ids of their own (made from the room's and theirs), so the same scene can be a room many times,
+and the ids are the same in every run. Rooms can hold rooms (8 deep; a scene that would hold itself is refused). Their
+UI pages open and their scripts start like anything else that arrives.
+
+**Saves and level memory remember rooms:** a room that was there when the game was saved (or the level was left) is
+there again, made from its scene, and what persists inside it is as it was (the gem picked up in the shop stays
+picked up); a room added after the save is taken away.
+
 ## Cost
 
 On the test machine a swap between small test levels took about **0.3 ms**; the whole frame it happened in, with the
@@ -68,7 +96,10 @@ memory where it was after 120 (the tests check it).
 ## Not yet
 
 Loading a level in the background while the current one plays (the frame of the swap does all the work; 9A's
-streaming is the way there); a room added into the level as it plays (additive scenes, part 8b). In the editor's Play,
+streaming is the way there). Lights, skies and cameras in a room's scene join the level's (a room usually has none of
+its own). CSG models (Create ▸ Brush) inside a room aren't supported yet: cooked models are kept by their entity's id,
+and a room's ids are made as it arrives, so a built game has none cooked for them. In the
+editor's Play,
 changing levels works as in a game, with one difference: CSG models (Create ▸ Brush) are cooked for the scene you
 pressed Play in; another level's are as they were cooked the last time it was open in the editor (built games cook
 every scene).

@@ -144,6 +144,7 @@ bool emitter_burst(World& w, const Guid& e, int count);
 // ---- Levels (gameplay foundations, part 8; World::change_scene) ----
 //   {"op": "change", "path", "fade"?, "loading"?, "spawn"?}  -> true (the change happens over the next frames)
 //   {"op": "current"}                                      -> {"path", "name", "changing"}
+//   {"op": "add", "path", "position"?, "euler"?, "parent"?} -> {"entity"}: a room (part 8b; World::add_scene)
 // No such scene, already changing: the reason.
 [[nodiscard]] std::variant<asset::Json, std::string> levels(World& w, const asset::Json& request);
 void capture_mouse(World& w, bool capture);

@@ -1128,6 +1128,27 @@ struct LuaScriptSystem::Impl {
                  lua_pushboolean(L, 1);
                  return 1;
              }},
+            // noor.add_scene(path [, position [, euler [, parent]]]) -> the room's entity, or nil and why (part 8b)
+            {"add_scene", [](lua_State* L) {
+                 Json r{{"op", "add"}, {"path", luaL_checkstring(L, 1)}};
+                 if (!lua_isnoneornil(L, 2)) {
+                     const auto p = check_vec(L, 2);
+                     r["position"] = {p.x, p.y, p.z};
+                 }
+                 if (!lua_isnoneornil(L, 3)) {
+                     const auto e = check_vec(L, 3);
+                     r["euler"] = {e.x, e.y, e.z};
+                 }
+                 if (!lua_isnoneornil(L, 4)) r["parent"] = check_entity(L, 4).to_string();
+                 auto result = api::levels(world_of(L), r);
+                 if (auto* why = std::get_if<std::string>(&result)) {
+                     lua_pushnil(L);
+                     lua_pushlstring(L, why->data(), why->size());
+                     return 2;
+                 }
+                 push_entity(L, *Guid::parse(std::get<Json>(result)["entity"].get<std::string>()));
+                 return 1;
+             }},
             // noor.scene() -> the level's path ("Scenes/Cave.noorscene"), and whether it's changing
             {"scene", [](lua_State* L) {
                  const auto r = std::get<Json>(api::levels(world_of(L), Json{{"op", "current"}}));

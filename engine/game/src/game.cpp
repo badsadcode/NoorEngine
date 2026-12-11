@@ -14,6 +14,7 @@
 #include "noor/game/sprite_animation.h"
 #include "noor/game/particle_ground.h"
 #include "noor/runtime/script_api.h"
+#include "noor/scene/rooms.h"
 #include "noor/render/exposure.h"
 #include "noor/game/scatter.h"
 #include "noor/game/cooked_csg.h"
@@ -55,20 +56,24 @@ Result<std::unique_ptr<runtime::World>> make_world(const asset::Project& project
         NOOR_LOG_WARN("Game", "{}: {} (the game's own bindings are used)", overrides.generic_string(), input_map.error().describe());
         input_map = *base_map;
     }
-    auto world = std::make_unique<runtime::World>(scene::expand_prefabs(scene, prefabs.resolver()).scene, std::move(*input_map));
+    // A scene from the project, prefabs expanded (levels and rooms load through it; part 8).
+    const scene::SceneSource load_scene = [&project, &prefabs](std::string_view path) -> Result<scene::Scene> {
+        auto file = project.resolve(path);
+        if (!file) return std::unexpected(file.error());
+        auto loaded = scene::Scene::load(*file);
+        if (!loaded) return std::unexpected(loaded.error());
+        return scene::expand_prefabs(*loaded, prefabs.resolver()).scene;
+    };
+    auto first = scene::expand_prefabs(scene, prefabs.resolver()).scene;
+    for (const auto& problem : scene::expand_rooms(first, load_scene)) NOOR_LOG_WARN("Game", "{}", problem);  // its rooms (8b)
+    auto world = std::make_unique<runtime::World>(std::move(first), std::move(*input_map));
     world->input().set_base(std::move(*base_map));
     world->set_input_overrides(overrides);
     world->set_user_dir(options.user_dir);  // saves and settings (part 7a)
     world->set_game_name(project.info().name);
     // Changing levels (part 8): scenes load from the project, their prefabs expanded, like the first one.
     world->set_scene_path(options.scene_path);
-    world->set_scene_loader([&project, &prefabs](std::string_view path) -> Result<scene::Scene> {
-        auto file = project.resolve(path);
-        if (!file) return std::unexpected(file.error());
-        auto loaded = scene::Scene::load(*file);
-        if (!loaded) return std::unexpected(loaded.error());
-        return scene::expand_prefabs(*loaded, prefabs.resolver()).scene;
-    }, [&project](std::string_view path) {
+    world->set_scene_loader(load_scene, [&project](std::string_view path) {
         auto file = project.resolve(path);
         std::error_code ec;
         return file && file->extension() == ".noorscene" && stdfs::is_regular_file(*file, ec);

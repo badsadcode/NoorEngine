@@ -3,6 +3,7 @@
 #include "noor/runtime/persist.h"
 #include "noor/runtime/script_api.h"
 #include "noor/runtime/world.h"
+#include "noor/scene/rooms.h"
 
 #include <algorithm>
 #include <chrono>
@@ -108,6 +109,9 @@ void World::swap_scene() {
         if (!kept.contains(e.id)) destroy(e.id);
     flush_destroyed();
 
+    // Its rooms (part 8b), made from their scenes.
+    for (const auto& problem : scene::expand_rooms(*loaded, scene_loader_)) NOOR_LOG_WARN("Level", "{}: {}", change.path, problem);
+
     // The new level.
     const std::string from = std::exchange(scene_path_, change.path);
     scene_.id = loaded->id;
@@ -140,6 +144,32 @@ void World::swap_scene() {
     ++level_stats_.changes;
     level_stats_.last_swap_ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
     NOOR_LOG_INFO("Level", "{} -> {} ({:.1f} ms; {} kept)", from, change.path, level_stats_.last_swap_ms, kept.size());
+}
+
+Result<Guid> World::add_scene(std::string_view path, math::Vec3 position, math::Quat rotation, std::optional<Guid> parent,
+                              std::optional<Guid> id) {
+    if (!scene_loader_) return fail(ErrorCode::Unsupported, "this game can't add scenes here (nothing loads them)");
+    if (scene_exists_ && !scene_exists_(path)) return fail(ErrorCode::NotFound, std::format("add_scene: there's no scene \"{}\" in the project", path));
+    if (parent && !find(*parent)) parent.reset();
+    scene::Entity room;
+    room.id = id ? *id : next_spawn_id();
+    if (find(room.id)) return fail(ErrorCode::AlreadyExists, std::format("add_scene: {} is already in the level", room.id.to_string()));
+    const auto slash = path.find_last_of('/');
+    std::string name(slash == std::string_view::npos ? path : path.substr(slash + 1));
+    if (name.ends_with(".noorscene")) name.resize(name.size() - std::string_view(".noorscene").size());
+    room.name = "Room " + name;
+    room.parent = parent;
+    room.transform.position = position;
+    room.transform.rotation = rotation;
+    room.components["room"] = {{"scene", std::string(path)}};
+    std::vector<std::string> problems;
+    auto contents = scene::room_contents(room, scene_loader_, problems);
+    if (contents.empty() && !problems.empty()) return fail(ErrorCode::NotFound, problems.front());
+    for (const auto& p : problems) NOOR_LOG_WARN("Level", "{}", p);
+    const Guid made = room.id;
+    spawn(std::move(room));
+    for (auto& e : contents) spawn(std::move(e));
+    return made;
 }
 
 void World::arrive() {

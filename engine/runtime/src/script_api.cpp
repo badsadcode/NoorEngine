@@ -530,7 +530,20 @@ std::variant<asset::Json, std::string> levels(World& w, const asset::Json& reque
         if (auto why = w.change_scene(std::move(change))) return *why;
         return asset::Json(true);
     }
-    return std::format("levels: no op \"{}\" (change, current)", op);
+    if (op == "add") {  // a room (part 8b)
+        const auto vec = [&request](const char* key) {
+            const auto& v = request.contains(key) ? request[key] : asset::Json();
+            return v.is_array() && v.size() == 3 ? math::Vec3{v[0].get<float>(), v[1].get<float>(), v[2].get<float>()} : math::Vec3{0, 0, 0};
+        };
+        std::optional<Guid> parent;
+        if (request.contains("parent") && request["parent"].is_string())
+            if (auto g = Guid::parse(request["parent"].get<std::string>())) parent = *g;
+        const std::string path = request.contains("path") && request["path"].is_string() ? request["path"].get<std::string>() : std::string();
+        auto made = w.add_scene(path, vec("position"), quat_from_euler(vec("euler")), parent);
+        if (!made) return made.error().message;
+        return asset::Json{{"entity", made->to_string()}};
+    }
+    return std::format("levels: no op \"{}\" (change, current, add)", op);
 }
 
 std::variant<asset::Json, std::string> input(World& w, const asset::Json& request) {

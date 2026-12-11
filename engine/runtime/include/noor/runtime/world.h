@@ -283,6 +283,11 @@ public:
         double last_swap_ms = 0;  // what the last one cost (loading the scene, ending the old level, starting the new)
     };
     [[nodiscard]] const LevelStats& level_stats() const noexcept { return level_stats_; }
+    // Rooms (part 8b; scene/rooms.h): another scene added into this level, under a new entity at `position`, turned by
+    // `rotation` (local to `parent` if given). Returns the room entity (destroy it to take the room away); its contents
+    // start next frame. `id`: the room's own id (a saved level putting a room back); none: the next spawn id.
+    [[nodiscard]] Result<Guid> add_scene(std::string_view path, math::Vec3 position = {}, math::Quat rotation = {},
+                                         std::optional<Guid> parent = std::nullopt, std::optional<Guid> id = std::nullopt);
     // How black the screen is now (0..1): the fade's rectangle, drawn over the HUD.
     [[nodiscard]] float fade_alpha() const noexcept { return fade_alpha_; }
 

@@ -46,7 +46,7 @@ function(play name lang scene frames)
 endfunction()
 
 # The tour.
-set(trip "Level1>Level2>Level3>Level1>Level2>Level3; coins 1; level 1 remembered true; level page true; players 1; loaded into Level3")
+set(trip "Level1>Level2>Level3>Level1>Level2>Level3; coins 1; level 1 remembered true; level page true; players 1; loaded into Level3; rooms true")
 foreach(lang IN ITEMS lua csharp)
     if(lang STREQUAL "lua")
         play(tour_lua lua Scenes/Start.noorscene 120)

@@ -612,6 +612,16 @@ public sealed class ComponentsEditor : StackPanel
             DockPanel.SetDock(label, Avalonia.Controls.Dock.Left);
             body.Children.Add(new DockPanel { Children = { label, only } });
         }
+        else if (type == "room" && value is JsonObject roomValue && editable)
+        {
+            body.Children.Add(new TextBlock
+            {
+                Text = "A room: the scene below, placed here. Its contents are shown in the viewport and made from the scene " +
+                       "each time (they aren't saved in this scene). Move or turn this entity to move the room.",
+                FontSize = 11, TextWrapping = TextWrapping.Wrap, Classes = { "muted" },
+            });
+            body.Children.Add(FieldRow(type, "scene", "scene", roomValue["scene"]));
+        }
         else if (type == "keep" && editable)
         {
             body.Children.Add(new TextBlock
@@ -1060,7 +1070,18 @@ public sealed class ComponentsEditor : StackPanel
         // Kept between levels (gameplay foundations part 8): the entity and everything under it stay through a change.
         var keep = new MenuItem { Header = "Kept between levels (keep)", IsEnabled = _entity?.Components.ContainsKey("keep") == false };
         keep.Click += (_, _) => SetComponent("keep", new JsonObject());
-        button.Flyout = new MenuFlyout { Items = { lua, csharp, physics, sound, shapes, page, persist, keep, marker, custom } };
+        // A room: another scene inside this one, under this entity (gameplay foundations part 8b).
+        var room = new MenuItem { Header = "Room (another scene)…", IsEnabled = _entity?.Components.ContainsKey("room") == false };
+        room.Click += async (_, _) =>
+        {
+            if (TopLevel.GetTopLevel(this) is not Window owner) return;
+            var scenes = _doc.SceneFiles;
+            var hint = scenes.Count > 0 ? $"Scenes: {string.Join(", ", scenes.Take(6))}" : "Make one with File ▸ New Scene";
+            var path = await Dialogs.Prompt(owner, "Add room", $"The scene this entity holds, placed where it is. {hint}", scenes.FirstOrDefault() ?? "Scenes/Room.noorscene");
+            if (string.IsNullOrWhiteSpace(path)) return;
+            SetComponent("room", new JsonObject { ["scene"] = path.Trim() });
+        };
+        button.Flyout = new MenuFlyout { Items = { lua, csharp, physics, sound, shapes, page, persist, keep, room, marker, custom } };
         return button;
     }
 

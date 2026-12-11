@@ -34,7 +34,7 @@ that use all of it; every existing golden and yardstick unchanged.
 | 6 ✅ | **Game UI**: retained widgets (panel, label, button, image, slider, toggle, list, text box), layout (anchors, stacks, grids), themes, **focus and keyboard / gamepad navigation**; `.noorui` files built in a UI editor or from scripts; it lives in the display's picture (2D part 6) | A pause menu and an inventory made in the editor work with mouse, keyboard and gamepad; layout at three resolutions by readback; cost of 500 widgets measured |
 | 6b ✅ | **Gamepads and rebinding**: SDL gamepads in the input map (buttons, sticks, triggers, dead zones), several players, hot-plugging, rebinding at run time from a settings menu (saved) | A simulated gamepad drives the platformer and the menus; a pad unplugged and back; rebinding survives a restart |
 | 7 ✅ | **Saving and loading**: `noor.save(slot, table)` / `noor.load(slot)` (versioned JSON in the user's save folder, written atomically, a backup kept); a `persist` component that saves chosen entities' state (transform, chosen fields) and restores it; settings saved apart from games | A save from one version loads in the next (a migration test); a crash while saving loses nothing (the atomic write, simulated); a level restored to the bit |
-| 8 | **Levels**: `noor.change_scene(path)` with a fade and a loading screen, additive scenes (load a room into the level), entities that survive a change (`"keep": true`, Godot's autoload), spawn points | Three levels walked through and back with the game's state intact; no leaks across 100 changes; the first frame after a change measured |
+| 8 ✅ | **Levels**: `noor.change_scene(path)` with a fade and a loading screen, additive scenes (load a room into the level), entities that survive a change (`"keep": true`, Godot's autoload), spawn points | Three levels walked through and back with the game's state intact; no leaks across 100 changes; the first frame after a change measured |
 | 9 | **Navigation and agents**: navmeshes baked from colliders and terrain (Recast/Detour, zlib licence), a `nav_agent` component (path following, simple avoidance, off-mesh links for jumps and ladders), grid paths for tilemaps (2D, isometric); the navmesh drawn in the editor, baked by a button and by `noor_cli` | Agents reach their goals round obstacles in 3D and on a tilemap; paths against hand-made answers; a crowd of 100 agents measured; built game identical |
 | 10 | **Samples, templates and review**: NoorPlatformer grows a respawn, a pause menu, a second level and a saved best time; NoorIsometric grows enemies that find their way to Coth and a door to a second room; a 3D sample (Alden on Hillside, or NoorFPS-lite) gets a menu, saving and a companion who follows by navmesh; templates **First-Person** and **Third-Person** (spec 24.1), made of these | The gate |
 
@@ -386,6 +386,30 @@ count time spent waiting for the disk.
 
 Exceptions: the swap's frame does all the loading (no background loading: 9A's streaming); additive rooms are 8b; in
 the editor's Play, another level's CSG is as it was last cooked.
+
+## Part 8b result (2026-12-11)
+Done. **Rooms**: another scene inside the level under one entity (a `room` component, `{"scene": path}`;
+`scene/rooms.h`): its entities placed under it with ids derived from the room's (the same scene many times, the same ids
+every run), rooms in rooms (8 deep; a scene holding itself refused). Placed in the editor (Inspector ▸ Add component ▸
+**Room (another scene)**; the viewport shows the contents, made from the scene each time) and filled when a level starts
+or arrives; added while playing with `noor.add_scene(path, position, euler, parent)` / C#'s `Noor.AddScene`
+(`World::add_scene`), taken away by destroying the room's entity. **Saves and level memory remember rooms**: rooms there
+then come back (made from their scenes, what persisted in them as it was), rooms added since go.
+
+Proved: contents, derived ids, parents, nested rooms, a room holding itself and a missing scene reported; a room added
+while playing carried by its entity's place and turn and taken away whole; a level's rooms filled on arrival; a saved
+level bringing back an added room (its coin still picked up) and taking away one added after the save (unit,
+`test_rooms.cpp`); in the tour (Lua in the project, C# in a built game) a room placed in Level1 is there, a shop added
+in Level3 (its gem picked up) comes back with the save loaded from Level2 (`player.levels`); the Inspector adds a room
+and undo removes it (smoke test).
+
+Exceptions: CSG brushes inside rooms (cooked models are kept by entity id; a room's ids are made as it arrives); a
+room's lights and sky join the level's.
+
+## Part 8: done
+Levels: changing scenes with fades and a loading page, kept entities and spawn points, levels and saves remembering
+what persisted, and rooms added into a level in the editor or while playing; Lua and C#, editor's Play and built
+games. Next: part 9, navigation.
 
 ## Highest risks (settle early)
 

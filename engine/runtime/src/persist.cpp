@@ -61,9 +61,24 @@ std::optional<std::unordered_set<std::string>> restorable(const Json& entity, co
 
 } // namespace
 
+// The rooms in the level now (part 8b): saved by which scene and where, their contents made again from it.
+Json rooms_of(World& w, bool without_kept) {
+    Json rooms = Json::array();
+    std::unordered_set<Guid> kept;
+    for (const auto& e : w.scene().entities) {
+        if (e.has("keep") || (e.parent && kept.contains(*e.parent))) {
+            kept.insert(e.id);
+            if (without_kept) continue;
+        }
+        if (e.has("room") && !w.being_destroyed(e.id)) rooms.push_back(scene::entity_to_json(e));
+    }
+    return rooms;
+}
+
 Json capture(World& w, bool leaving) {
     const auto list = persisted(w, leaving);
-    if (list.empty() && !leaving) return nullptr;
+    Json rooms = rooms_of(w, leaving);
+    if (list.empty() && rooms.empty() && !leaving) return nullptr;
     // Copies first: scripts' on_save may do anything, even spawn (the list points into the scene).
     std::vector<scene::Entity> copies;
     copies.reserve(list.size());
@@ -77,7 +92,7 @@ Json capture(World& w, bool leaving) {
         entities.push_back(std::move(record));
     }
     return Json{{"scene", w.scene().id.to_string()}, {"path", w.scene_path()}, {"spawned", w.spawned_count()},
-                {"entities", std::move(entities)}};
+                {"entities", std::move(entities)}, {"rooms", std::move(rooms)}};
 }
 
 std::optional<std::string> restore_problem(const World& w, const Json& captured) {
@@ -102,6 +117,38 @@ void restore_entities(World& w, const Json& captured) {
     const auto& records = captured["entities"];
     std::unordered_map<std::string, const Json*> saved;
     for (const auto& r : records) saved[r["entity"].value("id", std::string())] = &r["entity"];
+
+    // 0. Rooms (part 8b): the ones there then are there again (made from their scenes), the ones added since go. Before
+    // the rest, so what persists inside a room is found where the save expects it.
+    if (captured.contains("rooms") && captured["rooms"].is_array()) {
+        std::unordered_set<Guid> saved_rooms;
+        for (const auto& r : captured["rooms"]) {
+            auto room = scene::entity_from_json(r, "save");
+            if (!room) continue;
+            saved_rooms.insert(room->id);
+            if (auto* have = w.find(room->id)) {
+                have->transform = room->transform;
+                continue;
+            }
+            const std::string path = room->components.contains("room") ? room->components["room"].value("scene", std::string()) : std::string();
+            auto made = w.add_scene(path, room->transform.position, room->transform.rotation, room->parent, room->id);
+            if (!made) {
+                NOOR_LOG_WARN("Save", "room '{}': {}", room->name, made.error().describe());
+                continue;
+            }
+            if (auto* e = w.find(*made)) e->transform = room->transform;  // its scale too, exactly
+        }
+        std::unordered_set<Guid> kept;
+        std::vector<Guid> gone;
+        for (const auto& e : w.scene().entities) {
+            if (e.has("keep") || (e.parent && kept.contains(*e.parent))) {
+                kept.insert(e.id);
+                continue;
+            }
+            if (e.has("room") && !saved_rooms.contains(e.id)) gone.push_back(e.id);
+        }
+        for (const auto& id : gone) w.destroy(id);
+    }
 
     // 1. What persists now but didn't then: gone (the frame flushes it before anything starts). Kept entities (part 8)
     // are the player's, not the level's: a level's memory never removes them.

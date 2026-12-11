@@ -137,6 +137,36 @@
           "color": "#2F6F73"
         }
       }
+    },
+    {
+      "id": "7e5d0000-0008-4e00-8000-000000011006",
+      "name": "Shop corner",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          4,
+          0,
+          -3
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "room": {
+          "scene": "Scenes/Shop.noorscene"
+        }
+      }
     }
   ]
 }

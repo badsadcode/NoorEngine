@@ -77,6 +77,8 @@ line); the game keeps running.
 | `Saves.Save(slot, data, version = 1)`, `Saves.Load(slot, restore = true)` | Saved games: any object or `JsonNode`; `Load` gives `Saves.Game?` (`Data`, `Info`, `As<T>()`), null if there's none; the level's persisted entities come back next frame unless `restore` is false ([Saving](SAVING.md), rt API v20) |
 | `Saves.List()`, `Saves.Delete(slot)`, `Saves.Settings()`, `Saves.SaveSettings(obj)` | Every save, newest first; deleting one; the player's settings, apart from saves |
 | `Noor.ChangeScene(path, fade = 0, loading = null, spawn = null)`, `Noor.Scene`, `Noor.ChangingScene` | Changing levels ([Levels](LEVELS.md), rt API v21) |
+| `Noor.AddScene(path, position = null, euler = null, parent = null)` | Another scene in this level as a room: its `Entity` ([Levels](LEVELS.md#rooms-another-scene-inside-this-one)) |
+| `Entity.FromIdText(text)` | The entity with that id text (`IdText`'s form) |
 
 ## `Entity`
 
