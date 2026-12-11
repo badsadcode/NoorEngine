@@ -93,6 +93,7 @@ running. A hook that runs longer than 0.25 s is stopped (endless loops).
 | `noor.change_scene(path [, {fade, loading, spawn}])` | Changes the level: `true`, or `false` and why. Kept entities stay, players go to `spawn` ([Levels](LEVELS.md)) |
 | `noor.scene()` | The level's path, and whether a change is on its way |
 | `noor.nav.path(from, to [, reach])` | The way on the level's navmesh: a list of points (vectors) and whether it reaches the goal; `nil` if an end is nowhere near it ([Navigation](NAVIGATION.md)) |
+| `noor.nav.move(e, point)`, `noor.nav.stop(e)`, `noor.nav.agent(e)` | Agents (a `nav_agent` component): walk there by themselves; stop; `{state, velocity, link}`. Their entity sends `arrived`, `unreachable`, `blocked`, `nav_link` ([Navigation](NAVIGATION.md#agents-walking-by-themselves)) |
 | `noor.nav.closest(point [, reach])`, `noor.nav.info()` | The nearest walkable point (or `nil`); the navmesh's tiles, polygons and whether it was cooked |
 | `noor.add_scene(path [, position [, euler [, parent]]])` | Adds another scene into this level as a room: its entity (destroy it to take the room away), or `nil` and why ([Levels](LEVELS.md#rooms-another-scene-inside-this-one)) |
 | `noor.raycast(origin, direction, max_distance [, ignore])` | The first physics body hit: `{entity, point, normal, distance}`, or `nil` |

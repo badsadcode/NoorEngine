@@ -148,6 +148,11 @@ bool emitter_burst(World& w, const Guid& e, int count);
 //                                             near the navmesh
 //   {"op": "closest", "point", "reach"?}    -> [x, y, z], the nearest point on the navmesh, or null
 //   {"op": "info"}                          -> {"tiles", "polygons", "baked_ms", "cooked"}
+// Agents (part 9b; an entity with a nav_agent component):
+//   {"op": "move", "entity", "to"}          -> true: it walks there by itself; false: nowhere near the navmesh
+//   {"op": "stop", "entity"}
+//   {"op": "agent", "entity"}               -> {"state": idle / moving / arrived / unreachable / blocked, "velocity", "link"}
+// Messages from the agent's entity: "arrived", "unreachable", "blocked" ({position}), "nav_link" ({kind, id}).
 // No navmesh in this level: the reason.
 [[nodiscard]] std::variant<asset::Json, std::string> navigation(World& w, const asset::Json& request);
 

@@ -12,8 +12,11 @@
 #include "noor/runtime/world.h"
 
 #include <filesystem>
+#include <map>
 #include <memory>
 #include <optional>
+#include <string>
+#include <vector>
 
 namespace noor::game {
 
@@ -23,16 +26,28 @@ namespace noor::game {
 // Nothing if no entity has a navmesh component (the level doesn't use navigation).
 [[nodiscard]] std::optional<Result<nav::Settings>> level_nav_settings(const std::filesystem::path& project_root, const scene::Scene& scene);
 
-// What the level's navmesh is baked from: the static world's triangles (physics::PhysicsSystem::static_triangles).
-[[nodiscard]] nav::Geometry nav_geometry(runtime::World& world);
+// What the level's navmesh is baked from: the static world's triangles (physics::PhysicsSystem::static_triangles), and
+// its links (part 9b): each entity with a `nav_link` component, from where it is to its "end" ([x, y, z] in its own
+// space), "radius" (0.5), "both_ways" (true), "kind" (what scripts hear when an agent takes it: "jump", "ladder"...).
+// Links are numbered in scene order; `kinds` gets each one's kind.
+[[nodiscard]] nav::Geometry nav_geometry(runtime::World& world, std::vector<std::string>* kinds = nullptr);
 
+// Agents (part 9b): an entity with a `nav_agent` component walks the navmesh by itself once a script says where
+// (api::navigation "move"): {"speed": 3.5, "acceleration": 8, "radius" and "height" (the navmesh's), "avoidance": true,
+// "stopping_distance": 0.1, "turn": true (faces where it walks)}. It moves on the fixed step, keeps its height above the
+// navmesh, and sends from its own entity: "arrived", "unreachable", "blocked" ({position}), and "nav_link" ({kind, id})
+// as it takes a link. It moves the entity itself: not together with a character controller.
 class NavigationSystem final : public runtime::System {
 public:
-    explicit NavigationSystem(std::filesystem::path project_root) : root_(std::move(project_root)) {}
+    explicit NavigationSystem(std::filesystem::path project_root);
+    ~NavigationSystem() override;
     [[nodiscard]] std::string_view name() const override { return "navigation"; }
     void attached(runtime::World& world) override;
-    // At the first frame of each level (physics has made its bodies by then): the navmesh, cooked or baked.
+    // At the first frame of each level (physics has made its bodies by then): the navmesh, cooked or baked; agents join.
     void update(runtime::World& world, double dt) override;
+    void fixed_update(runtime::World& world, double fixed_dt) override;
+    void entity_started(runtime::World& world, scene::Entity& entity) override;
+    void entity_destroyed(runtime::World& world, const scene::Entity& entity) override;
 
     [[nodiscard]] const nav::NavMesh* mesh() const noexcept { return mesh_.get(); }
     struct Stats {
@@ -42,14 +57,28 @@ public:
     };
     [[nodiscard]] const Stats& stats() const noexcept { return stats_; }
 
+    [[nodiscard]] std::size_t agent_count() const noexcept { return agents_.size(); }
+
 private:
     void prepare(runtime::World& world);
+    void join(runtime::World& world, const Guid& entity);
     std::variant<asset::Json, std::string> answer(runtime::World& world, const asset::Json& request);
 
     std::filesystem::path root_;
     std::optional<Guid> level_;  // the level the navmesh is for
     bool uses_navigation_ = false;
     std::unique_ptr<nav::NavMesh> mesh_;
+    std::unique_ptr<nav::Crowd> crowd_;
+    std::vector<std::string> link_kinds_;
+    struct Agent {
+        int index = -1;
+        float height_above = 0.0f;  // the entity's height over the navmesh where it joined
+        bool turn = true;
+        nav::AgentState::Goal goal = nav::AgentState::Goal::Idle;
+        std::optional<std::uint32_t> link;
+    };
+    std::map<Guid, Agent> agents_;   // ordered: the same order every run
+    std::vector<Guid> waiting_;      // started before the navmesh was ready
     Stats stats_;
 };
 

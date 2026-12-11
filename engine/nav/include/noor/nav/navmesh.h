@@ -42,10 +42,21 @@ struct Settings {
 // From JSON (missing fields keep their defaults); what's wrong, if something is.
 [[nodiscard]] Result<Settings> settings_from_json(const asset::Json& j);
 
-// The world to bake: triangles in world space (any winding: walkable means facing up; others are walls).
+// A way the navmesh's walking can't find by itself (part 9b): a jump across a gap, a ladder, a drop. Agents use it like
+// any other step on a path, and say when they're on it (to play a jump or a climb).
+struct Link {
+    math::Vec3 start{0, 0, 0}, end{0, 0, 0};  // world space, each near the navmesh (within `radius`)
+    float radius = 0.5f;                      // how near its ends must be to the walkable surface
+    bool both_ways = true;
+    std::uint32_t id = 0;                     // the caller's own number for it (agents report it)
+};
+
+// The world to bake: triangles in world space, front faces counter-clockwise seen from outside (glTF's and Jolt's way):
+// walkable is facing up. And the links.
 struct Geometry {
     std::vector<math::Vec3> positions;
     std::vector<std::uint32_t> indices;  // triangle list
+    std::vector<Link> links;
 };
 
 struct Tile {
@@ -101,7 +112,54 @@ public:
     [[nodiscard]] Geometry triangles() const;
 
 private:
+    friend class Crowd;
     NavMesh();
+    struct Impl;
+    std::unique_ptr<Impl> impl_;
+};
+
+// Agents walking a navmesh by themselves (part 9b; Detour's crowd): each follows its path, slows to arrive, steers round
+// the others, and takes links. Step it at a fixed rate (the game's fixed step) and the same steps give the same walk.
+struct AgentParams {
+    float radius = 0.4f;
+    float height = 1.8f;
+    float speed = 3.5f;          // m/s at most
+    float acceleration = 8.0f;   // m/s²
+    bool avoidance = true;       // steers round other agents (off: walks through them)
+    float stopping_distance = 0.1f;  // arrived when this close to the destination (or stopped within `radius` of it:
+                                     // others standing round the spot keep it from the exact point)
+    float blocked_after = 4.0f;      // seconds without getting anywhere before it's blocked
+};
+
+struct AgentState {
+    // Blocked: hasn't got anywhere (half a metre) for `blocked_after` seconds: others standing in its way in a tight
+    // spot (the crowd can't ask them to step aside). It stops; a script can pick another spot or try again.
+    enum class Goal : std::uint8_t { Idle, Moving, Arrived, Unreachable, Blocked } goal = Goal::Idle;
+    math::Vec3 position{0, 0, 0};
+    math::Vec3 velocity{0, 0, 0};
+    std::optional<std::uint32_t> link;  // on a link now: its id
+};
+
+class Crowd {
+public:
+    // Up to `max_agents` agents no wider than `max_radius` on `mesh` (which must outlive the crowd).
+    [[nodiscard]] static Result<std::unique_ptr<Crowd>> create(const NavMesh& mesh, int max_agents, float max_radius);
+    ~Crowd();
+    Crowd(const Crowd&) = delete;
+    Crowd& operator=(const Crowd&) = delete;
+
+    // A new agent at `position` (moved onto the navmesh): its index, or nothing if it's nowhere near it or there's no room.
+    [[nodiscard]] std::optional<int> add(math::Vec3 position, const AgentParams& params);
+    void remove(int agent);
+    // Walks to `destination` (the nearest navmesh point to it). False if it's nowhere near the navmesh.
+    bool move(int agent, math::Vec3 destination);
+    void stop(int agent);
+    void step(float dt);
+    [[nodiscard]] AgentState state(int agent) const;
+    [[nodiscard]] int count() const;
+
+private:
+    Crowd();
     struct Impl;
     std::unique_ptr<Impl> impl_;
 };

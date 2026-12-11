@@ -9,4 +9,5 @@ noor_add_module(nav
     PRIVATE_DEPS
         RecastNavigation::Recast
         RecastNavigation::Detour
+        RecastNavigation::DetourCrowd
 )

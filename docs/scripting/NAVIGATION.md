@@ -21,6 +21,49 @@ Vector3? spot = Nav.Closest(clickPoint);
 as close to it as the walker can get. Both take an optional **reach** (metres, default 2): how far an end may be from
 the navmesh and still count.
 
+## Agents: walking by themselves
+
+Give a character a **`nav_agent`** component (Inspector ▸ Add component ▸ Navigation ▸ Navigation agent), tell it
+where to go, and it walks there: along the navmesh, slowing to arrive, steering round other agents, taking links.
+
+```lua
+local guard = noor.find("Guard")
+noor.nav.move(guard, vector.create(12, 0, 4))           -- true, or false and why
+guard:on("arrived", function(d) noor.log("there") end)
+guard:on("nav_link", function(d) guard:play_animation(d.kind) end)   -- "jump", "ladder"...
+noor.nav.stop(guard)
+noor.nav.agent(guard).state                             -- "idle", "moving", "arrived", "unreachable", "blocked"
+```
+
+```csharp
+var guard = Noor.Find("Guard")!;
+Nav.Move(guard, new Vector3(12, 0, 4));
+On(guard, "arrived", (d, _) => Log("there"));
+var (state, velocity, link) = Nav.Agent(guard);
+```
+
+| `nav_agent` field | Default | |
+|---|---|---|
+| `speed` | 3.5 | m/s at most |
+| `acceleration` | 8 | m/s² |
+| `radius`, `height` | the navmesh's | its size, for keeping apart from others |
+| `avoidance` | true | steers round other agents (off: walks through them) |
+| `stopping_distance` | 0.1 | arrived this close to the destination |
+| `turn` | true | faces where it walks (its -Z forward) |
+
+**What it says** (messages from its own entity): `arrived`, `unreachable` (the destination can't be reached: it stops
+as near as it gets), `blocked` (it hasn't got anywhere for 4 seconds: others standing in a tight spot round its goal,
+which the crowd can't ask to step aside; pick another spot or try again), and `nav_link` with the link's `kind` as it
+starts a jump or a climb. An agent stopped within its own width of a destination others crowd round counts as arrived.
+
+Agents move on the fixed step (the same in every run, and in built games), keep the height above the navmesh they
+started at (a capsule's middle stays a capsule's middle), and are moved by the navigation, not by physics: don't give
+one a character controller too.
+
+**Links**: a jump across a gap, a ladder, a drop. Put a **`nav_link`** component on an entity where it starts, with
+`"end": [x, y, z]` (where it lands, in the entity's own space), `"kind": "jump"`, and optionally `"radius"` (0.5) and
+`"both_ways"` (true). Paths and agents use it like any other step; agents say `nav_link` as they take it.
+
 ## Making a level's navmesh
 
 1. Add a **`navmesh` component** to any entity in the level (an empty one called "Navmesh" is tidy). Levels without one
@@ -53,11 +96,13 @@ The project's `Settings/navigation.json`, and any field on the `navmesh` compone
 ## Cost
 
 On the test machine Hillside (157,782 triangles of terrain and trees) bakes in about 450 ms into 421 tiles; a small
-level in a few milliseconds. A path across a simple floor of 16 tiles took about 2 µs; busier levels take longer (not
+level in a few milliseconds. A crowd of 100 agents crossing an open floor in two groups: a step 0.2 to 0.3 ms on average,
+0.5 ms at worst; 94 arrived and 6 were blocked (boxed into pockets by agents already standing at their goals). A path across a simple floor of 16 tiles took about 2 µs; busier levels take longer (not
 measured yet). Cooked, a level starts without baking at all.
 
 ## Not yet
 
-Agents that walk by themselves, avoid each other and take jumps and ladders (9b); grid paths on tilemaps (9c); seeing
+Grid paths on tilemaps (9c); seeing
 the navmesh in the editor and a Bake button (9d); rooms added while playing (part 8b) aren't in the navmesh until it's
-baked with them; one agent size per level. How it's built: [ADR-042](../decisions/ADR-042-navigation.md).
+baked with them; one agent size per level; agents moved by physics (a character controller walking a path: for now, a
+script can follow `noor.nav.path`'s points); agents asking others to make way. How it's built: [ADR-042](../decisions/ADR-042-navigation.md).

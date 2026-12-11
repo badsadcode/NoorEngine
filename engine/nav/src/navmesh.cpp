@@ -5,6 +5,7 @@
 #include "noor/foundation/sha256.h"
 
 #include <DetourCommon.h>
+#include <DetourCrowd.h>
 #include <DetourNavMesh.h>
 #include <DetourNavMeshBuilder.h>
 #include <DetourNavMeshQuery.h>
@@ -62,6 +63,8 @@ Result<Settings> settings_from_json(const Json& j) {
 namespace {
 
 constexpr std::uint16_t kWalkFlag = 1;
+constexpr std::uint16_t kLinkFlag = 2;
+constexpr unsigned char kLinkArea = 1;
 
 // Recast's messages go to our log (errors only: its progress chatter isn't wanted).
 class Context final : public rcContext {
@@ -94,6 +97,11 @@ struct Input {
     std::vector<float> verts;  // xyz
     std::vector<int> tris;
     float bmin[3]{}, bmax[3]{};
+    // The links, as Detour takes them (every tile gets all of them; Detour keeps the ones that start in it).
+    std::vector<float> link_verts, link_radius;
+    std::vector<unsigned short> link_flags;
+    std::vector<unsigned char> link_areas, link_dirs;
+    std::vector<unsigned int> link_ids;
 };
 
 // One tile: Detour's data, or nothing walkable. `tris` are this tile's triangles (indices into the input's).
@@ -170,6 +178,13 @@ Result<std::vector<std::uint8_t>> build_tile(Context& ctx, const Input& in, cons
     params.detailVertsCount = b.dmesh->nverts;
     params.detailTris = b.dmesh->tris;
     params.detailTriCount = b.dmesh->ntris;
+    params.offMeshConVerts = in.link_verts.empty() ? nullptr : in.link_verts.data();
+    params.offMeshConRad = in.link_radius.empty() ? nullptr : in.link_radius.data();
+    params.offMeshConFlags = in.link_flags.empty() ? nullptr : in.link_flags.data();
+    params.offMeshConAreas = in.link_areas.empty() ? nullptr : in.link_areas.data();
+    params.offMeshConDir = in.link_dirs.empty() ? nullptr : in.link_dirs.data();
+    params.offMeshConUserID = in.link_ids.empty() ? nullptr : in.link_ids.data();
+    params.offMeshConCount = static_cast<int>(in.link_ids.size());
     params.walkableHeight = s.agent_height;
     params.walkableRadius = s.agent_radius;
     params.walkableClimb = s.max_climb;
@@ -198,6 +213,9 @@ std::string bake_key(const Geometry& geometry, const Settings& settings) {
     h.update(settings.to_json().dump());
     h.update(std::string_view(reinterpret_cast<const char*>(geometry.positions.data()), geometry.positions.size() * sizeof(math::Vec3)));
     h.update(std::string_view(reinterpret_cast<const char*>(geometry.indices.data()), geometry.indices.size() * sizeof(std::uint32_t)));
+    for (const auto& l : geometry.links)
+        h.update(std::format("link {} {} {} {} {} {} {} {} {}\n", l.start.x, l.start.y, l.start.z, l.end.x, l.end.y, l.end.z, l.radius,
+                             l.both_ways, l.id));
     const auto digest = h.finish();
     std::string out;
     for (const auto b : digest) out += std::format("{:02x}", b);
@@ -222,6 +240,14 @@ Result<Baked> bake(const Geometry& geometry, const Settings& settings, BakeStats
         in.tris.push_back(static_cast<int>(i));
     }
     rcCalcBounds(in.verts.data(), static_cast<int>(geometry.positions.size()), in.bmin, in.bmax);
+    for (const auto& l : geometry.links) {
+        in.link_verts.insert(in.link_verts.end(), {l.start.x, l.start.y, l.start.z, l.end.x, l.end.y, l.end.z});
+        in.link_radius.push_back(l.radius);
+        in.link_flags.push_back(kLinkFlag);
+        in.link_areas.push_back(kLinkArea);
+        in.link_dirs.push_back(l.both_ways ? DT_OFFMESH_CON_BIDIR : 0);
+        in.link_ids.push_back(l.id);
+    }
     baked.origin = {in.bmin[0], in.bmin[1], in.bmin[2]};
     int gw = 0, gh = 0;
     rcCalcGridSize(in.bmin, in.bmax, settings.cell_size, &gw, &gh);
@@ -356,7 +382,7 @@ Result<std::unique_ptr<NavMesh>> NavMesh::create(const Baked& baked) {
     }
     d.query = dtAllocNavMeshQuery();
     if (!d.query || dtStatusFailed(d.query->init(d.mesh, 4096))) return fail(ErrorCode::Unknown, "navmesh: Detour's query couldn't start");
-    d.filter.setIncludeFlags(kWalkFlag);
+    d.filter.setIncludeFlags(kWalkFlag | kLinkFlag);
     d.filter.setExcludeFlags(0);
     return nm;
 }
@@ -433,6 +459,187 @@ Geometry NavMesh::triangles() const {
         }
     }
     return g;
+}
+
+// ---- Agents (part 9b) ----
+
+struct Crowd::Impl {
+    dtCrowd* crowd = nullptr;
+    const NavMesh* mesh = nullptr;
+    struct Agent {
+        AgentParams params;
+        AgentState::Goal goal = AgentState::Goal::Idle;
+        math::Vec3 destination{0, 0, 0};
+        std::optional<std::uint32_t> link;
+        bool on_link = false;
+        math::Vec3 anchor{0, 0, 0};  // where it was when it last got somewhere
+        float waiting = 0.0f;        // seconds since then
+    };
+    std::vector<Agent> agents;
+    ~Impl() { dtFreeCrowd(crowd); }
+
+    // The link an agent stepping onto one at `at` is on: the one with an end nearest to it.
+    std::optional<std::uint32_t> link_near(const float* at) const {
+        const dtNavMesh* m = mesh->impl_->mesh;
+        std::optional<std::uint32_t> best;
+        float best_d = 1e30f;
+        for (int i = 0; i < m->getMaxTiles(); ++i) {
+            const dtMeshTile* t = m->getTile(i);
+            if (!t || !t->header) continue;
+            for (int c = 0; c < t->header->offMeshConCount; ++c) {
+                const dtOffMeshConnection& con = t->offMeshCons[c];
+                for (int e = 0; e < 2; ++e) {
+                    const float d = dtVdist(at, &con.pos[e * 3]);
+                    if (d < best_d) {
+                        best_d = d;
+                        best = con.userId;
+                    }
+                }
+            }
+        }
+        return best;
+    }
+};
+
+Crowd::Crowd() : impl_(std::make_unique<Impl>()) {}
+Crowd::~Crowd() = default;
+
+Result<std::unique_ptr<Crowd>> Crowd::create(const NavMesh& mesh, int max_agents, float max_radius) {
+    std::unique_ptr<Crowd> c(new Crowd());
+    auto& d = *c->impl_;
+    d.mesh = &mesh;
+    d.crowd = dtAllocCrowd();
+    if (!d.crowd || !d.crowd->init(std::max(1, max_agents), std::max(0.05f, max_radius), mesh.impl_->mesh))
+        return fail(ErrorCode::Unknown, "navigation: Detour's crowd couldn't start");
+    d.crowd->getEditableFilter(0)->setIncludeFlags(kWalkFlag | kLinkFlag);
+    // Avoidance as Recast's own demo has it at its best ("high"): more velocity samples, finer steering.
+    dtObstacleAvoidanceParams p = *d.crowd->getObstacleAvoidanceParams(0);
+    p.velBias = 0.5f;
+    p.adaptiveDivs = 7;
+    p.adaptiveRings = 3;
+    p.adaptiveDepth = 3;
+    d.crowd->setObstacleAvoidanceParams(3, &p);
+    d.agents.resize(static_cast<std::size_t>(std::max(1, max_agents)));
+    return c;
+}
+
+std::optional<int> Crowd::add(math::Vec3 position, const AgentParams& params) {
+    auto& d = *impl_;
+    const float pos[3] = {position.x, position.y, position.z};
+    dtPolyRef ref = 0;
+    float near[3];
+    d.crowd->getNavMeshQuery()->findNearestPoly(pos, d.crowd->getQueryHalfExtents(), d.crowd->getFilter(0), &ref, near);
+    if (!ref) return std::nullopt;
+    dtCrowdAgentParams ap{};
+    ap.radius = params.radius;
+    ap.height = params.height;
+    ap.maxAcceleration = params.acceleration;
+    ap.maxSpeed = params.speed;
+    ap.collisionQueryRange = params.radius * 12.0f;
+    ap.pathOptimizationRange = params.radius * 30.0f;
+    ap.updateFlags = DT_CROWD_ANTICIPATE_TURNS | DT_CROWD_OPTIMIZE_VIS | DT_CROWD_OPTIMIZE_TOPO;
+    if (params.avoidance) ap.updateFlags |= DT_CROWD_OBSTACLE_AVOIDANCE | DT_CROWD_SEPARATION;
+    ap.obstacleAvoidanceType = 3;
+    ap.separationWeight = 2.0f;
+    ap.queryFilterType = 0;
+    const int idx = d.crowd->addAgent(near, &ap);
+    if (idx < 0) return std::nullopt;
+    d.agents[static_cast<std::size_t>(idx)] = {params, AgentState::Goal::Idle, {near[0], near[1], near[2]}, std::nullopt, false};
+    return idx;
+}
+
+void Crowd::remove(int agent) {
+    if (agent < 0 || agent >= static_cast<int>(impl_->agents.size())) return;
+    impl_->crowd->removeAgent(agent);
+    impl_->agents[static_cast<std::size_t>(agent)] = {};
+}
+
+bool Crowd::move(int agent, math::Vec3 destination) {
+    auto& d = *impl_;
+    if (agent < 0 || agent >= static_cast<int>(d.agents.size()) || !d.crowd->getAgent(agent)->active) return false;
+    const float pos[3] = {destination.x, destination.y, destination.z};
+    dtPolyRef ref = 0;
+    float near[3];
+    d.crowd->getNavMeshQuery()->findNearestPoly(pos, d.crowd->getQueryHalfExtents(), d.crowd->getFilter(0), &ref, near);
+    auto& a = d.agents[static_cast<std::size_t>(agent)];
+    if (!ref || !d.crowd->requestMoveTarget(agent, ref, near)) {
+        a.goal = AgentState::Goal::Unreachable;
+        return false;
+    }
+    a.goal = AgentState::Goal::Moving;
+    a.destination = {near[0], near[1], near[2]};
+    const dtCrowdAgent* ca = d.crowd->getAgent(agent);
+    a.anchor = {ca->npos[0], ca->npos[1], ca->npos[2]};
+    a.waiting = 0.0f;
+    return true;
+}
+
+void Crowd::stop(int agent) {
+    if (agent < 0 || agent >= static_cast<int>(impl_->agents.size())) return;
+    impl_->crowd->resetMoveTarget(agent);
+    impl_->agents[static_cast<std::size_t>(agent)].goal = AgentState::Goal::Idle;
+}
+
+void Crowd::step(float dt) {
+    auto& d = *impl_;
+    d.crowd->update(dt, nullptr);
+    for (int i = 0; i < static_cast<int>(d.agents.size()); ++i) {
+        const dtCrowdAgent* a = d.crowd->getAgent(i);
+        if (!a || !a->active) continue;
+        auto& mine = d.agents[static_cast<std::size_t>(i)];
+        // Links: which one, as the agent steps onto it.
+        const bool on_link = a->state == DT_CROWDAGENT_STATE_OFFMESH;
+        if (on_link && !mine.on_link) mine.link = d.link_near(a->npos);
+        if (!on_link) mine.link.reset();
+        mine.on_link = on_link;
+        if (mine.goal != AgentState::Goal::Moving || on_link) continue;
+        if (a->targetState == DT_CROWDAGENT_TARGET_FAILED) {
+            mine.goal = AgentState::Goal::Unreachable;
+            d.crowd->resetMoveTarget(i);
+            continue;
+        }
+        if (a->targetState != DT_CROWDAGENT_TARGET_VALID) continue;  // still finding its way
+        const float* end = a->corridor.getTarget();
+        const float to_end = std::hypot(a->npos[0] - end[0], a->npos[2] - end[2]);
+        // Getting nowhere: half a metre from where it was at least every `blocked_after` seconds, or blocked. (Moved,
+        // not nearer: going round a wall takes it further from its goal for a while.)
+        if (std::hypot(a->npos[0] - mine.anchor.x, a->npos[2] - mine.anchor.z) > 0.5f) {
+            mine.anchor = {a->npos[0], a->npos[1], a->npos[2]};
+            mine.waiting = 0.0f;
+        } else if ((mine.waiting += dt) > mine.params.blocked_after && to_end > mine.params.radius) {
+            mine.goal = AgentState::Goal::Blocked;
+            d.crowd->resetMoveTarget(i);
+            continue;
+        }
+        if (std::abs(a->npos[1] - end[1]) > mine.params.height) continue;
+        // Close enough: within the stopping distance, or stopped within its own width of it (others standing round the
+        // spot keep it from the exact point: as near as they let it is arrived).
+        const float speed = std::hypot(a->vel[0], a->vel[2]);
+        if (to_end > mine.params.stopping_distance && !(to_end <= mine.params.radius && speed < 0.25f)) continue;
+        // At the end of its path: the destination, or as near to it as the navmesh allows.
+        mine.goal = a->partial ? AgentState::Goal::Unreachable : AgentState::Goal::Arrived;
+        d.crowd->resetMoveTarget(i);
+    }
+}
+
+AgentState Crowd::state(int agent) const {
+    AgentState s;
+    if (agent < 0 || agent >= static_cast<int>(impl_->agents.size())) return s;
+    const dtCrowdAgent* a = impl_->crowd->getAgent(agent);
+    if (!a || !a->active) return s;
+    const auto& mine = impl_->agents[static_cast<std::size_t>(agent)];
+    s.goal = mine.goal;
+    s.position = {a->npos[0], a->npos[1], a->npos[2]};
+    s.velocity = {a->vel[0], a->vel[1], a->vel[2]};
+    s.link = mine.link;
+    return s;
+}
+
+int Crowd::count() const {
+    int n = 0;
+    for (int i = 0; i < static_cast<int>(impl_->agents.size()); ++i)
+        if (const dtCrowdAgent* a = impl_->crowd->getAgent(i); a && a->active) ++n;
+    return n;
 }
 
 } // namespace noor::nav

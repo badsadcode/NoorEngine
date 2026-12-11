@@ -435,6 +435,31 @@ Exceptions: agents, avoidance and off-mesh links are 9b; tilemap grids 9c; the e
 rooms added while playing aren't in the navmesh; one agent size per level; a level change makes the new level's
 navmesh (as its first frame starts) but that isn't tested separately yet.
 
+## Part 9b result (2026-12-11)
+Done. **Agents**: an entity with a `nav_agent` component walks the navmesh by itself once a script says where
+(`noor.nav.move(e, point)`, C#'s `Nav.Move`; `stop`, `agent`), with Detour's crowd (`nav::Crowd`): following its path,
+slowing to arrive, steering round other agents (avoidance and separation as Recast's demo has them at best), on the fixed
+step, keeping its height above the navmesh, facing where it walks. Its entity says `arrived`, `unreachable`, `blocked`
+(no half metre of progress in 4 s: boxed in by others standing round its goal) and `nav_link` (`{kind, id}`) as it takes
+a link. **Links**: a `nav_link` component (`end`, `kind`, `radius`, `both_ways`) bakes a jump or ladder into the
+navmesh (`nav::Link`, in the bake key); paths and agents use it. The Inspector's Add component ▸ Navigation adds
+navmesh, agent and link.
+
+Proved: agents walk round a wall to their goals; 100 agents crossing in two groups never closer than 0.8 m (radius 0.4),
+every one ending arrived or told it's blocked (94 and 6), a step timed; a link across a gap taken by the path query and
+by an agent, reported while on it; a goal past a gap with no link: unreachable, stopped at the near edge; the same
+steps giving the same walk to the bit (unit, `test_crowd.cpp`); three agents sent off by a director in a real game, one
+round a wall, one over a jump link (heard as `nav_link` "jump"), one across the far floor, all arriving at their goals,
+the same line in Lua in the project and C# in a built game (`player.navigation`). Measured: a step for 100 agents 0.2 to
+0.3 ms on average, 0.5 ms at worst.
+
+Found on the way: agents can't squeeze onto exact spots others crowd round (arrived now counts stopping within the
+agent's own width), and can be boxed in by agents already standing at their goals (now `blocked`, never waiting forever);
+"no progress" is measured by moving, not by getting nearer, since going round a wall takes an agent further away first.
+
+Exceptions: agents are moved by navigation, not physics (no character controller with a nav_agent yet); no "make way" for
+agents standing in the way; tilemap grids are 9c; the editor's view of the navmesh 9d.
+
 ## Highest risks (settle early)
 
 1. **UI: our own or a library.** A retained UI with layout, focus, gamepad navigation, text input and themes is a big

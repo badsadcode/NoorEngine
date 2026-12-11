@@ -4,6 +4,18 @@ Technical, honest, newest first. "Works" means tested; anything else says what i
 
 ## [Unreleased] — Milestone 8 done (8A sky and environments, 8B particles and sprites, 8C skeletal animation, 8D water)
 
+### 2026-12-11 — Gameplay foundations, part 9b: agents and links
+**Added**
+- `nav::Crowd` (DetourCrowd): `add`, `remove`, `move`, `stop`, `step`, `state` (`AgentParams`, `AgentState` with idle,
+  moving, arrived, unreachable, blocked, and the link it's on); `nav::Link` in `Geometry` (baked as off-mesh links,
+  in the bake key).
+- `game::NavigationSystem` agents: the `nav_agent` component, joined as entities start, moved on the fixed step, the
+  messages `arrived`, `unreachable`, `blocked`, `nav_link`; `nav_link` components baked as links.
+- `api::navigation` move, stop, agent; Lua `noor.nav.move`, `stop`, `agent`; C# `Nav.Move`, `Stop`, `Agent`.
+- The editor: Inspector ▸ Add component ▸ Navigation (navmesh, agent, link), with Sparky's icons.
+
+**Tests:** `test_crowd.cpp` (4 cases, 100 agents timed); `player.navigation` adds the Agents scenes (Lua and C#).
+
 ### 2026-12-11 — Gameplay foundations, part 9a: navmeshes and paths
 **Added**
 - Recast Navigation 1.6.0 (zlib; hash-pinned, static, `DT_POLYREF64`); its licence and credit in built games.

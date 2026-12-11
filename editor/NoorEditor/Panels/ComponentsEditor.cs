@@ -1087,7 +1087,22 @@ public sealed class ComponentsEditor : StackPanel
             if (string.IsNullOrWhiteSpace(path)) return;
             SetComponent("room", new JsonObject { ["scene"] = path.Trim() });
         };
-        button.Flyout = new MenuFlyout { Items = { lua, csharp, physics, sound, shapes, page, persist, keep, room, marker, custom } };
+        // Navigation (gameplay foundations part 9): the level's navmesh, agents that walk it, links (jumps, ladders).
+        var navigation = new MenuItem { Header = "Navigation", Icon = Icons.Menu("panel-navigation") };
+        foreach (var (type, label, icon, value) in new (string, string, string, Func<JsonObject>)[]
+                 {
+                     ("navmesh", "Navmesh (this level walks)", "panel-navigation", () => new JsonObject()),
+                     ("nav_agent", "Navigation agent (walks by itself)", "comp-nav-agent",
+                      () => new JsonObject { ["speed"] = 3.5, ["avoidance"] = true }),
+                     ("nav_link", "Navigation link (a jump or ladder)", "create-spawn",
+                      () => new JsonObject { ["end"] = new JsonArray(0, 0, 2), ["kind"] = "jump" }),
+                 })
+        {
+            var item = new MenuItem { Header = label, Icon = Icons.Menu(icon), IsEnabled = _entity?.Components.ContainsKey(type) == false };
+            item.Click += (_, _) => SetComponent(type, value());
+            navigation.Items.Add(item);
+        }
+        button.Flyout = new MenuFlyout { Items = { lua, csharp, physics, sound, shapes, page, navigation, persist, keep, room, marker, custom } };
         return button;
     }
 

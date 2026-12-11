@@ -1260,6 +1260,41 @@ struct LuaScriptSystem::Impl {
                  lua_pushboolean(L, j["complete"].get<bool>());
                  return 2;
              }},
+            // noor.nav.move(e, point) -> true, or false and why: e (with a nav_agent) walks there by itself (part 9b)
+            {"move", [](lua_State* L) {
+                 const auto& e = check_entity(L, 1);
+                 const auto p = check_vec(L, 2);
+                 auto answer = api::navigation(world_of(L), Json{{"op", "move"}, {"entity", e.to_string()}, {"to", {p.x, p.y, p.z}}});
+                 if (auto* why = std::get_if<std::string>(&answer)) {
+                     lua_pushboolean(L, 0);
+                     lua_pushlstring(L, why->data(), why->size());
+                     return 2;
+                 }
+                 lua_pushboolean(L, std::get<Json>(answer).get<bool>());
+                 return 1;
+             }},
+            // noor.nav.stop(e)
+            {"stop", [](lua_State* L) {
+                 auto answer = api::navigation(world_of(L), Json{{"op", "stop"}, {"entity", check_entity(L, 1).to_string()}});
+                 if (auto* why = std::get_if<std::string>(&answer)) luaL_errorL(L, "%s", why->c_str());
+                 return 0;
+             }},
+            // noor.nav.agent(e) -> {state = "moving"..., velocity = vector, link = id or nil}
+            {"agent", [](lua_State* L) {
+                 auto answer = api::navigation(world_of(L), Json{{"op", "agent"}, {"entity", check_entity(L, 1).to_string()}});
+                 if (auto* why = std::get_if<std::string>(&answer)) luaL_errorL(L, "%s", why->c_str());
+                 const auto& j = std::get<Json>(answer);
+                 lua_createtable(L, 0, 3);
+                 lua_pushstring(L, j["state"].get<std::string>().c_str());
+                 lua_setfield(L, -2, "state");
+                 lua_pushvector(L, j["velocity"][0].get<float>(), j["velocity"][1].get<float>(), j["velocity"][2].get<float>());
+                 lua_setfield(L, -2, "velocity");
+                 if (!j["link"].is_null()) {
+                     lua_pushnumber(L, j["link"].get<double>());
+                     lua_setfield(L, -2, "link");
+                 }
+                 return 1;
+             }},
             // noor.nav.info() -> {tiles, polygons, baked_ms, cooked}
             {"info", [](lua_State* L) {
                  auto answer = api::navigation(world_of(L), Json{{"op", "info"}});

@@ -638,6 +638,24 @@ public static unsafe class Nav
         return (r["tiles"]!.GetValue<int>(), r["polygons"]!.GetValue<int>(), r["baked_ms"]!.GetValue<double>(), r["cooked"]!.GetValue<bool>());
     }
 
+    /// <summary>Agents (part 9b): `agent` (with a nav_agent component) walks to `destination` by itself. False if it's
+    /// nowhere near the navmesh. Its entity sends "arrived", "unreachable", "blocked" and "nav_link" (On(agent, ...)).</summary>
+    public static bool Move(Entity agent, Vector3 destination) =>
+        Op(new JsonObject { ["op"] = "move", ["entity"] = agent.IdText, ["to"] = Vec(destination) })!.GetValue<bool>();
+
+    /// <summary>Stops where it is.</summary>
+    public static void Stop(Entity agent) => Op(new JsonObject { ["op"] = "stop", ["entity"] = agent.IdText });
+
+    /// <summary>What the agent is doing: "idle", "moving", "arrived", "unreachable" or "blocked", its velocity, and the
+    /// link it's on (or null).</summary>
+    public static (string State, Vector3 Velocity, int? Link) Agent(Entity agent)
+    {
+        var r = Op(new JsonObject { ["op"] = "agent", ["entity"] = agent.IdText })!;
+        var v = r["velocity"]!;
+        return (r["state"]!.GetValue<string>(), new Vector3(v[0]!.GetValue<float>(), v[1]!.GetValue<float>(), v[2]!.GetValue<float>()),
+                r["link"]?.GetValue<int>());
+    }
+
     private static JsonArray Vec(Vector3 v) => new(v.X, v.Y, v.Z);
 
     private static JsonNode? Op(JsonObject request)

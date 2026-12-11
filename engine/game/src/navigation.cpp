@@ -4,7 +4,9 @@
 #include "noor/foundation/file_io.h"
 #include "noor/foundation/log.h"
 #include "noor/physics/physics.h"
+#include "noor/runtime/script_api.h"
 
+#include <cmath>
 #include <format>
 
 namespace noor::game {
@@ -38,14 +40,79 @@ std::optional<Result<nav::Settings>> level_nav_settings(const stdfs::path& proje
     return nav::settings_from_json(merged);
 }
 
-nav::Geometry nav_geometry(runtime::World& world) {
+nav::Geometry nav_geometry(runtime::World& world, std::vector<std::string>* kinds) {
     nav::Geometry g;
     if (const auto* physics = world.system<physics::PhysicsSystem>()) {
         auto t = physics->static_triangles();
         g.positions = std::move(t.positions);
         g.indices = std::move(t.indices);
     }
+    // Links (part 9b): from each nav_link entity to its "end", in its own space.
+    std::vector<Guid> ids;
+    for (const auto& e : world.scene().entities)
+        if (e.has("nav_link")) ids.push_back(e.id);
+    for (const auto& id : ids) {
+        const auto* e = world.find(id);
+        const auto& c = e->components.at("nav_link");
+        const auto m = runtime::api::world_matrix(world, id);
+        if (!m || !c.is_object()) continue;
+        const auto& end = c.value("end", Json::array({0, 0, 1}));
+        if (!end.is_array() || end.size() != 3) continue;
+        nav::Link link;
+        link.start = m->transform_point({0, 0, 0});
+        link.end = m->transform_point({end[0].get<float>(), end[1].get<float>(), end[2].get<float>()});
+        link.radius = c.value("radius", 0.5f);
+        link.both_ways = c.value("both_ways", true);
+        link.id = static_cast<std::uint32_t>(g.links.size());
+        g.links.push_back(link);
+        if (kinds) kinds->push_back(c.value("kind", std::string("link")));
+    }
     return g;
+}
+
+NavigationSystem::NavigationSystem(stdfs::path project_root) : root_(std::move(project_root)) {}
+NavigationSystem::~NavigationSystem() = default;
+
+void NavigationSystem::entity_started(runtime::World&, scene::Entity& entity) {
+    if (entity.has("nav_agent")) waiting_.push_back(entity.id);
+}
+
+void NavigationSystem::entity_destroyed(runtime::World&, const scene::Entity& entity) {
+    const auto it = agents_.find(entity.id);
+    if (it == agents_.end()) return;
+    if (crowd_) crowd_->remove(it->second.index);
+    agents_.erase(it);
+}
+
+void NavigationSystem::join(runtime::World& world, const Guid& id) {
+    const auto* e = world.find(id);
+    if (!e || !e->has("nav_agent") || agents_.contains(id) || !crowd_ || !mesh_) return;
+    const auto& c = e->components.at("nav_agent").is_object() ? e->components.at("nav_agent") : Json::object();
+    if (e->has("character") || e->has("character_controller"))
+        NOOR_LOG_WARN("Nav", "{}: a nav_agent moves its entity itself; with a character controller too, they'd fight", e->name);
+    const auto p = runtime::api::world_position(world, id);
+    if (!p) return;
+    nav::AgentParams params;
+    if (const auto s = level_nav_settings(root_, world.scene()); s && *s) {
+        params.radius = (*s)->agent_radius;
+        params.height = (*s)->agent_height;
+    }
+    params.speed = c.value("speed", params.speed);
+    params.acceleration = c.value("acceleration", params.acceleration);
+    params.radius = c.value("radius", params.radius);
+    params.height = c.value("height", params.height);
+    params.avoidance = c.value("avoidance", params.avoidance);
+    params.stopping_distance = c.value("stopping_distance", params.stopping_distance);
+    const auto index = crowd_->add(*p, params);
+    if (!index) {
+        NOOR_LOG_WARN("Nav", "{}: its nav_agent is nowhere near the navmesh (or the crowd is full): it won't walk", e->name);
+        return;
+    }
+    Agent a;
+    a.index = *index;
+    a.height_above = p->y - crowd_->state(*index).position.y;
+    a.turn = c.value("turn", true);
+    agents_[id] = a;
 }
 
 void NavigationSystem::attached(runtime::World& world) {
@@ -54,11 +121,55 @@ void NavigationSystem::attached(runtime::World& world) {
 
 void NavigationSystem::update(runtime::World& world, double) {
     if (level_ != world.scene().id) prepare(world);
+    if (mesh_ && !crowd_) {
+        // Up to 512 agents of up to 2 m across: room for crowds, a few hundred kB.
+        if (auto c = nav::Crowd::create(*mesh_, 512, 2.0f)) crowd_ = std::move(*c);
+        else NOOR_LOG_ERROR("Nav", "{}", c.error().describe());
+    }
+    if (!crowd_) {
+        waiting_.clear();  // no navmesh here: they can't walk (move says why)
+        return;
+    }
+    for (const auto& id : std::exchange(waiting_, {})) join(world, id);
+}
+
+void NavigationSystem::fixed_update(runtime::World& world, double fixed_dt) {
+    if (!crowd_ || agents_.empty()) return;
+    crowd_->step(static_cast<float>(fixed_dt));
+    using Goal = nav::AgentState::Goal;
+    std::vector<std::tuple<Guid, std::string, Json>> heard;  // sent after every agent has moved: the same order every run
+    for (auto& [id, a] : agents_) {
+        const auto s = crowd_->state(a.index);
+        if (!world.find(id)) continue;
+        const math::Vec3 at{s.position.x, s.position.y + a.height_above, s.position.z};
+        auto rotation = runtime::api::world_rotation(world, id).value_or(math::Quat{});
+        if (a.turn && std::hypot(s.velocity.x, s.velocity.z) > 0.1f)
+            rotation = math::Quat::from_axis_angle({0, 1, 0}, std::atan2(-s.velocity.x, -s.velocity.z));  // facing -Z: forward
+        runtime::api::set_world_pose(world, id, at, rotation);
+        const Json where = Json::array({at.x, at.y, at.z});
+        if (s.goal != a.goal) {
+            if (s.goal == Goal::Arrived) heard.emplace_back(id, "arrived", Json{{"position", where}});
+            else if (s.goal == Goal::Unreachable) heard.emplace_back(id, "unreachable", Json{{"position", where}});
+            else if (s.goal == Goal::Blocked) heard.emplace_back(id, "blocked", Json{{"position", where}});
+            a.goal = s.goal;
+        }
+        if (s.link && s.link != a.link) {
+            const std::string kind = *s.link < link_kinds_.size() ? link_kinds_[*s.link] : std::string("link");
+            heard.emplace_back(id, "nav_link", Json{{"kind", kind}, {"id", *s.link}});
+        }
+        a.link = s.link;
+    }
+    for (auto& [id, name, data] : heard) world.emit(id, name, data);
 }
 
 void NavigationSystem::prepare(runtime::World& world) {
     level_ = world.scene().id;
+    // Agents of the level before (kept ones still here) join this level's crowd again, below.
+    for (const auto& [id, a] : agents_) waiting_.push_back(id);
+    agents_.clear();
+    crowd_.reset();
     mesh_.reset();
+    link_kinds_.clear();
     stats_ = {};
     auto settings = level_nav_settings(root_, world.scene());
     uses_navigation_ = settings.has_value();
@@ -67,7 +178,7 @@ void NavigationSystem::prepare(runtime::World& world) {
         NOOR_LOG_ERROR("Nav", "{}: {}", world.scene().name, settings->error().describe());
         return;
     }
-    const auto geometry = nav_geometry(world);
+    const auto geometry = nav_geometry(world, &link_kinds_);
     const std::string key = nav::bake_key(geometry, **settings);
     const auto file = cooked_nav_path(root_, world.scene().id);
     if (auto bytes = fs::read_file(file)) {
@@ -117,6 +228,35 @@ std::variant<Json, std::string> NavigationSystem::answer(runtime::World& world, 
         const auto c = mesh_->closest(*p, reach);
         return c ? Json::array({c->x, c->y, c->z}) : Json(nullptr);
     }
+    // Agents (part 9b): {"op": "move", "entity", "to"}, {"op": "stop", "entity"}, {"op": "agent", "entity"}.
+    if (op == "move" || op == "stop" || op == "agent") {
+        const auto id = request.contains("entity") && request["entity"].is_string() ? Guid::parse(request["entity"].get<std::string>())
+                                                                                     : Result<Guid>(std::unexpected(Error{ErrorCode::InvalidArgument, ""}));
+        if (!id) return std::format("{}: \"entity\" is an entity", op);
+        if (std::ranges::find(waiting_, *id) != waiting_.end()) update(world, 0.0);  // started this frame: it joins now
+        const auto a = agents_.find(*id);
+        if (a == agents_.end()) {
+            const auto* e = world.find(*id);
+            return e && !e->has("nav_agent") ? std::format("{} has no nav_agent component", e->name)
+                                             : std::format("{} isn't walking the navmesh (it's nowhere near it)", e ? e->name : id->to_string());
+        }
+        if (op == "stop") {
+            crowd_->stop(a->second.index);
+            a->second.goal = nav::AgentState::Goal::Idle;
+            return Json(nullptr);
+        }
+        if (op == "agent") {
+            const auto s = crowd_->state(a->second.index);
+            static constexpr const char* kGoals[] = {"idle", "moving", "arrived", "unreachable", "blocked"};
+            return Json{{"state", kGoals[static_cast<int>(s.goal)]}, {"velocity", {s.velocity.x, s.velocity.y, s.velocity.z}},
+                        {"link", s.link ? Json(*s.link) : Json(nullptr)}};
+        }
+        const auto to = vec("to");
+        if (!to) return std::string("move: \"to\" is [x, y, z]");
+        const bool ok = crowd_->move(a->second.index, *to);
+        a->second.goal = ok ? nav::AgentState::Goal::Moving : nav::AgentState::Goal::Unreachable;
+        return Json(ok);
+    }
     if (op == "path") {
         const auto from = vec("from"), to = vec("to");
         if (!from || !to) return std::string("path: \"from\" and \"to\" are [x, y, z]");
@@ -126,7 +266,7 @@ std::variant<Json, std::string> NavigationSystem::answer(runtime::World& world, 
         for (const auto& p : path->points) points.push_back({p.x, p.y, p.z});
         return Json{{"points", std::move(points)}, {"complete", path->complete}};
     }
-    return std::format("navigation: no op \"{}\" (path, closest, info)", op);
+    return std::format("navigation: no op \"{}\" (path, closest, info, move, stop, agent)", op);
 }
 
 Result<std::optional<nav::BakeStats>> cook_navigation(runtime::World& world, const stdfs::path& project_root) {
