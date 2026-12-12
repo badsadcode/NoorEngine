@@ -533,6 +533,11 @@ built games. Next: part 10.
   script moved him (root motion is back on; the test watches his hips). Not yet: the camera doesn't avoid trees and
   walls; Coth only follows (he doesn't help find pages).
 - **10d Templates**: First-Person and Third-Person (spec 24.1), made from those samples.
+  **10d result (2026-12-12): done.** Templates First-Person (the yard, a controller with a camera, interactions: a
+  door and a lamp used with E) and Third-Person (Ward, an orbiting camera, idle/walk/run), made from the editor's own
+  player scripts. Proved by `cli.template_FirstPerson` / `_ThirdPerson`: made by `noor_cli new`, played under validation;
+  the door opens with a pad's E; Ward walks with his hips over him. Not here: choosing Lua or C# when creating (the
+  templates are Lua), Empty 3D and the other spec 24.1 templates.
 - **10e The gate**: the milestone reviewed against its table, docs and numbers checked, what's left written down.
 
 ## Highest risks (settle early)

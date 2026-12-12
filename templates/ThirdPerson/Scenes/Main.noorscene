@@ -1,0 +1,1275 @@
+{
+  "noor_scene": 2,
+  "id": "f1ee9ef9-f41c-4b1e-8e33-231bbf16f5eb",
+  "name": "Main",
+  "entities": [
+    {
+      "id": "d9ffab4e-fa7d-5fc7-825b-60f46d63574f",
+      "name": "Sun",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0.0,
+          20.0,
+          0.0
+        ],
+        "rotation": [
+          -0.33000001311302185,
+          0.30000001192092896,
+          0.10999999940395355,
+          0.8899999856948853
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {
+        "light": {
+          "type": "directional",
+          "color": "#FFF1DE",
+          "illuminance": 100000,
+          "shadows": true
+        }
+      }
+    },
+    {
+      "id": "c93cfe88-f7b6-5e61-b9bf-ce54107361bb",
+      "name": "Ground",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0.0,
+          -0.25,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            30,
+            0.5,
+            30
+          ],
+          "color": "#5E7A4A",
+          "roughness": 0.85
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            30,
+            0.5,
+            30
+          ]
+        }
+      }
+    },
+    {
+      "id": "d2666dee-264d-5b96-98dc-e7531fe366cd",
+      "name": "Wall north",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0.0,
+          1.0,
+          -15.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            30,
+            2,
+            0.5
+          ],
+          "color": "#8C8478",
+          "roughness": 0.85
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            30,
+            2,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "5e3d9755-3fa4-573b-a6bb-3296d827038e",
+      "name": "Wall south",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0.0,
+          1.0,
+          15.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            30,
+            2,
+            0.5
+          ],
+          "color": "#8C8478",
+          "roughness": 0.85
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            30,
+            2,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "5871c582-2870-5964-82bb-e02fc470ad6a",
+      "name": "Wall west",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -15.0,
+          1.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            0.5,
+            2,
+            30
+          ],
+          "color": "#8C8478",
+          "roughness": 0.85
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            0.5,
+            2,
+            30
+          ]
+        }
+      }
+    },
+    {
+      "id": "c70ecf7b-862f-5e37-8727-8b91916bd285",
+      "name": "Wall east",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          15.0,
+          1.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            0.5,
+            2,
+            30
+          ],
+          "color": "#8C8478",
+          "roughness": 0.85
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            0.5,
+            2,
+            30
+          ]
+        }
+      }
+    },
+    {
+      "id": "49b9947b-7abe-5879-a225-04ea3159a6ef",
+      "name": "Crate 1",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -5.0,
+          0.5,
+          -6.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "color": "#8A5A34",
+          "roughness": 0.85
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "564839e0-6b6f-5ed0-afae-03046a2d5f6d",
+      "name": "Crate 2",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -6.199999809265137,
+          0.5,
+          -5.199999809265137
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "color": "#8A5A34",
+          "roughness": 0.85
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "4cf2ee6f-3e14-50cc-99b3-27c08c30df18",
+      "name": "Crate 3",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          6.0,
+          0.5,
+          4.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "color": "#8A5A34",
+          "roughness": 0.85
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "ce1dce7a-6ef2-55b0-a356-ac296c091031",
+      "name": "Ramp",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          8.0,
+          0.75,
+          -6.0
+        ],
+        "rotation": [
+          0.21639999747276306,
+          0.0,
+          0.0,
+          0.9763000011444092
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            3,
+            0.3,
+            6
+          ],
+          "color": "#8C8478",
+          "roughness": 0.85
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            3,
+            0.3,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "id": "bdc31aa7-5def-5708-9747-60e9e13ba72c",
+      "name": "Step 1",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -8.0,
+          0.15000000596046448,
+          6.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            3,
+            0.3,
+            0.8
+          ],
+          "color": "#8C8478",
+          "roughness": 0.85
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            3,
+            0.3,
+            0.8
+          ]
+        }
+      }
+    },
+    {
+      "id": "d75a3b76-0287-59a6-8ccc-f73e923d6ec0",
+      "name": "Step 2",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -8.0,
+          0.44999998807907104,
+          5.199999809265137
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            3,
+            0.8999999999999999,
+            0.8
+          ],
+          "color": "#8C8478",
+          "roughness": 0.85
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            3,
+            0.8999999999999999,
+            0.8
+          ]
+        }
+      }
+    },
+    {
+      "id": "e79334ac-2b94-53c3-8803-e8e812808c89",
+      "name": "Step 3",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -8.0,
+          0.75,
+          4.400000095367432
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            3,
+            1.5,
+            0.8
+          ],
+          "color": "#8C8478",
+          "roughness": 0.85
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            3,
+            1.5,
+            0.8
+          ]
+        }
+      }
+    },
+    {
+      "id": "ae2eb7e5-136b-5ec1-8713-dc487cd9ecd9",
+      "name": "Step 4",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -8.0,
+          1.0499999523162842,
+          3.5999999046325684
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            3,
+            2.0999999999999996,
+            0.8
+          ],
+          "color": "#8C8478",
+          "roughness": 0.85
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            3,
+            2.0999999999999996,
+            0.8
+          ]
+        }
+      }
+    },
+    {
+      "id": "91f983b5-4574-5ae9-967e-a778c72f7a7a",
+      "name": "Player",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0.0,
+          0.05000000074505806,
+          6.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {
+        "character": {
+          "radius": 0.3,
+          "height": 1.8,
+          "step_height": 0.4,
+          "max_slope": 50
+        },
+        "script": {
+          "file": "Scripts/ThirdPersonPlayer.luau",
+          "params": {
+            "walk_speed": 1.6,
+            "run_speed": 4,
+            "jump_speed": 5,
+            "look_sensitivity": 0.12
+          }
+        }
+      }
+    },
+    {
+      "id": "fe1a9ed4-9a93-52fd-8de0-925908ad6e36",
+      "name": "CameraRig",
+      "layer": "default",
+      "tags": [],
+      "parent": "91f983b5-4574-5ae9-967e-a778c72f7a7a",
+      "transform": {
+        "position": [
+          0.0,
+          1.5,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {}
+    },
+    {
+      "id": "f029b613-611a-5f91-a540-a633a98987ec",
+      "name": "Camera",
+      "layer": "default",
+      "tags": [],
+      "parent": "fe1a9ed4-9a93-52fd-8de0-925908ad6e36",
+      "transform": {
+        "position": [
+          0.0,
+          0.30000001192092896,
+          4.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {
+        "camera": {
+          "fov": 60,
+          "near": 0.05,
+          "ev100": 14
+        },
+        "audio_listener": {}
+      }
+    },
+    {
+      "id": "b2623087-553e-4d2e-8b37-37382790c0ef",
+      "name": "Ward",
+      "layer": "default",
+      "tags": [],
+      "parent": "91f983b5-4574-5ae9-967e-a778c72f7a7a",
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {
+        "model": {
+          "asset": "7c58b101-7a27-405c-9669-1aaf8131b744",
+          "nodes": [
+            "019114f5-9595-43ab-b508-7ed9249fa848",
+            "a5556240-866c-4469-a6ce-c40e69b44f01",
+            "efe48321-5dac-4fde-bb3c-e4ff4628f343",
+            "9c0cf04f-a19e-4aec-a3ef-eb92b11c3b4e",
+            "74825b91-d239-4a43-871e-5b2db282a328",
+            "55ab9f46-4f9f-4cde-9155-27153a6a32b3",
+            "1e9d797e-0c4c-4bf9-b7a2-89f7c1495649",
+            "3a849520-b45f-4308-a752-afd33b2f3569",
+            "1c40383f-ba27-4a52-a18f-bb1ceaf9a5c9",
+            "d020941d-519d-4e56-bc23-1f3a7f351871",
+            "5878e3bd-4d30-47c4-923e-2f9d1d53f0f2",
+            "0c3c646a-e626-4e23-9618-20e0ace10827",
+            "fc22f6ce-9006-4afc-b3f1-96e810ed5ea9",
+            "d25bcbc6-25b7-4b3f-a74e-ecb5b3552f98",
+            "02d294ab-4078-4dad-b6eb-afcfb2642269",
+            "823531d4-c346-4d9d-8663-0005498b67c4",
+            "b79d6e11-9692-4267-8c0b-122f3a73de08",
+            "768255c8-8057-43a8-983f-fa524217585a"
+          ]
+        },
+        "animator": {
+          "controller": "f2a738f2-6cb0-49c7-9907-d05ba2ac43f6",
+          "parameters": {
+            "speed": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "019114f5-9595-43ab-b508-7ed9249fa848",
+      "name": "Ward",
+      "layer": "default",
+      "tags": [],
+      "parent": "b2623087-553e-4d2e-8b37-37382790c0ef",
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {
+        "mesh": {
+          "asset": "7c58b101-7a27-405c-9669-1aaf8131b744",
+          "mesh_index": 0,
+          "skin": 0,
+          "joints": [
+            "a5556240-866c-4469-a6ce-c40e69b44f01",
+            "efe48321-5dac-4fde-bb3c-e4ff4628f343",
+            "9c0cf04f-a19e-4aec-a3ef-eb92b11c3b4e",
+            "74825b91-d239-4a43-871e-5b2db282a328",
+            "55ab9f46-4f9f-4cde-9155-27153a6a32b3",
+            "1e9d797e-0c4c-4bf9-b7a2-89f7c1495649",
+            "3a849520-b45f-4308-a752-afd33b2f3569",
+            "1c40383f-ba27-4a52-a18f-bb1ceaf9a5c9",
+            "d020941d-519d-4e56-bc23-1f3a7f351871",
+            "5878e3bd-4d30-47c4-923e-2f9d1d53f0f2",
+            "0c3c646a-e626-4e23-9618-20e0ace10827",
+            "fc22f6ce-9006-4afc-b3f1-96e810ed5ea9",
+            "d25bcbc6-25b7-4b3f-a74e-ecb5b3552f98",
+            "02d294ab-4078-4dad-b6eb-afcfb2642269",
+            "823531d4-c346-4d9d-8663-0005498b67c4",
+            "b79d6e11-9692-4267-8c0b-122f3a73de08",
+            "768255c8-8057-43a8-983f-fa524217585a"
+          ]
+        }
+      }
+    },
+    {
+      "id": "a5556240-866c-4469-a6ce-c40e69b44f01",
+      "name": "DEF-hips",
+      "layer": "default",
+      "tags": [],
+      "parent": "b2623087-553e-4d2e-8b37-37382790c0ef",
+      "transform": {
+        "position": [
+          0.0,
+          0.949999988079071,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {}
+    },
+    {
+      "id": "efe48321-5dac-4fde-bb3c-e4ff4628f343",
+      "name": "DEF-spine",
+      "layer": "default",
+      "tags": [],
+      "parent": "a5556240-866c-4469-a6ce-c40e69b44f01",
+      "transform": {
+        "position": [
+          0.0,
+          0.15000000596046448,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {}
+    },
+    {
+      "id": "9c0cf04f-a19e-4aec-a3ef-eb92b11c3b4e",
+      "name": "DEF-chest",
+      "layer": "default",
+      "tags": [],
+      "parent": "efe48321-5dac-4fde-bb3c-e4ff4628f343",
+      "transform": {
+        "position": [
+          0.0,
+          0.20000000298023224,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {}
+    },
+    {
+      "id": "74825b91-d239-4a43-871e-5b2db282a328",
+      "name": "DEF-neck",
+      "layer": "default",
+      "tags": [],
+      "parent": "9c0cf04f-a19e-4aec-a3ef-eb92b11c3b4e",
+      "transform": {
+        "position": [
+          0.0,
+          0.20000000298023224,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {}
+    },
+    {
+      "id": "55ab9f46-4f9f-4cde-9155-27153a6a32b3",
+      "name": "DEF-head",
+      "layer": "default",
+      "tags": [],
+      "parent": "74825b91-d239-4a43-871e-5b2db282a328",
+      "transform": {
+        "position": [
+          0.0,
+          0.07999999821186066,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {}
+    },
+    {
+      "id": "1e9d797e-0c4c-4bf9-b7a2-89f7c1495649",
+      "name": "DEF-upper_arm.L",
+      "layer": "default",
+      "tags": [],
+      "parent": "9c0cf04f-a19e-4aec-a3ef-eb92b11c3b4e",
+      "transform": {
+        "position": [
+          0.20000000298023224,
+          0.15000000596046448,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {}
+    },
+    {
+      "id": "3a849520-b45f-4308-a752-afd33b2f3569",
+      "name": "DEF-forearm.L",
+      "layer": "default",
+      "tags": [],
+      "parent": "1e9d797e-0c4c-4bf9-b7a2-89f7c1495649",
+      "transform": {
+        "position": [
+          0.2800000011920929,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {}
+    },
+    {
+      "id": "1c40383f-ba27-4a52-a18f-bb1ceaf9a5c9",
+      "name": "DEF-hand.L",
+      "layer": "default",
+      "tags": [],
+      "parent": "3a849520-b45f-4308-a752-afd33b2f3569",
+      "transform": {
+        "position": [
+          0.25999999046325684,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {}
+    },
+    {
+      "id": "d020941d-519d-4e56-bc23-1f3a7f351871",
+      "name": "DEF-upper_arm.R",
+      "layer": "default",
+      "tags": [],
+      "parent": "9c0cf04f-a19e-4aec-a3ef-eb92b11c3b4e",
+      "transform": {
+        "position": [
+          -0.20000000298023224,
+          0.15000000596046448,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {}
+    },
+    {
+      "id": "5878e3bd-4d30-47c4-923e-2f9d1d53f0f2",
+      "name": "DEF-forearm.R",
+      "layer": "default",
+      "tags": [],
+      "parent": "d020941d-519d-4e56-bc23-1f3a7f351871",
+      "transform": {
+        "position": [
+          -0.2800000011920929,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {}
+    },
+    {
+      "id": "0c3c646a-e626-4e23-9618-20e0ace10827",
+      "name": "DEF-hand.R",
+      "layer": "default",
+      "tags": [],
+      "parent": "5878e3bd-4d30-47c4-923e-2f9d1d53f0f2",
+      "transform": {
+        "position": [
+          -0.25999999046325684,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {}
+    },
+    {
+      "id": "fc22f6ce-9006-4afc-b3f1-96e810ed5ea9",
+      "name": "DEF-thigh.L",
+      "layer": "default",
+      "tags": [],
+      "parent": "a5556240-866c-4469-a6ce-c40e69b44f01",
+      "transform": {
+        "position": [
+          0.10000000149011612,
+          -0.029999999329447746,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {}
+    },
+    {
+      "id": "d25bcbc6-25b7-4b3f-a74e-ecb5b3552f98",
+      "name": "DEF-shin.L",
+      "layer": "default",
+      "tags": [],
+      "parent": "fc22f6ce-9006-4afc-b3f1-96e810ed5ea9",
+      "transform": {
+        "position": [
+          0.0,
+          -0.41999998688697815,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {}
+    },
+    {
+      "id": "02d294ab-4078-4dad-b6eb-afcfb2642269",
+      "name": "DEF-foot.L",
+      "layer": "default",
+      "tags": [],
+      "parent": "d25bcbc6-25b7-4b3f-a74e-ecb5b3552f98",
+      "transform": {
+        "position": [
+          0.0,
+          -0.41999998688697815,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {}
+    },
+    {
+      "id": "823531d4-c346-4d9d-8663-0005498b67c4",
+      "name": "DEF-thigh.R",
+      "layer": "default",
+      "tags": [],
+      "parent": "a5556240-866c-4469-a6ce-c40e69b44f01",
+      "transform": {
+        "position": [
+          -0.10000000149011612,
+          -0.029999999329447746,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {}
+    },
+    {
+      "id": "b79d6e11-9692-4267-8c0b-122f3a73de08",
+      "name": "DEF-shin.R",
+      "layer": "default",
+      "tags": [],
+      "parent": "823531d4-c346-4d9d-8663-0005498b67c4",
+      "transform": {
+        "position": [
+          0.0,
+          -0.41999998688697815,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {}
+    },
+    {
+      "id": "768255c8-8057-43a8-983f-fa524217585a",
+      "name": "DEF-foot.R",
+      "layer": "default",
+      "tags": [],
+      "parent": "b79d6e11-9692-4267-8c0b-122f3a73de08",
+      "transform": {
+        "position": [
+          0.0,
+          -0.41999998688697815,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": {}
+    }
+  ]
+}

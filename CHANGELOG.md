@@ -4,6 +4,19 @@ Technical, honest, newest first. "Works" means tested; anything else says what i
 
 ## [Unreleased] — Milestone 8 done (8A sky and environments, 8B particles and sprites, 8C skeletal animation, 8D water)
 
+### 2026-12-12 — Gameplay foundations, part 10d: First-Person and Third-Person templates
+**Added**
+- Templates **First-Person** (a walled yard; a character controller with a camera at eye height; interactions:
+  `Scripts/Interact.luau` on the camera calls `interact()` on what's tagged `interactable` when E is pressed, with a
+  door on a kinematic hinge turned by a tween, and a lamp) and **Third-Person** (the yard; Ward on a character
+  controller, a camera rig that orbits behind him, idle/walk/run by speed). Both use the editor's own player scripts
+  (taken from `EntityTemplates.cs` when the templates are made, so Create ▸ Player and the templates stay one code).
+  `noor_cli templates`, `noor_cli new --template FirstPerson` and the editor's New Project list them.
+
+**Tests:** `cli.template_FirstPerson` and `cli.template_ThirdPerson` (made by `noor_cli new`, played under validation);
+First-Person: a pad's West (E) opens the door; Third-Person: the stick walks Ward forward and his hips stay over him
+(Ward's clips play in place: Create ▸ Player has no rubber-banding).
+
 ### 2026-12-12 — Gameplay foundations, part 10c: Alden's lost map
 **Added**
 - `samples/Hillside/Scenes/Hillside_Adventure.noorscene` (`tools/samples/add_hillside_adventure.py`): Alden Wayfarer

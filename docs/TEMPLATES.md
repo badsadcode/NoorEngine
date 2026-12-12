@@ -1,6 +1,7 @@
 # Project templates
 
-Clean starting projects (spec 24.1; the first three came with the 2D foundations, part 7). A template is a small game
+Clean starting projects (spec 24.1; the first three came with the 2D foundations, part 7, the 3D two with gameplay
+foundations part 10d). A template is a small game
 that already works, made only of features any game can use, so everything in it can be read, changed or thrown away.
 
 | Template | What you get |
@@ -8,6 +9,8 @@ that already works, made only of features any game can use, so everything in it 
 | **Empty 2D** | An orthographic camera, pixel-perfect display settings (320 × 180, whole pixels), one sprite and one script |
 | **2D Platformer** | A pixel-art tilemap level (solid ground, one-way planks), the built-in `platformer` character, a follow camera, a sky |
 | **Top-Down 2D** | A tilemap meadow where water, trees and rocks block, a character steered by its own script (`"motion": "script"`) in every direction with a 4-view sprite, a follow camera |
+| **First-Person** | A walled yard (ground, crates, a ramp, steps, a sun); a character controller with a camera at eye height (walk, run, jump, mouse look); **interactions**: look at something tagged `interactable` and press E, and its script's `interact()` runs (a door on a kinematic hinge, a lamp) |
+| **Third-Person** | The same yard; Ward (NoorEngine's test character) on a character controller, a camera that orbits behind him, idle, walk and run blended by speed: the editor's Create ▸ Player (third person), as a project |
 
 ## Making a project from one
 
@@ -32,5 +35,5 @@ Saving an open project as a template from the editor ("Custom" in spec 24.1) isn
 
 ## Not yet
 
-Empty 3D, First-Person, Third-Person, Vehicle and the rest of spec 24.1 (each with the group that makes it worth
+Empty 3D, Vehicle and the rest of spec 24.1 (each with the group that makes it worth
 having); choosing C# or Lua and other options when creating; your own templates in the editor's list.

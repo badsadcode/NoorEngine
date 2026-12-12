@@ -1070,7 +1070,7 @@ if(WIN32)
         set_tests_properties(player.${lower}_built_same PROPERTIES LABELS "gpu;player;sample" TIMEOUT 120 FIXTURES_REQUIRED built_${lower})
     endforeach()
     # Project templates (2D part 7): each makes a project that plays.
-    foreach(template IN ITEMS Empty2D Platformer2D TopDown2D)
+    foreach(template IN ITEMS Empty2D Platformer2D TopDown2D FirstPerson ThirdPerson)
         add_test(NAME cli.template_${template}
             COMMAND ${CMAKE_COMMAND} -DCLI=$<TARGET_FILE:noor_cli> -DPLAYER=$<TARGET_FILE:noor_player> -DTEMPLATE=${template}
                 -DWORK=${CMAKE_CURRENT_BINARY_DIR}/template_${template} -P ${CMAKE_CURRENT_SOURCE_DIR}/template_check.cmake)

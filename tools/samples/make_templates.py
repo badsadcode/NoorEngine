@@ -7,6 +7,10 @@ Writes templates/:
   Platformer2D/  2D Platformer: a pixel-art tilemap level, the built-in platformer character, a follow camera
   TopDown2D/     Top-Down 2D: a tilemap with water and trees that block, a character you steer in every direction
                  (your own controller: "motion": "script"), a follow camera
+  FirstPerson/   First-Person (gameplay foundations part 10d): a character controller with a camera, looking with the
+                 mouse, and interactions (look at a door or a lamp, press E)
+  ThirdPerson/   Third-Person (part 10d): Ward on a character controller, a camera that orbits behind him, idle, walk
+                 and run blended by speed (built through the editor API: needs a build)
 
 Each is a small working start made only of public features (no template-only tricks). `noor_cli new <folder> <name>
 --template <id>` and the editor's New Project make projects from them. The art is drawn here, pixel by pixel (ours).
@@ -71,9 +75,9 @@ class Template:
         self.meta(p, self.gid(rel), "tileset", {})
         return self.gid(rel)
 
-    def entity(self, name, pos, comps, parent=None, scale=(1, 1, 1)):
-        e = {"id": self.gid("e " + name), "name": name, "layer": "default", "tags": [], "parent": parent,
-             "transform": {"position": list(pos), "rotation": [0, 0, 0, 1], "scale": list(scale)}, "components": comps}
+    def entity(self, name, pos, comps, parent=None, scale=(1, 1, 1), tags=(), rotation=(0, 0, 0, 1)):
+        e = {"id": self.gid("e " + name), "name": name, "layer": "default", "tags": list(tags), "parent": parent,
+             "transform": {"position": list(pos), "rotation": list(rotation), "scale": list(scale)}, "components": comps}
         self.ents.append(e)
         return e
 
@@ -353,8 +357,236 @@ Paint the map in the editor: the **2D** view and the **Tilemaps** tab.
 """)
 
 
+# ---- 3D templates (gameplay foundations part 10d) ---------------------------------------------------------------------
+def editor_script(name):
+    """A script from the editor's own templates (editor/NoorEditor/Model/EntityTemplates.cs), so Create ▸ Player and the
+    project templates start from the same code: the C# raw string `name`, its indentation taken off."""
+    import re
+    import textwrap
+    cs = (ROOT / "editor" / "NoorEditor" / "Model" / "EntityTemplates.cs").read_text(encoding="utf-8")
+    m = re.search(r'public const string ' + name + r' = """\n(.*?)\n\s*""";', cs, re.S)
+    if not m:
+        raise SystemExit(f"EntityTemplates.cs has no {name}")
+    return textwrap.dedent(m.group(1)).rstrip() + "\n"
+
+
+DISPLAY_3D = {"window": {"width": 1280, "height": 720, "mode": "windowed"}}
+YARD_COLOURS = {"ground": "#5E7A4A", "stone": "#8C8478", "wood": "#8A5A34", "accent": "#7C4DFF"}
+
+
+def yard(t):
+    """A small walled yard to try a character in: ground, a sun, walls, crates, a ramp and steps (static colliders)."""
+    def block(name, pos, size, colour, rotation=(0, 0, 0, 1)):
+        t.entity(name, pos, {"primitive": {"shape": "box", "size": list(size), "color": colour, "roughness": 0.85},
+                             "collider": {"shape": "box", "size": list(size)}}, rotation=rotation)
+    t.entity("Sun", (0, 20, 0), {"light": {"type": "directional", "color": "#FFF1DE", "illuminance": 100000, "shadows": True}},
+             rotation=(-0.33, 0.30, 0.11, 0.89))
+    block("Ground", (0, -0.25, 0), (30, 0.5, 30), YARD_COLOURS["ground"])
+    for name, pos, size in [("Wall north", (0, 1, -15), (30, 2, 0.5)), ("Wall south", (0, 1, 15), (30, 2, 0.5)),
+                            ("Wall west", (-15, 1, 0), (0.5, 2, 30)), ("Wall east", (15, 1, 0), (0.5, 2, 30))]:
+        block(name, pos, size, YARD_COLOURS["stone"])
+    for i, (x, z) in enumerate([(-5, -6), (-6.2, -5.2), (6, 4)]):
+        block(f"Crate {i + 1}", (x, 0.5, z), (1, 1, 1), YARD_COLOURS["wood"])
+    block("Ramp", (8, 0.75, -6), (3, 0.3, 6), YARD_COLOURS["stone"], rotation=(0.2164, 0, 0, 0.9763))  # 25 degrees
+    for i in range(4):
+        block(f"Step {i + 1}", (-8, 0.15 + 0.3 * i, 6 - 0.8 * i), (3, 0.3 + 0.6 * i, 0.8), YARD_COLOURS["stone"])
+
+
+def first_person():
+    t = Template("FirstPerson", "First-Person", "A character controller with a camera at eye height: walk, run, jump, look "
+                 "with the mouse, and interact (look at a door or a lamp and press E). Start here for a shooter, a "
+                 "puzzle game or a walking adventure.", 40, "9a10d000-0000-4000-8000-00000000f950")
+    yard(t)
+    player = t.entity("Player", (0, 0.05, 4.5), {  # facing the door, 2.5 m away
+        "character": {"radius": 0.3, "height": 1.8, "step_height": 0.4, "max_slope": 50},
+        "script": {"file": "Scripts/PlayerController.luau",
+                   "params": {"speed": 5, "sprint": 1.8, "jump_speed": 5, "look_sensitivity": 0.12}}})
+    t.entity("Camera", (0, 1.6, 0), {"camera": {"fov": 70, "near": 0.05, "ev100": 14}, "audio_listener": {},
+                                     "script": {"file": "Scripts/Interact.luau", "params": {"reach": 3}}}, parent=player["id"])
+    # A door in a wall: the hinge is a kinematic body (scripts move it), its collider and panel off to one side.
+    t.entity("Door wall left", (-2.25, 1.25, 2), {"primitive": {"shape": "box", "size": [3.5, 2.5, 0.3], "color": "#9A8F80"},
+                                                  "collider": {"shape": "box", "size": [3.5, 2.5, 0.3]}})
+    t.entity("Door wall right", (2.25, 1.25, 2), {"primitive": {"shape": "box", "size": [3.5, 2.5, 0.3], "color": "#9A8F80"},
+                                                  "collider": {"shape": "box", "size": [3.5, 2.5, 0.3]}})
+    hinge = t.entity("Door", (-0.5, 1.1, 2), {
+        "rigidbody": {"type": "kinematic"},
+        "collider": {"shape": "box", "size": [1.0, 2.2, 0.1], "offset": [0.5, 0, 0]},
+        "script": {"file": "Scripts/Door.luau", "params": {"open_angle": 100, "seconds": 0.6}}}, tags=["interactable"])
+    t.entity("Door panel", (0.5, 0, 0), {"primitive": {"shape": "box", "size": [1.0, 2.2, 0.08], "color": YARD_COLOURS["wood"]}},
+             parent=hinge["id"])
+    lamp = t.entity("Lamp", (4, 1.0, 6), {
+        "primitive": {"shape": "box", "size": [0.4, 0.4, 0.4], "color": "#FFD27A"},
+        "collider": {"shape": "box", "size": [0.4, 0.4, 0.4]},
+        "light": {"type": "point", "color": "#FFC870", "intensity": 3000, "range": 8},
+        "script": {"file": "Scripts/Lamp.luau"}}, tags=["interactable"])
+    t.entity("Lamp post", (4, 0.4, 6), {"primitive": {"shape": "box", "size": [0.12, 0.8, 0.12], "color": "#3A3550"}})
+    t.write("Scripts/PlayerController.luau", editor_script("PlayerScript"))
+    t.write("Scripts/Interact.luau", '''-- Interact (a NoorEngine template): what you look at, within reach, is interactable when it has the tag
+-- "interactable" and its script has an interact() function. A dot in the middle of the screen; looking at something
+-- you can use shows "E: <its name>"; E (or a pad's West button) calls its interact(player).
+-- Params: reach (metres). On the camera, so it looks where you look.
+local Interact = {}
+
+function Interact:on_update()
+    local from = self.entity:world_position()
+    local hit = noor.raycast(from, self.entity:forward(), self.params.reach or 3, self.entity:parent())
+    local target = hit and hit.entity
+    if target and not target:has_tag("interactable") then target = target:parent() end  -- a part of something usable
+    if target and not target:has_tag("interactable") then target = nil end
+    noor.ui.rect(0, 0, 6, 6, { color = target and "#FFC857" or "#FFFFFFB0", anchor = "center" })
+    if target then
+        noor.ui.text("E: " .. target:name(), 0, 40, { size = 28, anchor = "center" })
+        if noor.input.pressed("interact") then target:call("interact", self.entity:parent()) end
+    end
+end
+
+return Interact
+''')
+    t.write("Scripts/Door.luau", '''-- Door (a NoorEngine template): interact() opens it, and again closes it. The entity is the hinge, a kinematic
+-- body, so tweening it turns its collider too (and pushes what's in the way). Params: open_angle (degrees), seconds.
+local Door = {}
+
+function Door:on_start()
+    self.closed = self.entity:euler().y
+    self.open = false
+end
+
+function Door:interact(by)
+    self.open = not self.open
+    local p = self.params
+    local e = self.entity:euler()
+    self.entity:tween("euler", vector.create(e.x, self.closed + (self.open and (p.open_angle or 100) or 0), e.z), p.seconds or 0.6, "ease_out")
+end
+
+return Door
+''')
+    t.write("Scripts/Lamp.luau", '''-- Lamp (a NoorEngine template): interact() switches its light off and on.
+local Lamp = {}
+
+function Lamp:on_start()
+    self.on = true
+    self.intensity = self.entity:get("light").intensity
+end
+
+function Lamp:interact(by)
+    self.on = not self.on
+    local light = self.entity:get("light")
+    light.intensity = self.on and self.intensity or 0
+    self.entity:set("light", light)
+end
+
+return Lamp
+''')
+    t.finish(DISPLAY_3D, """# First-Person
+
+A small walled yard to walk round in first person, to build from (a shooter, a puzzle game, a walking adventure):
+
+- **The player** (`Player`): a `character` controller (it walks up steps and ramps, stops at walls) with
+  `Scripts/PlayerController.luau`: **W A S D** walk, **Shift** runs, **Space** jumps; click into the game to look
+  round with the mouse (**Esc** gives the mouse back). Its child `Camera` is at eye height. The same script as the
+  editor's Create ▸ Player (first person).
+- **Interactions** (`Scripts/Interact.luau`, on the camera): look at something tagged `interactable` within reach and
+  press **E** (or a pad's West button): its script's `interact()` runs. Two to start from: **the door**
+  (`Scripts/Door.luau`: its hinge is a kinematic body, turned by a tween, so its collider turns too) and **the lamp**
+  (`Scripts/Lamp.luau`: its light off and on). Tag anything and give its script an `interact(player)` to add more.
+- **The yard** (`Scenes/Main.noorscene`): ground, walls, crates, a ramp and steps, all static colliders, and a sun.
+
+Next: [Lua API](https://github.com/badsadcode/NoorEngine/blob/main/docs/scripting/LUA_API.md),
+[Coming from Godot](https://github.com/badsadcode/NoorEngine/blob/main/docs/scripting/COMING_FROM_GODOT.md).
+""")
+
+
+def third_person():
+    """Ward on a character controller with a camera that orbits behind him. His model has to be placed the way the
+    editor places one (an entity for each of the file's nodes), so the scene is built through the editor API in a
+    scratch project, then copied into the template."""
+    import ctypes
+    import sys
+    import tempfile
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import add_hillside_storm as storm  # its API loader and execute()
+
+    t = Template("ThirdPerson", "Third-Person", "Ward, our test character, on a character controller with a camera that "
+                 "orbits behind him: idle, walk and run blended by speed. Start here for an adventure or an action game.",
+                 50, "9a10d000-0000-4000-8000-00000000f3e0")
+    chars = ROOT / "tests" / "data" / "render_scenes" / "Assets" / "Characters"
+    ward = t.dir / "Assets" / "Characters" / "Ward"
+    ward.mkdir(parents=True, exist_ok=True)
+    for src, dst in [("Ward_Anim.glb", "Ward.glb"), ("Ward.nooranim", "Ward.nooranim")]:
+        shutil.copyfile(chars / src, ward / dst)
+        shutil.copyfile(chars / (src + ".noormeta"), ward / (dst + ".noormeta"))
+    t.write("Scripts/ThirdPersonPlayer.luau", editor_script("ThirdPersonScript"))
+    yard(t)  # the entities in t.ents go in through the API below
+
+    dll = storm.load_api()
+    S, P, I = ctypes.c_char_p, ctypes.c_void_p, ctypes.c_int32
+    for name, res, args in [("noor_doc_create_project", P, [S, S]), ("noor_doc_new_scene", I, [P, S, S]),
+                            ("noor_doc_assets", S, [P, I]), ("noor_doc_scene", S, [P])]:
+        getattr(dll, name).restype = res
+        getattr(dll, name).argtypes = args
+    with tempfile.TemporaryDirectory() as scratch:
+        work = pathlib.Path(scratch) / "ThirdPerson"
+        doc = dll.noor_doc_create_project(str(work).encode(), b"ThirdPerson")
+        if not doc:
+            raise SystemExit(f"scratch project: {dll.noor_last_error().decode()}")
+        try:
+            for f in ("Assets", "Scripts"):
+                shutil.copytree(t.dir / f, work / f, dirs_exist_ok=True)
+            assets = {a["path"]: a["guid"] for a in json.loads(dll.noor_doc_assets(doc, 1))}
+            model, controller = assets["Assets/Characters/Ward/Ward.glb"], assets["Assets/Characters/Ward/Ward.nooranim"]
+            if dll.noor_doc_new_scene(doc, b"Scenes/Main.noorscene", b"Main") != 1:
+                raise SystemExit(dll.noor_last_error().decode())
+            for e in t.ents:
+                storm.execute(dll, doc, {"op": "create", "id": e["id"], "name": e["name"], "transform": e["transform"],
+                                         "components": e["components"]})
+            player = t.gid("e Player")
+            storm.execute(dll, doc, {"op": "create", "id": player, "name": "Player", "transform": {"position": [0, 0.05, 6]},
+                                     "components": {"character": {"radius": 0.3, "height": 1.8, "step_height": 0.4, "max_slope": 50},
+                                                    "script": {"file": "Scripts/ThirdPersonPlayer.luau", "params": {
+                                                        "walk_speed": 1.6, "run_speed": 4, "jump_speed": 5, "look_sensitivity": 0.12}}}})
+            rig = t.gid("e CameraRig")
+            storm.execute(dll, doc, {"op": "create", "id": rig, "name": "CameraRig", "parent": player, "transform": {"position": [0, 1.5, 0]},
+                                     "components": {}})
+            storm.execute(dll, doc, {"op": "create", "id": t.gid("e Camera"), "name": "Camera", "parent": rig,
+                                     "transform": {"position": [0, 0.3, 4.0]},
+                                     "components": {"camera": {"fov": 60, "near": 0.05, "ev100": 14}, "audio_listener": {}}})
+            before = {e["id"] for e in json.loads(dll.noor_doc_scene(doc))["entities"]}
+            storm.execute(dll, doc, {"op": "add_asset", "asset": model, "position": [0, 0.05, 6], "name": "Ward"})
+            ward_e = next(e for e in json.loads(dll.noor_doc_scene(doc))["entities"]
+                          if e["id"] not in before and e["name"] == "Ward" and e.get("parent") is None)
+            storm.execute(dll, doc, {"op": "reparent", "entity": ward_e["id"], "parent": player})
+            storm.execute(dll, doc, {"op": "set_transform", "entity": ward_e["id"], "transform": {"position": [0, 0, 0]}})
+            storm.execute(dll, doc, {"op": "set_component", "entity": ward_e["id"], "type": "animator",
+                                     "value": {"controller": controller, "parameters": {"speed": 0}}})
+            if dll.noor_doc_save_scene(doc) != 1:
+                raise SystemExit(dll.noor_last_error().decode())
+        finally:
+            dll.noor_doc_close(doc)
+        (t.dir / "Scenes").mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(work / "Scenes" / "Main.noorscene", t.dir / "Scenes" / "Main.noorscene")
+    t.write("Settings/display.json", json.dumps(DISPLAY_3D, indent=2) + "\n")
+    t.write("README.md", """# Third-Person
+
+A small walled yard to walk round in third person, to build from (an adventure, an action game):
+
+- **The player** (`Player`): a `character` controller with `Scripts/ThirdPersonPlayer.luau`: **W A S D** walk
+  (relative to where the camera looks), **Shift** runs, **Space** jumps; click into the game to orbit the camera with
+  the mouse (**Esc** gives the mouse back). The same script as the editor's Create ▸ Player (third person).
+- **Ward** (`Assets/Characters/Ward`), NoorEngine's test character, is the player's child: he turns to face where he
+  walks, and his animator's controller (`Ward.nooranim`) blends idle, walk and run by `speed`. Put your own character
+  there: any rigged glTF with idle, walk and run clips (or Ward's clips on your character: `retarget_from`).
+- **The camera**: `CameraRig` turns round the player (the script sets its angles), `Camera` sits behind and above.
+- **The yard** (`Scenes/Main.noorscene`): ground, walls, crates, a ramp and steps, all static colliders, and a sun.
+
+Next: [Animation](https://github.com/badsadcode/NoorEngine/blob/main/docs/animation/ANIMATION.md),
+[Lua API](https://github.com/badsadcode/NoorEngine/blob/main/docs/scripting/LUA_API.md).
+""")
+
+
 if __name__ == "__main__":
     empty_2d()
     platformer_2d()
     top_down_2d()
+    first_person()
+    third_person()
     print("templates written to", TEMPLATES)

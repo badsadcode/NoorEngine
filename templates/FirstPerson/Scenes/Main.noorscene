@@ -1,0 +1,973 @@
+{
+  "noor_scene": 2,
+  "id": "df75e880-fdb6-5719-9c57-0ab48524dd92",
+  "name": "Main",
+  "entities": [
+    {
+      "id": "66d1efe3-0604-5ae3-9aa0-fd15e2883aed",
+      "name": "Sun",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          20,
+          0
+        ],
+        "rotation": [
+          -0.33,
+          0.3,
+          0.11,
+          0.89
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "light": {
+          "type": "directional",
+          "color": "#FFF1DE",
+          "illuminance": 100000,
+          "shadows": true
+        }
+      }
+    },
+    {
+      "id": "f0469c8a-75a2-5093-a8e3-da5884db1153",
+      "name": "Ground",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          -0.25,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            30,
+            0.5,
+            30
+          ],
+          "color": "#5E7A4A",
+          "roughness": 0.85
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            30,
+            0.5,
+            30
+          ]
+        }
+      }
+    },
+    {
+      "id": "e42c5e01-a198-51d1-b060-6d21f5bbe2c2",
+      "name": "Wall north",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          1,
+          -15
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            30,
+            2,
+            0.5
+          ],
+          "color": "#8C8478",
+          "roughness": 0.85
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            30,
+            2,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "375658e4-f346-5f10-8bc7-fc5cbd52c9f2",
+      "name": "Wall south",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          1,
+          15
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            30,
+            2,
+            0.5
+          ],
+          "color": "#8C8478",
+          "roughness": 0.85
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            30,
+            2,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "b4f2c1e2-be0a-5ecc-abfb-87e7976342b0",
+      "name": "Wall west",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -15,
+          1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            0.5,
+            2,
+            30
+          ],
+          "color": "#8C8478",
+          "roughness": 0.85
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            0.5,
+            2,
+            30
+          ]
+        }
+      }
+    },
+    {
+      "id": "39d8ae65-5375-5e9e-88ef-72c1a7f78f58",
+      "name": "Wall east",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          15,
+          1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            0.5,
+            2,
+            30
+          ],
+          "color": "#8C8478",
+          "roughness": 0.85
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            0.5,
+            2,
+            30
+          ]
+        }
+      }
+    },
+    {
+      "id": "6c8ff1bf-0053-5df2-98f2-c27710ee60ac",
+      "name": "Crate 1",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -5,
+          0.5,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "color": "#8A5A34",
+          "roughness": 0.85
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "ecbae662-9bff-5fb1-a07e-735a37516358",
+      "name": "Crate 2",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -6.2,
+          0.5,
+          -5.2
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "color": "#8A5A34",
+          "roughness": 0.85
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "addafb38-71c2-51d7-af33-2a827fd84fec",
+      "name": "Crate 3",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          6,
+          0.5,
+          4
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "color": "#8A5A34",
+          "roughness": 0.85
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "fc3b37d2-92a9-5651-a484-af3f121e616b",
+      "name": "Ramp",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          8,
+          0.75,
+          -6
+        ],
+        "rotation": [
+          0.2164,
+          0,
+          0,
+          0.9763
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            3,
+            0.3,
+            6
+          ],
+          "color": "#8C8478",
+          "roughness": 0.85
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            3,
+            0.3,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "id": "abe1461f-014e-5cae-b7b4-0a1b02f3635a",
+      "name": "Step 1",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -8,
+          0.15,
+          6.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            3,
+            0.3,
+            0.8
+          ],
+          "color": "#8C8478",
+          "roughness": 0.85
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            3,
+            0.3,
+            0.8
+          ]
+        }
+      }
+    },
+    {
+      "id": "c09b44c8-f91d-5ae1-be25-d17ea17f7534",
+      "name": "Step 2",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -8,
+          0.44999999999999996,
+          5.2
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            3,
+            0.8999999999999999,
+            0.8
+          ],
+          "color": "#8C8478",
+          "roughness": 0.85
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            3,
+            0.8999999999999999,
+            0.8
+          ]
+        }
+      }
+    },
+    {
+      "id": "73474b6d-38ea-5549-aad6-e0026555be8e",
+      "name": "Step 3",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -8,
+          0.75,
+          4.4
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            3,
+            1.5,
+            0.8
+          ],
+          "color": "#8C8478",
+          "roughness": 0.85
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            3,
+            1.5,
+            0.8
+          ]
+        }
+      }
+    },
+    {
+      "id": "8c67a33d-6f3c-5826-9245-c40a99035926",
+      "name": "Step 4",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -8,
+          1.0499999999999998,
+          3.5999999999999996
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            3,
+            2.0999999999999996,
+            0.8
+          ],
+          "color": "#8C8478",
+          "roughness": 0.85
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            3,
+            2.0999999999999996,
+            0.8
+          ]
+        }
+      }
+    },
+    {
+      "id": "6871e1ce-15c0-5138-bb12-20ca690cfb8e",
+      "name": "Player",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          0.05,
+          4.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "character": {
+          "radius": 0.3,
+          "height": 1.8,
+          "step_height": 0.4,
+          "max_slope": 50
+        },
+        "script": {
+          "file": "Scripts/PlayerController.luau",
+          "params": {
+            "speed": 5,
+            "sprint": 1.8,
+            "jump_speed": 5,
+            "look_sensitivity": 0.12
+          }
+        }
+      }
+    },
+    {
+      "id": "0bd867bf-d744-503d-9468-d6db36db202a",
+      "name": "Camera",
+      "layer": "default",
+      "tags": [],
+      "parent": "6871e1ce-15c0-5138-bb12-20ca690cfb8e",
+      "transform": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "camera": {
+          "fov": 70,
+          "near": 0.05,
+          "ev100": 14
+        },
+        "audio_listener": {},
+        "script": {
+          "file": "Scripts/Interact.luau",
+          "params": {
+            "reach": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "0aa1ac0b-a753-513d-9ab6-2eb38ca641ca",
+      "name": "Door wall left",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -2.25,
+          1.25,
+          2
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            3.5,
+            2.5,
+            0.3
+          ],
+          "color": "#9A8F80"
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            3.5,
+            2.5,
+            0.3
+          ]
+        }
+      }
+    },
+    {
+      "id": "ee842c84-bc4e-5c81-b313-a2d5d3a755ba",
+      "name": "Door wall right",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          2.25,
+          1.25,
+          2
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            3.5,
+            2.5,
+            0.3
+          ],
+          "color": "#9A8F80"
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            3.5,
+            2.5,
+            0.3
+          ]
+        }
+      }
+    },
+    {
+      "id": "4a384bae-fbe5-5490-891b-6bf8ff35041a",
+      "name": "Door",
+      "layer": "default",
+      "tags": [
+        "interactable"
+      ],
+      "parent": null,
+      "transform": {
+        "position": [
+          -0.5,
+          1.1,
+          2
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "rigidbody": {
+          "type": "kinematic"
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            1.0,
+            2.2,
+            0.1
+          ],
+          "offset": [
+            0.5,
+            0,
+            0
+          ]
+        },
+        "script": {
+          "file": "Scripts/Door.luau",
+          "params": {
+            "open_angle": 100,
+            "seconds": 0.6
+          }
+        }
+      }
+    },
+    {
+      "id": "b3039f01-f133-5709-a404-980fbec9535f",
+      "name": "Door panel",
+      "layer": "default",
+      "tags": [],
+      "parent": "4a384bae-fbe5-5490-891b-6bf8ff35041a",
+      "transform": {
+        "position": [
+          0.5,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            1.0,
+            2.2,
+            0.08
+          ],
+          "color": "#8A5A34"
+        }
+      }
+    },
+    {
+      "id": "9174f386-c096-5c6c-af26-09fba5956179",
+      "name": "Lamp",
+      "layer": "default",
+      "tags": [
+        "interactable"
+      ],
+      "parent": null,
+      "transform": {
+        "position": [
+          4,
+          1.0,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            0.4,
+            0.4,
+            0.4
+          ],
+          "color": "#FFD27A"
+        },
+        "collider": {
+          "shape": "box",
+          "size": [
+            0.4,
+            0.4,
+            0.4
+          ]
+        },
+        "light": {
+          "type": "point",
+          "color": "#FFC870",
+          "intensity": 3000,
+          "range": 8
+        },
+        "script": {
+          "file": "Scripts/Lamp.luau"
+        }
+      }
+    },
+    {
+      "id": "2fed76b9-22ab-5704-a545-fe53a3e5bad0",
+      "name": "Lamp post",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          4,
+          0.4,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            0.12,
+            0.8,
+            0.12
+          ],
+          "color": "#3A3550"
+        }
+      }
+    }
+  ]
+}

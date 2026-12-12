@@ -1,0 +1,6 @@
+{
+  "noor_template": 1,
+  "name": "First-Person",
+  "description": "A character controller with a camera at eye height: walk, run, jump, look with the mouse, and interact (look at a door or a lamp and press E). Start here for a shooter, a puzzle game or a walking adventure.",
+  "order": 40
+}

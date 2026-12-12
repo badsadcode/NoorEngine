@@ -1,0 +1,6 @@
+{
+  "noor_template": 1,
+  "name": "Third-Person",
+  "description": "Ward, our test character, on a character controller with a camera that orbits behind him: idle, walk and run blended by speed. Start here for an adventure or an action game.",
+  "order": 50
+}
