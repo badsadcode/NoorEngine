@@ -1047,6 +1047,12 @@ if(WIN32)
         COMMAND ${CMAKE_COMMAND} -DPLAYER=$<TARGET_FILE:noor_player> -DPROJECT=${PROJECT_SOURCE_DIR}/samples/NoorIsometric
             -DWORK=${CMAKE_CURRENT_BINARY_DIR}/sample_noorisometric_run -P ${CMAKE_CURRENT_SOURCE_DIR}/isometric_check.cmake)
     set_tests_properties(sample.noorisometric_run PROPERTIES LABELS "gpu;player;sample" TIMEOUT 180)
+    # Part 10c: Alden's lost map on Hillside: the autopilot finds the pages by navmesh paths with Coth following, Alden's
+    # walk is root motion (no rubber-banding), and a game saved from the pause menu loads back.
+    add_test(NAME sample.hillside_adventure
+        COMMAND ${CMAKE_COMMAND} -DPLAYER=$<TARGET_FILE:noor_player> -DPROJECT=${PROJECT_SOURCE_DIR}/samples/Hillside
+            -DWORK=${CMAKE_CURRENT_BINARY_DIR}/sample_hillside_adventure -P ${CMAKE_CURRENT_SOURCE_DIR}/adventure_check.cmake)
+    set_tests_properties(sample.hillside_adventure PROPERTIES LABELS "gpu;player;sample" TIMEOUT 400)
     # ...and each plays exactly the same in a built game (the hero's place and the HUD, to the bit, eight seconds in).
     foreach(entry IN ITEMS "NoorPlatformer|Hero" "NoorIsometric|Coth")
         string(REPLACE "|" ";" parts "${entry}")

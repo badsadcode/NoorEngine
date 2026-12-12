@@ -115,7 +115,8 @@ one a character controller too.
    `noor_cli bake-nav <project>` (every level with a navmesh) or `noor_cli bake-nav <project> Scenes/Cave.noorscene`;
    `noor_cli build` does it for the game.
 4. A level whose baked navmesh no longer matches (you moved a wall) is baked again when it starts, with a warning
-   saying how long it took. The editor doesn't notice that by itself yet: after moving walls or floors, press Bake
+   saying how long it took. If a script asks for a path first, the bake happens inside that request; it counts as
+   the engine's time, not the script's, so the endless-loop watchdog doesn't stop the script (part 10c). The editor doesn't notice that by itself yet: after moving walls or floors, press Bake
    again (the viewport shows the navmesh as last baked).
 
 ## Settings

@@ -1237,13 +1237,16 @@ struct LuaScriptSystem::Impl {
             {"find", [](lua_State* L) { return ui_document_result(L, Json{{"op", "find"}, {"path", luaL_checkstring(L, 1)}}); }},
             {nullptr, nullptr},
         };
-        // noor.nav (part 9): paths on the level's navmesh, api::navigation (the same as C#'s Nav).
+        // noor.nav (part 9): paths on the level's navmesh, api::navigation (the same as C#'s Nav). Every call waits as
+        // engine time (EngineWait): the first one in a level whose navmesh isn't cooked bakes it (half a second on
+        // Hillside), which mustn't count against the script's endless-loop watchdog (part 10c).
         static const luaL_Reg nav_functions[] = {
             // noor.nav.path(from, to [, reach]) -> {points...}, complete; nil if an end is nowhere near the navmesh
             {"path", [](lua_State* L) {
                  const auto a = check_vec(L, 1), b = check_vec(L, 2);
                  Json r{{"op", "path"}, {"from", {a.x, a.y, a.z}}, {"to", {b.x, b.y, b.z}}};
                  if (!lua_isnoneornil(L, 3)) r["reach"] = luaL_checknumber(L, 3);
+                 EngineWait wait(L);  // a level\'s first request may bake its navmesh: engine time, not the script\'s
                  auto answer = api::navigation(world_of(L), r);
                  if (auto* why = std::get_if<std::string>(&answer)) luaL_errorL(L, "%s", why->c_str());
                  const auto& j = std::get<Json>(answer);
@@ -1264,6 +1267,7 @@ struct LuaScriptSystem::Impl {
             {"move", [](lua_State* L) {
                  const auto& e = check_entity(L, 1);
                  const auto p = check_vec(L, 2);
+                 EngineWait wait(L);  // a level\'s first request may bake its navmesh: engine time, not the script\'s
                  auto answer = api::navigation(world_of(L), Json{{"op", "move"}, {"entity", e.to_string()}, {"to", {p.x, p.y, p.z}}});
                  if (auto* why = std::get_if<std::string>(&answer)) {
                      lua_pushboolean(L, 0);
@@ -1275,12 +1279,14 @@ struct LuaScriptSystem::Impl {
              }},
             // noor.nav.stop(e)
             {"stop", [](lua_State* L) {
+                 EngineWait wait(L);  // a level\'s first request may bake its navmesh: engine time, not the script\'s
                  auto answer = api::navigation(world_of(L), Json{{"op", "stop"}, {"entity", check_entity(L, 1).to_string()}});
                  if (auto* why = std::get_if<std::string>(&answer)) luaL_errorL(L, "%s", why->c_str());
                  return 0;
              }},
             // noor.nav.agent(e) -> {state = "moving"..., velocity = vector, link = id or nil}
             {"agent", [](lua_State* L) {
+                 EngineWait wait(L);  // a level\'s first request may bake its navmesh: engine time, not the script\'s
                  auto answer = api::navigation(world_of(L), Json{{"op", "agent"}, {"entity", check_entity(L, 1).to_string()}});
                  if (auto* why = std::get_if<std::string>(&answer)) luaL_errorL(L, "%s", why->c_str());
                  const auto& j = std::get<Json>(answer);
@@ -1297,6 +1303,7 @@ struct LuaScriptSystem::Impl {
              }},
             // noor.nav.info() -> {tiles, polygons, baked_ms, cooked}
             {"info", [](lua_State* L) {
+                 EngineWait wait(L);  // a level\'s first request may bake its navmesh: engine time, not the script\'s
                  auto answer = api::navigation(world_of(L), Json{{"op", "info"}});
                  if (auto* why = std::get_if<std::string>(&answer)) luaL_errorL(L, "%s", why->c_str());
                  push_json(L, std::get<Json>(answer));
@@ -1307,6 +1314,7 @@ struct LuaScriptSystem::Impl {
                  const auto p = check_vec(L, 1);
                  Json r{{"op", "closest"}, {"point", {p.x, p.y, p.z}}};
                  if (!lua_isnoneornil(L, 2)) r["reach"] = luaL_checknumber(L, 2);
+                 EngineWait wait(L);  // a level\'s first request may bake its navmesh: engine time, not the script\'s
                  auto answer = api::navigation(world_of(L), r);
                  if (auto* why = std::get_if<std::string>(&answer)) luaL_errorL(L, "%s", why->c_str());
                  const auto& j = std::get<Json>(answer);
@@ -1352,6 +1360,7 @@ struct LuaScriptSystem::Impl {
                      if (!lua_isnil(L, -1)) r["diagonal"] = static_cast<bool>(lua_toboolean(L, -1));
                      lua_pop(L, 1);
                  }
+                 EngineWait wait(L);  // a level\'s first request may bake its navmesh: engine time, not the script\'s
                  auto answer = api::navigation(world_of(L), r);
                  if (auto* why = std::get_if<std::string>(&answer)) luaL_errorL(L, "%s", why->c_str());
                  const auto& j = std::get<Json>(answer);

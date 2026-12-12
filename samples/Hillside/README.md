@@ -31,6 +31,30 @@ the yellow walker follows the dirt path north, through the doorway, into the hou
 - **Grass** (`Grass`, a second scatter of the graph's `grass` output): 20,179 clumps of short and tall NoorForm
   grass (`Assets/Plants`) on the meadow around the house and the path, drawn within 45 m, casting no shadows.
 
+## Alden's lost map (play it)
+
+`Scenes/Hillside_Adventure.noorscene` (gameplay foundations part 10c) is a small game on the same valley: **Alden
+Wayfarer** has lost three pages of his map, and **Coth** (from The Uncounted) comes along to help.
+
+    noor_player samples/Hillside --scene Scenes/Hillside_Adventure.noorscene
+
+**W A S D** walk, **Shift** runs, **Space** jumps, click to turn the camera with the mouse (Esc gives it back); **Esc**
+again (or a pad's Start) opens the menu: **Resume, Save, Load**. Until you press a key, an autopilot plays.
+
+- **Alden** (`Scripts/alden_player.luau`) is a character controller; his animator has **root motion**, so his walk and
+  run clips move him (walls stop him, slopes lift him) and the script turns him and sets the pace. The autopilot walks
+  him to the nearest page left by **navmesh paths** (`noor.nav.path`).
+- **Coth** (`Scripts/coth_follow.luau`), an 8-direction sprite on a character controller, follows by navmesh paths to
+  a spot beside Alden, walking when he's near and running to catch up; left far behind, he catches up out of sight.
+- **The pages** are trigger spheres tagged `page`, marked **Saved with the game** (`persist`): a page picked up stays
+  picked up in a save. The menu (`Scripts/adventure_pause.luau`, `UI/adventure_pause.noorui`) saves to slot
+  `adventure` what Alden's script keeps (pages found, where he stands) and loads it back, Coth beside him.
+- A **navmesh** component: the level's navmesh, baked from the terrain, the house, the trees and the rocks. A fresh
+  checkout bakes it as the level starts (half a second); `noor_cli bake-nav samples/Hillside` or the Navmesh card's
+  Bake cooks it ahead.
+
+Written by `tools/samples/add_hillside_adventure.py` from `Scenes/Hillside_Alden.noorscene`.
+
 ## How it was made
 
 `tools/samples/build_hillside.py` built it through the editor API, the same C functions NoorEditor

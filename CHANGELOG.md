@@ -4,6 +4,24 @@ Technical, honest, newest first. "Works" means tested; anything else says what i
 
 ## [Unreleased] — Milestone 8 done (8A sky and environments, 8B particles and sprites, 8C skeletal animation, 8D water)
 
+### 2026-12-12 — Gameplay foundations, part 10c: Alden's lost map
+**Added**
+- `samples/Hillside/Scenes/Hillside_Adventure.noorscene` (`tools/samples/add_hillside_adventure.py`): Alden Wayfarer
+  to play in third person (his walk and run clips move him by root motion; an autopilot walks him to the pages by
+  navmesh paths); Coth following by navmesh paths and catching up; three lost map pages (triggers, `persist`); a
+  navmesh component; a pause menu with Resume, Save and Load (slot `adventure`: the pages persist, Alden's script keeps
+  his count and place; Coth is put back beside him).
+
+**Fixed**
+- Lua: a navigation request that bakes the level's navmesh (the first one in a level that isn't cooked: half a second
+  on Hillside) counted against the script's endless-loop watchdog, which stopped the script. Navigation calls now
+  wait as engine time (as saves already did).
+
+**Tests:** `sample.hillside_adventure`: the autopilot finds all three pages with Coth near at the end and Alden's hips
+over him (root motion; a script-moved Alden with the clips played in place ran up to 2.3 m ahead and snapped back:
+Tom saw it as rubber-banding); a game saved from the menu after one page (with a pad) loads back in the next run: one
+page found, that page still gone, Alden where he saved, Coth beside him.
+
 ### 2026-12-12 — Gameplay foundations, part 10b: NoorIsometric, a dungeon
 **Added**
 - NoorIsometric: slimes (drawn by the generator) that find their way to Coth with grid paths (`noor.nav.grid_path`,

@@ -525,6 +525,13 @@ built games. Next: part 10.
   generator, not Tom's other Uncounted characters (they're real friends' likenesses, not cleared for this).
 - **10c Alden on Hillside** (the open question below, decided for Alden: it also exercises water, animation and the big
   world): a menu, saving, and a companion who follows by navmesh.
+  **10c result (2026-12-12): done.** Alden's lost map (`Hillside_Adventure`): Alden played in third person, Coth
+  following by navmesh paths, three pages to find, a pause menu that saves and loads (Tom chose the box Alden and Coth).
+  Proved by `sample.hillside_adventure` (the pages found by the autopilot with Coth along; saved after one page and
+  loaded back with a pad). Found on the way: a level's first path request, baking its uncooked navmesh, tripped the Lua
+  watchdog (now engine time); and Tom spotted Alden rubber-banding: his clips' root motion played on the model while a
+  script moved him (root motion is back on; the test watches his hips). Not yet: the camera doesn't avoid trees and
+  walls; Coth only follows (he doesn't help find pages).
 - **10d Templates**: First-Person and Third-Person (spec 24.1), made from those samples.
 - **10e The gate**: the milestone reviewed against its table, docs and numbers checked, what's left written down.
 
