@@ -29,8 +29,8 @@ PROJECTS = {
     "pong": ("samples/NoorPong", "Scenes/Pong.noorscene", "NoorPong: 2D, an orthographic camera, a sprite, Lua"),
     "fps": ("samples/NoorFPS-lite", "Scenes/Main_Lua.noorscene", "NoorFPS-lite: a compact hand-made 3D level, physics, Lua"),
     "hillside": ("samples/Hillside", "Scenes/Hillside.noorscene", "Hillside: a procedural landscape (graph terrain, scatter)"),
-    "platformer": ("samples/NoorPlatformer", "Scenes/Level.noorscene", "NoorPlatformer: a 320 x 180 pixel-art tilemap level, the platformer character, Lua"),
-    "isometric": ("samples/NoorIsometric", "Scenes/Room.noorscene", "NoorIsometric: an isometric tilemap room, an 8-direction sprite, point lights, Lua"),
+    "platformer": ("samples/NoorPlatformer", "Scenes/Level.noorscene", "NoorPlatformer: a 320 x 180 pixel-art tilemap level, the platformer character, checkpoints, a pause menu, Lua"),
+    "isometric": ("samples/NoorIsometric", "Scenes/Room.noorscene", "NoorIsometric: an isometric tilemap room, an 8-direction sprite, slimes on grid paths, point lights, Lua"),
 }
 
 # measured key: (path in the report, limit = value * scale + margin)

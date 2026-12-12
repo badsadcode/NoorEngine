@@ -26,6 +26,8 @@ then. Milestones 1 to 3 came before the tradition began.
 | 10 | 8C: skeletal animation | Characters that walk, run and blend, retargeted between bodies; the Animation panel; FBX | **... that he can move.** Alden walking, then breaking into a run across Hillside, his staff swinging; behind him, a row of very different figures (tall and thin, short and stout) copying his every step. | in the 8C review | [Noor's](../devlog/img/alden/alden_m8c_movement.webp) |
 | 11 | 8D: water | Lakes, seas and rivers; waves, shorelines, reflections; underwater; floating and swimming | **... that he can swim.** Alden halfway across a lake in the rain, front crawl, his staff held up out of the water like a periscope, crates bobbing round him; below, the water goes green, then dark, and something long and patient is down there, watching. | in the 8D review | to come (Noor's) |
 
+| 12 | Gameplay foundations (Milestone 9's second group) | Spawning, time, messages, tweens, menus, gamepads, saving, levels, navigation; the samples became games | **... that he isn't alone any more.** Alden on the path by the house, looking back over his shoulder: Coth is right behind him, waving the last page of the map. Somewhere off to the side, three small green slimes are trying very hard to look like bushes. | in the [review](M9_GAMEPLAY_REVIEW.md) | to come (Noor's) |
+
 **Lines suggested along the way in 8C** (not chosen: picture 10 is the one above):
 
 - Alden discovers that someone can now stop him mid-stride, rewind him and make him wave on repeat (the Animation

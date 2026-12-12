@@ -41,6 +41,18 @@ straight after the suite's C# build of it (build servers still busy, disk cache 
 cube with a deliberate 1 ms stall in every update (`noor_player --stall-ms 1`) and passes only if the check reports it
 over its limit (it measures 1.15 ms against a limit of 0.45 ms).
 
+**Measured again (2026-12-12, gameplay foundations 10e)**, because their games changed on purpose in part 10 (the
+others keep the baseline above):
+
+| Yardstick | Was (2026-11-21) | Now | Why |
+|---|---|---|---|
+| NoorPlatformer | 0.39 ms (0.59), GPU 0.36 ms | 0.41 ms (0.53), GPU 0.18 ms | checkpoints, a pause menu, an autopilot that raycasts ahead (10a) |
+| NoorIsometric | 0.23 ms (0.41), GPU 1.01 ms | 0.28 ms (0.47), GPU 1.35 ms | slimes asking grid paths twice a second, more sprites and lights (10b) |
+
+The GPU numbers of these light scenes move a lot between runs on this machine (the same isometric scene measured 0.94
+and 1.35 ms within minutes; the cube's GPU median was 0.91 ms against its 2.07 baseline): see the
+[review](M9_GAMEPLAY_REVIEW.md#yardsticks-and-a-noisy-gpu). The CPU numbers are steady.
+
 Re-measure (only when a change is *meant* to change these, and say why in the changelog):
 `python tools/samples/measure_yardsticks.py`. Compare without rewriting: `--check`.
 

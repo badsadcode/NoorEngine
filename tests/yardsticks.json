@@ -107,55 +107,55 @@
       }
     },
     "platformer": {
-      "about": "NoorPlatformer: a 320 x 180 pixel-art tilemap level, the platformer character, Lua",
+      "about": "NoorPlatformer: a 320 x 180 pixel-art tilemap level, the platformer character, checkpoints, a pause menu, Lua",
       "project": "samples/NoorPlatformer",
       "scene": "Scenes/Level.noorscene",
       "frames": 600,
       "measured": {
-        "cpu_median_ms": 0.387,
-        "cpu_p95_ms": 0.592,
-        "gpu_median_ms": 0.357,
-        "working_set_mb": 197.641,
-        "private_mb": 352.613,
-        "gpu_resident_mb": 67.618,
+        "cpu_median_ms": 0.415,
+        "cpu_p95_ms": 0.53,
+        "gpu_median_ms": 0.182,
+        "working_set_mb": 202.77,
+        "private_mb": 354.781,
+        "gpu_resident_mb": 67.814,
         "threads": 30,
-        "first_frame_s": 0.641
+        "first_frame_s": 0.678
       },
       "limits": {
-        "cpu_median_ms": 0.703,
-        "cpu_p95_ms": 1.288,
-        "gpu_median_ms": 0.564,
-        "working_set_mb": 251.287,
-        "private_mb": 429.505,
-        "gpu_resident_mb": 78.998,
+        "cpu_median_ms": 0.739,
+        "cpu_p95_ms": 1.195,
+        "gpu_median_ms": 0.337,
+        "working_set_mb": 257.185,
+        "private_mb": 431.998,
+        "gpu_resident_mb": 79.204,
         "threads": 32,
-        "first_frame_s": 1.462
+        "first_frame_s": 1.517
       }
     },
     "isometric": {
-      "about": "NoorIsometric: an isometric tilemap room, an 8-direction sprite, point lights, Lua",
+      "about": "NoorIsometric: an isometric tilemap room, an 8-direction sprite, slimes on grid paths, point lights, Lua",
       "project": "samples/NoorIsometric",
       "scene": "Scenes/Room.noorscene",
       "frames": 600,
       "measured": {
-        "cpu_median_ms": 0.234,
-        "cpu_p95_ms": 0.414,
-        "gpu_median_ms": 1.014,
-        "working_set_mb": 197.109,
-        "private_mb": 418.824,
-        "gpu_resident_mb": 118.056,
+        "cpu_median_ms": 0.284,
+        "cpu_p95_ms": 0.47,
+        "gpu_median_ms": 1.351,
+        "working_set_mb": 199.234,
+        "private_mb": 420.832,
+        "gpu_resident_mb": 118.194,
         "threads": 30,
-        "first_frame_s": 0.621
+        "first_frame_s": 0.671
       },
       "limits": {
-        "cpu_median_ms": 0.505,
-        "cpu_p95_ms": 1.02,
-        "gpu_median_ms": 1.418,
-        "working_set_mb": 250.676,
-        "private_mb": 505.648,
-        "gpu_resident_mb": 131.958,
+        "cpu_median_ms": 0.57,
+        "cpu_p95_ms": 1.105,
+        "gpu_median_ms": 1.857,
+        "working_set_mb": 253.12,
+        "private_mb": 507.957,
+        "gpu_resident_mb": 132.104,
         "threads": 32,
-        "first_frame_s": 1.431
+        "first_frame_s": 1.507
       }
     }
   }

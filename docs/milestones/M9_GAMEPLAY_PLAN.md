@@ -36,7 +36,7 @@ that use all of it; every existing golden and yardstick unchanged.
 | 7 ✅ | **Saving and loading**: `noor.save(slot, table)` / `noor.load(slot)` (versioned JSON in the user's save folder, written atomically, a backup kept); a `persist` component that saves chosen entities' state (transform, chosen fields) and restores it; settings saved apart from games | A save from one version loads in the next (a migration test); a crash while saving loses nothing (the atomic write, simulated); a level restored to the bit |
 | 8 ✅ | **Levels**: `noor.change_scene(path)` with a fade and a loading screen, additive scenes (load a room into the level), entities that survive a change (`"keep": true`, Godot's autoload), spawn points | Three levels walked through and back with the game's state intact; no leaks across 100 changes; the first frame after a change measured |
 | 9 ✅ | **Navigation and agents**: navmeshes baked from colliders and terrain (Recast/Detour, zlib licence), a `nav_agent` component (path following, simple avoidance, off-mesh links for jumps and ladders), grid paths for tilemaps (2D, isometric); the navmesh drawn in the editor, baked by a button and by `noor_cli` | Agents reach their goals round obstacles in 3D and on a tilemap; paths against hand-made answers; a crowd of 100 agents measured; built game identical |
-| 10 | **Samples, templates and review**: NoorPlatformer grows a respawn, a pause menu, a second level and a saved best time; NoorIsometric grows enemies that find their way to Coth and a door to a second room; a 3D sample (Alden on Hillside, or NoorFPS-lite) gets a menu, saving and a companion who follows by navmesh; templates **First-Person** and **Third-Person** (spec 24.1), made of these | The gate |
+| 10 ✅ | **Samples, templates and review**: NoorPlatformer grows a respawn, a pause menu, a second level and a saved best time; NoorIsometric grows enemies that find their way to Coth and a door to a second room; a 3D sample (Alden on Hillside, or NoorFPS-lite) gets a menu, saving and a companion who follows by navmesh; templates **First-Person** and **Third-Person** (spec 24.1), made of these | The gate |
 
 Why this order: spawning, time and messages (1–3) are what every later part is built from; tweens and timelines (4–5)
 make things move without code per frame; UI (6) needs time (pause) and messages (buttons); saving (7) needs to know
@@ -539,6 +539,16 @@ built games. Next: part 10.
   the door opens with a pad's E; Ward walks with his hips over him. Not here: choosing Lua or C# when creating (the
   templates are Lua), Empty 3D and the other spec 24.1 templates.
 - **10e The gate**: the milestone reviewed against its table, docs and numbers checked, what's left written down.
+
+  **10e result (2026-12-12): done.** The [review](M9_GAMEPLAY_REVIEW.md): the gate passes, two clauses read honestly
+  (goldens and yardstick baselines changed only where samples became games on purpose, each recorded); the adventure got
+  its built-game check (`player.hillside_adventure_built`, identical to the digit); NoorPlatformer's and NoorIsometric's
+  yardsticks measured again; the noisy GPU timings and the exceptions written down.
+
+## Part 10: done
+The samples became small games (a two-level platformer with checkpoints, a menu and a best time; an isometric dungeon
+with slimes on grid paths; Alden's lost map on Hillside with Coth following by navmesh and saving), two 3D templates,
+and the [review](M9_GAMEPLAY_REVIEW.md). **The gameplay foundations are done.** Next: 9A part 2, the big world.
 
 ## Highest risks (settle early)
 

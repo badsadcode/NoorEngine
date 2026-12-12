@@ -4,6 +4,19 @@ Technical, honest, newest first. "Works" means tested; anything else says what i
 
 ## [Unreleased] — Milestone 8 done (8A sky and environments, 8B particles and sprites, 8C skeletal animation, 8D water)
 
+### 2026-12-12 — Gameplay foundations, part 10e: the review (the gameplay foundations are done)
+**Added**
+- [docs/milestones/M9_GAMEPLAY_REVIEW.md](docs/milestones/M9_GAMEPLAY_REVIEW.md): every part against the gate, the
+  samples and what they found, the exceptions, the measurements; Alden's line (picture to come).
+- `player.hillside_adventure_built`: Alden's lost map plays the same in the built Hillside game (HUD, bones, Alden and
+  Coth to the digit).
+
+**Changed**
+- Yardstick baselines of NoorPlatformer and NoorIsometric measured again (their games changed on purpose in part 10;
+  both kept, old and new, in M9_YARDSTICKS.md). The others are as they were.
+
+**Ideas inbox:** `noor.quit()`, a camera that avoids walls, Coth helping, steadier GPU yardsticks, grid agents.
+
 ### 2026-12-12 — Gameplay foundations, part 10d: First-Person and Third-Person templates
 **Added**
 - Templates **First-Person** (a walled yard; a character controller with a camera at eye height; interactions:

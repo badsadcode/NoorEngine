@@ -820,6 +820,13 @@ add_test(NAME player.hillside_alden
         -P ${CMAKE_CURRENT_SOURCE_DIR}/hillside_alden_check.cmake)
 set_tests_properties(player.hillside_alden PROPERTIES LABELS "gpu;player;sample" TIMEOUT 240 FIXTURES_REQUIRED "built_hillside_game;hillside_cooked"
                      RESOURCE_LOCK "hillside_cache;gpu_timing")
+# Gameplay foundations part 10c's sample, Alden's lost map, plays the same in the built game (part 10e).
+add_test(NAME player.hillside_adventure_built
+    COMMAND ${CMAKE_COMMAND} -DPLAYER=$<TARGET_FILE:noor_player> "-DGAME=${CMAKE_CURRENT_BINARY_DIR}/built_hillside_game/Hillside.exe"
+        -DPROJECT=${PROJECT_SOURCE_DIR}/samples/Hillside -DWORK=${CMAKE_CURRENT_BINARY_DIR}/player_hillside_adventure_built
+        -P ${CMAKE_CURRENT_SOURCE_DIR}/adventure_built_check.cmake)
+set_tests_properties(player.hillside_adventure_built PROPERTIES LABELS "gpu;player;sample" TIMEOUT 300
+                     FIXTURES_REQUIRED "built_hillside_game;hillside_cooked" RESOURCE_LOCK "hillside_cache;gpu_timing")
 # The 8D sample (Milestone 8D, part 8): the lake, its stream, crates and Alden swimming play the same in the built game.
 add_test(NAME player.hillside_water
     COMMAND ${CMAKE_COMMAND} -DPLAYER=$<TARGET_FILE:noor_player> "-DGAME=${CMAKE_CURRENT_BINARY_DIR}/built_hillside_game/Hillside.exe"
