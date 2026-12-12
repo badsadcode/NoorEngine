@@ -16,6 +16,7 @@ Template: [ADR-000](ADR-000-template.md). IDs follow the decision register in th
 | [010](ADR-010-physics.md) | Physics: Jolt (MIT), fixed 60 Hz tick, `CharacterVirtual` controller | Accepted |
 | [011](ADR-011-audio.md) | Audio: miniaudio (public domain / MIT-0), buses, 3D sources | Accepted |
 | [012](ADR-012-pbr-shading-and-render-path.md) | PBR: metallic-roughness GGX, forward path, photometric units, HDR, PBR Neutral (AgX pending a licence check), IBL, bindless textures | Accepted (Milestone 5) |
+| [013](ADR-013-world-coordinates.md) | World coordinates: one moving origin for the whole runtime (float near the focus, jumping by whole kilometres), doubles only where positions are kept (files, saves, an absolute API) | Proposed (9A part 2; decided by part 2a's measurements) |
 | [014](ADR-014-procedural-graph.md) | Procedural graph: `.noorgraph` assets, registered typed nodes, pure evaluation cached by content hash (per tile for tiled data), override layers never written by graphs, headless `noor_cli generate` | Accepted (Milestone 7) |
 | [016](ADR-016-csg-kernel.md) | CSG: brushes as entities, Manifold booleans (spike first), materials/UVs follow source faces, cooked meshes for runtime | Accepted (Milestone 6, part 1) |
 | [019](ADR-019-licensing.md) | MIT license | Accepted |

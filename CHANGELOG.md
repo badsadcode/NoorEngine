@@ -4,6 +4,12 @@ Technical, honest, newest first. "Works" means tested; anything else says what i
 
 ## [Unreleased] — Milestone 8 done (8A sky and environments, 8B particles and sprites, 8C skeletal animation, 8D water)
 
+### 2026-12-12 — 9A part 2 planned: large-world coordinates
+**Docs:** [ADR-013](docs/decisions/ADR-013-world-coordinates.md), proposed: one moving origin for the whole runtime
+(Baltic Drive's approach), doubles only where positions are kept, instead of the earlier doubles-plus-camera-relative
+mix (which would change every position API, and Luau's and C#'s vectors are float). Decided by part 2a's measurements.
+[M9_PLAN.md](docs/milestones/M9_PLAN.md#part-2-how-its-split-2026-12-12): part 2 split into 2a (measure first) to 2e.
+
 ### 2026-12-12 — Gameplay foundations, part 10e: the review (the gameplay foundations are done)
 **Added**
 - [docs/milestones/M9_GAMEPLAY_REVIEW.md](docs/milestones/M9_GAMEPLAY_REVIEW.md): every part against the gate, the

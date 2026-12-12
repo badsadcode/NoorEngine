@@ -189,7 +189,10 @@ Milestone 9 can't quietly make NoorEngine worse for small games:
 
 ## Decisions (to propose with the parts named)
 
-- **ADR-013, world coordinates** (part 2). Proposed:
+- **ADR-013, world coordinates** (part 2). **Revised 2026-12-12** (see [ADR-013](../decisions/ADR-013-world-coordinates.md)): one
+  moving origin for the whole runtime (Baltic Drive's D3) instead of the doubles-plus-camera-relative mix below, which
+  would change every position API and doesn't fit Luau's and C#'s float vectors. The first proposal, kept for the
+  record:
   - **World positions in double precision** where positions live: the scene's and runtime's transforms of
     root-level entities (children stay float, relative to their parent), scripts' position APIs (Lua numbers are
     already doubles; C# gets double vectors beside the float ones), and saved files (JSON numbers are already
@@ -227,7 +230,7 @@ Milestone 9 can't quietly make NoorEngine worse for small games:
 | Part | What | Proves |
 |---|---|---|
 | 1 ✅ | **The yardsticks**: the regression set above (the cube, **NoorPong** with an **orthographic camera** on the `camera` component, NoorFPS-lite, Hillside). `noor_player --report` gains memory (process and GPU), thread count, load time and frame-time percentiles. Baseline numbers are recorded in `docs/milestones/M9_YARDSTICKS.md`, plus a check that fails when a small project gets slower or bigger beyond a stated tolerance | NoorPong plays in the player and as a built game identically (a scripted rally, the ball's path to the bit); an orthographic golden; the baseline table, measured; the check catches a deliberately added 1 ms stall |
-| 2 | **Large-world coordinates** (ADR-013): double positions in the scene and runtime, camera-relative rendering, the physics moving origin (measured against Jolt's double build first), script APIs, the editor's gizmos and grid far from the origin | A scene repeated at the origin and at (30 km, 0, 30 km) renders the same picture, with no shake (consecutive frames of a still camera identical), and objects resting and colliding identically; precision checked out to 64 km; **every existing golden still passes**; a built game identical; the yardsticks unchanged |
+| 2 | **Large-world coordinates** ([ADR-013](../decisions/ADR-013-world-coordinates.md), revised 2026-12-12: one moving origin for the whole runtime, doubles where positions are kept; [split below](#part-2-how-its-split-2026-12-12)): measured first, then the origin and its shift through every system, scripts' absolute positions, the editor far from the start | A scene repeated at the origin and at (30 km, 0, 30 km) renders the same picture, with no shake (consecutive frames of a still camera identical), and objects resting and colliding identically; precision checked out to 64 km; **every existing golden still passes**; a built game identical; the yardsticks unchanged |
 | 3 | **The cached gather**: the `SceneView` **and the draw list built from it** kept between frames and updated only from what changed (moved, added, removed, edited); a spatial grid for CPU culling and range queries; the same pictures. (Part 1 measured where the time goes: Hillside's gather is 0.17 ms, its draw list 5.1 ms, mostly the scattered forest) | Every golden identical; 8C's 250-Alden crowd's gather cost measured before and after (target: under a third); a static Hillside frame gathers in microseconds; the yardsticks equal or faster |
 | 4 | **Worlds and cells** (ADR-038): `.noorworld`, cell files, the persistent scene, the world index, cross-cell handles, ownership changes; `noor_cli world split` (scene → world), `merge` (world → scene), `validate` (every reference, every asset, JSON diagnostics) | A scene split into cells and merged back is identical to the original; `validate` finds every planted broken reference (a deleted target, a missing cell, a duplicated GUID) and nothing in a good world; a world loaded all at once plays like the scene it came from (built-game check) |
 | 5 | **Streaming**: background loading and unloading of cells (files, models, textures, terrain pieces) with a per-frame budget for activation and uploads; streaming sources, rings and hysteresis; a first streamed test world (terrain from a graph, cooked per cell, plus scattered models), generated headlessly | A camera flown across the world for minutes: no frame over budget from loading (worst frame and percentiles measured), memory back to its level after 100 load–unload cycles (no leaks), terrain seams closed (a golden across a cell edge), no corrupt references; deterministic mode identical in a built game |
@@ -315,14 +318,32 @@ What I'd build, and why each piece (it becomes a plan with proofs when it starts
 models), 8-direction sprites in a 3D world (8B, The Uncounted's style), or an isometric camera over 3D models. **2D
 lighting** (normal-mapped sprites, 2D lights and shadows) and **skeletal 2D animation** are worth their own later step.
 
+## Part 2: how it's split (2026-12-12)
+
+[ADR-013](../decisions/ADR-013-world-coordinates.md) proposes **one moving origin**: everything at run time stays float
+near a world origin (double) that jumps by whole kilometres when the focus gets 2 km away, and every system holding
+positions is shifted in that one step; absolute positions are doubles only where they're kept (files, saves, an
+explicit API). A game that stays within 2 km of its start never moves its origin and pays nothing.
+
+| Part | What | Proves |
+|---|---|---|
+| **2a Measure first** | A **far scene**: NoorFPS-lite's level and a stack of physics bodies at the origin and copied to (30 km, 0, 30 km). Today's engine run on both, to show the problem in numbers; a prototype shift of 10,000 entities and 2,000 bodies, timed; Jolt's double-precision build on the yardsticks and the physics tests (the alternative, for the record). ADR-013 decided on these | The far scene's picture, a still camera's frame-to-frame difference, the bodies' resting places, all compared with the origin's (today: they differ, by how much); a shift's cost (target under 2 ms); Jolt double's cost; the ADR's decision with its evidence |
+| **2b The origin and the files** | `math::DVec3`; the `World`'s origin; root entities' absolute positions read from and written to scenes and saves in double (load subtracts the origin, save adds it); `noor.origin()`, absolute positions for scripts as numbers (Lua) and doubles (C#) | A scene saved, loaded with the origin 30 km away and saved again is the same file to the digit; a save made far out loads in a fresh process exactly; existing scenes and saves load unchanged |
+| **2c The shift** | When the focus is more than 2,048 m from the origin, the origin jumps (snapped to 1,024 m) at a frame boundary; root entities, physics bodies, character controllers (keeping their velocity), terrain tiles, water, particles, navmeshes, audio, the gather's and renderer's caches shift with it; scripts hear `origin_shifted`; shaders get the origin modulo their patterns' size | A flight and a walk across 64 km, shifting every 2 km: no frame over budget at a shift (the worst frame measured), bodies resting and sliding on through a shift to the bit as at the origin, no visible jump in terrain, water or clouds (pictures before and after a shift); each system's shift has its own test |
+| **2d The editor far out** | The editor keeps its own origin near its camera; gizmos, the grid, picking, snapping and the Inspector (absolute positions for root entities) far from the start | API and smoke tests: an entity at 40 km selected, moved by the gizmo, snapped, saved and reloaded exactly |
+| **2e Proof** | The part's gate | The far scene's picture identical to the origin's, a still camera identical frame to frame, physics identical, precision checked out to 64 km; every golden unchanged; a built game identical; the yardsticks unchanged (small games never shift) |
+
+What it doesn't do: streaming (parts 4–5: a shift will also re-anchor cells then), networking coordinates (ADR-017),
+planet-scale worlds (an expansion goal).
+
 ## Highest risks (settle early)
 
-1. **Double precision touches everything.** Transforms, scripts, physics, the editor, file formats. Part 2 does it
-   behind the existing APIs where it can, with float APIs kept for local maths. It's measured on the yardsticks so
-   small games don't pay for it.
-2. **Physics precision.** A moving origin for Jolt means shifting every body at once without disturbing contacts or
-   determinism. Jolt's double-precision build is the alternative, at a cost in speed and memory. Part 2 measures
-   both before choosing.
+1. **The shift has to reach everything that holds a position.** With one moving origin (ADR-013, revised), a system
+   that misses the shift is a bug that only shows 2 km from the start. Every system gets its own shift test, and the
+   64 km flight is the backstop. Small games never shift, and the yardsticks watch that they don't pay.
+2. **Physics through a shift.** Moving every body at once without disturbing contacts or determinism, characters
+   keeping their velocity. Part 2a times it with a big world's worth of bodies and measures Jolt's double build as
+   the alternative before ADR-013 is decided.
 3. **Loading without stalls on today's renderer.** Uploads are synchronous on the main thread. Streaming needs an
    upload queue with a budget, and models built off the main thread. This is the core of part 5, and the worst frame
    is measured, not just the average.
