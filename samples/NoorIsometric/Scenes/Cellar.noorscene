@@ -1,0 +1,567 @@
+{
+  "noor_scene": 2,
+  "id": "b44cffab-1bb8-5fef-be1f-3ec1a27b49fe",
+  "name": "Cellar",
+  "entities": [
+    {
+      "id": "aa4db48b-c4c8-5cb3-8b53-35a3d0247048",
+      "name": "Camera",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -1.0,
+          2.5,
+          20
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "camera": {
+          "projection": "orthographic",
+          "height": 9,
+          "near": 0.1,
+          "far": 60,
+          "ev100": 6
+        },
+        "camera_follow": {
+          "target": "Coth",
+          "offset": [
+            0,
+            1
+          ],
+          "dead_zone": [
+            2,
+            1
+          ],
+          "smoothing": 0.25
+        }
+      }
+    },
+    {
+      "id": "7f7323b4-2aa8-501a-9f62-842e9eea1da3",
+      "name": "Moonlight",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          30
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "light": {
+          "type": "directional",
+          "color": "#8090C0",
+          "illuminance": 700,
+          "shadows": false,
+          "sky_color": "#202030",
+          "sky_luminance": 1
+        }
+      }
+    },
+    {
+      "id": "a071b8a2-7cc9-5e4f-b30e-acd4afb47ab9",
+      "name": "Floor",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "tilemap": {
+          "tileset": "a922d187-f2df-5797-9d11-af02266bf4b2",
+          "rows": [
+            "3 3 3 3 3 3 3 3 3 3 3 3",
+            "1 0 1 0 1 4 0 0 0 0 0 3",
+            "1 0 2 0 0 0 2 0 0 0 2 3",
+            "0 2 1 0 0 0 4 0 0 0 0 3",
+            "0 2 0 1 0 0 4 1 0 4 0 3",
+            "0 0 0 0 0 1 4 2 0 2 5 3",
+            "0 0 0 4 2 2 1 0 0 2 5 3",
+            "0 0 2 4 1 0 0 2 0 0 0 3",
+            "2 2 0 4 2 0 2 0 4 0 2 3",
+            "0 0 0 2 1 2 2 1 4 0 1 3",
+            "0 1 2 0 2 2 0 0 2 2 2 3",
+            "2 1 0 0 1 0 0 0 1 2 1 3"
+          ],
+          "layout": "isometric",
+          "cell": [
+            2.0,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "a701a1a5-d503-5ace-8068-222ce86207d9",
+      "name": "Torch 1",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          7.0,
+          8.1,
+          1.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "light": {
+          "type": "point",
+          "color": "#7FD8C8",
+          "intensity": 6000,
+          "range": 9
+        }
+      }
+    },
+    {
+      "id": "ae195dd6-48d2-56cc-aaba-86fe5e8b6eea",
+      "name": "Torch 2",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          1.0,
+          11.1,
+          1.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "light": {
+          "type": "point",
+          "color": "#7FD8C8",
+          "intensity": 6000,
+          "range": 9
+        }
+      }
+    },
+    {
+      "id": "4007f687-63e0-5d2d-bda2-345fff8deada",
+      "name": "Torch 3",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -7.0,
+          8.1,
+          1.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "light": {
+          "type": "point",
+          "color": "#7FD8C8",
+          "intensity": 6000,
+          "range": 9
+        }
+      }
+    },
+    {
+      "id": "e67355f0-3b73-5d32-9bd8-61d533dfcb50",
+      "name": "Torch 4",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -2.0,
+          10.6,
+          1.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "light": {
+          "type": "point",
+          "color": "#7FD8C8",
+          "intensity": 6000,
+          "range": 9
+        }
+      }
+    },
+    {
+      "id": "2551bee4-0c45-5aa6-8daf-4142c914af2c",
+      "name": "Start",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -1.0,
+          1.5,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "marker": {
+          "kind": "spawn"
+        }
+      }
+    },
+    {
+      "id": "c1689831-aaac-50d2-9f41-c2e7fd0f7050",
+      "name": "Coth",
+      "layer": "default",
+      "tags": [
+        "player"
+      ],
+      "parent": null,
+      "transform": {
+        "position": [
+          -1.0,
+          1.5,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "ccb22c51-c678-5476-b14c-78fd7c043515",
+          "animation": "idle",
+          "billboard": "none",
+          "cast_shadows": false,
+          "y_depth": true
+        },
+        "script": {
+          "file": "Scripts/Walker.luau"
+        },
+        "keep": {}
+      }
+    },
+    {
+      "id": "2a3b2686-b741-5945-9658-4fcae30168a3",
+      "name": "Lantern",
+      "layer": "default",
+      "tags": [],
+      "parent": "c1689831-aaac-50d2-9f41-c2e7fd0f7050",
+      "transform": {
+        "position": [
+          0,
+          1.2,
+          1.2
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "light": {
+          "type": "point",
+          "color": "#FFD9A0",
+          "intensity": 2500,
+          "range": 6
+        }
+      }
+    },
+    {
+      "id": "adfb82f0-b228-5634-8e62-5ccbc8c3d986",
+      "name": "Slime 1",
+      "layer": "default",
+      "tags": [
+        "slime"
+      ],
+      "parent": null,
+      "transform": {
+        "position": [
+          -1.0,
+          8.5,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "87319762-220e-568f-845f-2d629379e9ea",
+          "animation": "bounce",
+          "billboard": "none",
+          "cast_shadows": false,
+          "y_depth": true
+        },
+        "script": {
+          "file": "Scripts/Slime.luau"
+        }
+      }
+    },
+    {
+      "id": "71e2beaf-11cb-51f2-adfe-e3e1e477d578",
+      "name": "Slime 2",
+      "layer": "default",
+      "tags": [
+        "slime"
+      ],
+      "parent": null,
+      "transform": {
+        "position": [
+          5.0,
+          6.5,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "87319762-220e-568f-845f-2d629379e9ea",
+          "animation": "bounce",
+          "billboard": "none",
+          "cast_shadows": false,
+          "y_depth": true
+        },
+        "script": {
+          "file": "Scripts/Slime.luau"
+        }
+      }
+    },
+    {
+      "id": "f3eacc87-0438-5935-a906-9990b49dcc53",
+      "name": "Slime 3",
+      "layer": "default",
+      "tags": [
+        "slime"
+      ],
+      "parent": null,
+      "transform": {
+        "position": [
+          -7.0,
+          5.5,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "87319762-220e-568f-845f-2d629379e9ea",
+          "animation": "bounce",
+          "billboard": "none",
+          "cast_shadows": false,
+          "y_depth": true
+        },
+        "script": {
+          "file": "Scripts/Slime.luau"
+        }
+      }
+    },
+    {
+      "id": "0c01fa53-3e77-5a80-9990-16966224bae6",
+      "name": "Slime 4",
+      "layer": "default",
+      "tags": [
+        "slime"
+      ],
+      "parent": null,
+      "transform": {
+        "position": [
+          3.0,
+          4.5,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "87319762-220e-568f-845f-2d629379e9ea",
+          "animation": "bounce",
+          "billboard": "none",
+          "cast_shadows": false,
+          "y_depth": true
+        },
+        "script": {
+          "file": "Scripts/Slime.luau"
+        }
+      }
+    },
+    {
+      "id": "894fabff-4566-54b4-9be6-223179844a2a",
+      "name": "Chest",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          -1.0,
+          9.5,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "16e15b40-564a-54b6-bc95-79dea8e94d15",
+          "billboard": "none",
+          "cast_shadows": false,
+          "y_depth": true
+        },
+        "light": {
+          "type": "point",
+          "color": "#FFC860",
+          "intensity": 900,
+          "range": 3.5
+        }
+      }
+    }
+  ]
+}

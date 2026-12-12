@@ -1020,8 +1020,8 @@ if(WIN32)
     set_tests_properties(player.noorpong PROPERTIES LABELS "gpu;player;sample" TIMEOUT 120 FIXTURES_REQUIRED built_noorpong)
 
     # The 2D samples (2D part 7): NoorPlatformer (Tom's own art, a tilemap level, the platformer character) mid-level,
-    # and finished by its autopilot; NoorIsometric (an isometric room, Coth half behind a pillar: "y_depth").
-    foreach(entry IN ITEMS "NoorPlatformer|Scenes/Level.noorscene|300" "NoorIsometric|Scenes/Room.noorscene|420")
+    # and finished by its autopilot; NoorIsometric (an isometric room, Coth and a slime each half behind a pillar: "y_depth").
+    foreach(entry IN ITEMS "NoorPlatformer|Scenes/Level.noorscene|300" "NoorIsometric|Scenes/Room.noorscene|210")
         string(REPLACE "|" ";" parts "${entry}")
         list(GET parts 0 name)
         list(GET parts 1 scene)
@@ -1041,6 +1041,12 @@ if(WIN32)
         COMMAND ${CMAKE_COMMAND} -DPLAYER=$<TARGET_FILE:noor_player> -DPROJECT=${PROJECT_SOURCE_DIR}/samples/NoorPlatformer
             -DWORK=${CMAKE_CURRENT_BINARY_DIR}/sample_noorplatformer_run -P ${CMAKE_CURRENT_SOURCE_DIR}/platformer_check.cmake)
     set_tests_properties(sample.noorplatformer_run PROPERTIES LABELS "gpu;player;sample" TIMEOUT 240)
+    # Part 10b: NoorIsometric's dungeon: the autopilot to the treasure (grid paths, the key, the door, the cellar), and
+    # caught by the slimes, back to the Room, walking again.
+    add_test(NAME sample.noorisometric_run
+        COMMAND ${CMAKE_COMMAND} -DPLAYER=$<TARGET_FILE:noor_player> -DPROJECT=${PROJECT_SOURCE_DIR}/samples/NoorIsometric
+            -DWORK=${CMAKE_CURRENT_BINARY_DIR}/sample_noorisometric_run -P ${CMAKE_CURRENT_SOURCE_DIR}/isometric_check.cmake)
+    set_tests_properties(sample.noorisometric_run PROPERTIES LABELS "gpu;player;sample" TIMEOUT 180)
     # ...and each plays exactly the same in a built game (the hero's place and the HUD, to the bit, eight seconds in).
     foreach(entry IN ITEMS "NoorPlatformer|Hero" "NoorIsometric|Coth")
         string(REPLACE "|" ";" parts "${entry}")

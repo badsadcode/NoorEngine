@@ -1,0 +1,29 @@
+{
+  "noor_sprite": 1,
+  "name": "slime",
+  "texture": "ffa11367-0e2f-52b1-8aed-51a019b0a8ce",
+  "grid": {
+    "columns": 4,
+    "rows": 1,
+    "margin": 0,
+    "spacing": 0
+  },
+  "pivot": [
+    0.5,
+    0.0625
+  ],
+  "pixels_per_metre": 64,
+  "filter": "linear",
+  "animations": {
+    "bounce": {
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 6,
+      "loop": true
+    }
+  }
+}

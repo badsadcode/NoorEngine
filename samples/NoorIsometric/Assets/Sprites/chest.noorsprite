@@ -1,0 +1,18 @@
+{
+  "noor_sprite": 1,
+  "name": "chest",
+  "texture": "646e6975-ea47-5607-acda-18f48f532e06",
+  "grid": {
+    "columns": 1,
+    "rows": 1,
+    "margin": 0,
+    "spacing": 0
+  },
+  "pivot": [
+    0.5,
+    0.234375
+  ],
+  "pixels_per_metre": 64,
+  "filter": "linear",
+  "animations": {}
+}

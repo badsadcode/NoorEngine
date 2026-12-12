@@ -3,7 +3,7 @@
   "name": "dungeon",
   "texture": "c7645316-c1fe-5450-9448-41dd093c930d",
   "grid": {
-    "columns": 6,
+    "columns": 7,
     "rows": 1,
     "margin": 0,
     "spacing": 0

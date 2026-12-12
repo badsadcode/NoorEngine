@@ -4,6 +4,28 @@ Technical, honest, newest first. "Works" means tested; anything else says what i
 
 ## [Unreleased] — Milestone 8 done (8A sky and environments, 8B particles and sprites, 8C skeletal animation, 8D water)
 
+### 2026-12-12 — Gameplay foundations, part 10b: NoorIsometric, a dungeon
+**Added**
+- NoorIsometric: slimes (drawn by the generator) that find their way to Coth with grid paths (`noor.nav.grid_path`,
+  a new path twice a second, round the pillars); a key that opens a door in the far wall by setting one tile (the
+  tileset now says walls, pillars and the door are `blocked`, so the slimes' paths go through it once it's open); a
+  second room, the Cellar (blue-green torches, a crooked row of pillars, more slimes, a chest), with Coth kept between
+  rooms; three hearts (a slime's touch costs one, then a moment's grace; with none left, back to the start); an
+  autopilot that plays with grid paths.
+
+**Fixed**
+- NoorPlatformer's Restart run counted the old level's leftover coins and kept its checkpoint: the hero noticed the
+  restart during the fade, before the level was reloaded (under the same name). Both samples now take a level as
+  started when a change is over (`noor.scene()`'s second value), whatever its name.
+
+**Changed**
+- `tests/golden/NoorIsometric.png` is taken at 3.5 s instead of 7 s (by 7 s Coth is in the cellar): Coth and a slime each
+  half behind a pillar.
+
+**Tests:** `sample.noorisometric_run` (the autopilot finds the treasure in the Cellar; caught by the slimes, back to the
+Room with the hearts refilled, and walking again); `sample.noorplatformer_run` adds Restart run from the pause menu
+(back at the Start with Coins 0 / 8).
+
 ### 2026-12-12 — Gameplay foundations, part 10a: NoorPlatformer, a small game
 **Added**
 - NoorPlatformer: a second level (a cave: three pits, spikes, a shelf, a dimmed back wall), reached by the first

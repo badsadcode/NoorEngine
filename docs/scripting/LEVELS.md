@@ -51,6 +51,21 @@ you arrive with yours, the level's copy (kept, with the same name) isn't made. T
 A kept entity that sat under one that wasn't kept is lifted out (it stays where it was in the world) before the rest
 goes.
 
+**Noticing a new level from a kept script.** Compare `noor.scene()` with the level you last saw, *and* use its second
+value, "a change is on its way": wait for it to turn on and then off. Changing to the same scene again (Restart, or
+caught and sent back) gives a fresh level under the same name, **with the same entity ids** (they come from the scene
+file), so neither the name nor `e:exists()` on something from the old level tells you it was reloaded:
+
+```lua
+local level, on_its_way = noor.scene()
+if on_its_way then
+    self.waiting = true
+elseif self.waiting or level ~= self.level then
+    self.waiting = false
+    self:arrive(level)   -- find this level's entities again, count its coins...
+end
+```
+
 ## Saves and levels
 
 A save made in a level remembers that level *and* every level visited before (as they were left). If something

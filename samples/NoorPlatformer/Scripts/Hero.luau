@@ -22,10 +22,10 @@ end
 function Hero:reset()
     self.coins, self.total, self.hits, self.time = 0, 0, 0, 0
     self.won, self.new_best, self.changing = false, false, false
-    self.level = nil -- counted again when the level (re)starts
 end
 
--- A level started (the first, or the hero just arrived through a door): its coins, its checkpoint, its spikes.
+-- A level started (the first, the next through a door, or the first again: Restart run): its coins, its checkpoint,
+-- its spikes.
 function Hero:arrive(level)
     self.level = level
     self.changing = false
@@ -92,8 +92,15 @@ function Hero:finish()
 end
 
 function Hero:on_update(dt)
-    local level = noor.scene()
-    if level ~= self.level then self:arrive(level) end
+    -- A level started: the first, or any change finished (the next level, or the first again after Restart run: the
+    -- same name, so it's the change being over that says so).
+    local level, on_its_way = noor.scene()
+    if on_its_way then
+        self.waiting = true
+    elseif self.waiting or level ~= self.level then
+        self.waiting = false
+        self:arrive(level)
+    end
     if noor.input.axis("move_x") ~= 0 or noor.input.down("jump") then self.player = true end
     if not self.won then
         self.time += dt

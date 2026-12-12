@@ -62,4 +62,19 @@ set(time "${CMAKE_MATCH_1}")
 if(time STREQUAL "" OR time LESS 3.4 OR time GREATER 3.9)
     message(FATAL_ERROR "pad: the HUD's time should be about 3.7 s (paused 1 s of 4.7), not '${time}'")
 endif()
+# Restart run: in Level 1, paused at frame 120 (the autopilot has collected some coins), Down to Restart run, South on it:
+# back at the Start of Level 1 with nothing collected (Coins 0 / 8, not the coins left over from before).
+file(WRITE "${WORK}/restart_script.json" [=[{"events": [
+  {"frame": 1, "player": 1, "connect": "Test pad"},
+  {"frame": 120, "press": ["Pad.Start"]}, {"frame": 122, "release": ["Pad.Start"]},
+  {"frame": 130, "press": ["Pad.Down"]}, {"frame": 132, "release": ["Pad.Down"]},
+  {"frame": 140, "press": ["Pad.South"]}, {"frame": 142, "release": ["Pad.South"]}
+]}]=])
+play(restart --scene Scenes/Level.noorscene --frames 200 --pad-script "${WORK}/restart_script.json")
+expect(restart "Coins 0 / 8")
+string(JSON rx GET "${report}" entities Hero 0)
+string(JSON changes GET "${report}" levels changes)
+if(rx GREATER 4.5 OR changes LESS 1)
+    message(FATAL_ERROR "restart: the run should have started again at the Start (x 3, a level change), not x ${rx}, ${changes} change(s)")
+endif()
 message(STATUS "NoorPlatformer: both levels finished, the best time kept, a fall back to the Start (x ${x}), paused and resumed (${time} s)")

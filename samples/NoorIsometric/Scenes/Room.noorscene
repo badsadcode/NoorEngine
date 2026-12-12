@@ -85,8 +85,8 @@
       }
     },
     {
-      "id": "ba68ba1d-6528-51e0-8ea6-56a650a5312a",
-      "name": "Room",
+      "id": "0fd6670a-cbfa-583a-8c9a-72f6102774e2",
+      "name": "Floor",
       "layer": "default",
       "tags": [],
       "parent": null,
@@ -113,17 +113,17 @@
           "tileset": "a922d187-f2df-5797-9d11-af02266bf4b2",
           "rows": [
             "3 3 3 3 3 3 3 3 3 3 3 3",
-            "1 0 1 1 0 2 0 0 0 0 0 3",
-            "0 0 5 5 2 0 2 1 0 0 2 3",
-            "0 0 1 0 1 1 0 0 2 0 2 3",
-            "0 0 1 0 4 1 0 4 0 0 0 3",
-            "2 1 1 0 1 1 1 2 0 2 0 3",
-            "1 1 2 2 1 1 0 0 2 1 0 3",
-            "0 1 1 2 4 1 2 4 0 2 1 3",
-            "0 0 0 0 0 2 2 2 1 0 1 3",
-            "0 0 1 0 2 0 2 2 0 0 2 3",
-            "0 1 2 2 2 0 0 0 0 1 0 3",
-            "0 0 0 0 1 2 0 2 0 0 0 3"
+            "2 2 0 0 0 0 2 0 2 0 2 3",
+            "2 0 5 5 0 0 1 0 0 2 2 3",
+            "1 0 0 2 2 1 0 0 2 2 2 3",
+            "0 0 0 2 4 0 1 4 0 0 2 3",
+            "0 0 2 0 0 1 0 2 0 2 0 3",
+            "2 0 1 0 2 0 1 0 0 1 0 6",
+            "2 0 0 1 4 2 2 4 0 2 1 3",
+            "0 2 0 0 1 0 0 1 2 0 0 3",
+            "2 1 0 2 2 0 0 1 1 0 0 3",
+            "0 0 0 1 1 1 1 1 0 1 2 3",
+            "0 2 0 1 0 1 0 2 0 0 0 3"
           ],
           "layout": "isometric",
           "cell": [
@@ -266,10 +266,42 @@
       }
     },
     {
+      "id": "5d726e6d-2a6e-5acf-a420-abcd543ef182",
+      "name": "Start",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0.0,
+          2.0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "marker": {
+          "kind": "spawn"
+        }
+      }
+    },
+    {
       "id": "c2c050d0-fa5e-5a4a-b286-d107b8f3ed95",
       "name": "Coth",
       "layer": "default",
-      "tags": [],
+      "tags": [
+        "player"
+      ],
       "parent": null,
       "transform": {
         "position": [
@@ -298,11 +330,9 @@
           "y_depth": true
         },
         "script": {
-          "file": "Scripts/Walker.luau",
-          "params": {
-            "map": "Room"
-          }
-        }
+          "file": "Scripts/Walker.luau"
+        },
+        "keep": {}
       }
     },
     {
@@ -335,6 +365,162 @@
           "color": "#FFD9A0",
           "intensity": 2500,
           "range": 6
+        }
+      }
+    },
+    {
+      "id": "df5dfc7d-0b22-54c5-a358-708ebd54a4d7",
+      "name": "Slime 1",
+      "layer": "default",
+      "tags": [
+        "slime"
+      ],
+      "parent": null,
+      "transform": {
+        "position": [
+          -5.0,
+          4.5,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "87319762-220e-568f-845f-2d629379e9ea",
+          "animation": "bounce",
+          "billboard": "none",
+          "cast_shadows": false,
+          "y_depth": true
+        },
+        "script": {
+          "file": "Scripts/Slime.luau"
+        }
+      }
+    },
+    {
+      "id": "59a70d4f-2e1f-55a1-996c-deea848968c8",
+      "name": "Slime 2",
+      "layer": "default",
+      "tags": [
+        "slime"
+      ],
+      "parent": null,
+      "transform": {
+        "position": [
+          6.0,
+          5.0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "87319762-220e-568f-845f-2d629379e9ea",
+          "animation": "bounce",
+          "billboard": "none",
+          "cast_shadows": false,
+          "y_depth": true
+        },
+        "script": {
+          "file": "Scripts/Slime.luau"
+        }
+      }
+    },
+    {
+      "id": "0db0bbef-f33a-5fbd-bd72-34ea4f3946cf",
+      "name": "Slime 3",
+      "layer": "default",
+      "tags": [
+        "slime"
+      ],
+      "parent": null,
+      "transform": {
+        "position": [
+          -5.0,
+          7.5,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "87319762-220e-568f-845f-2d629379e9ea",
+          "animation": "bounce",
+          "billboard": "none",
+          "cast_shadows": false,
+          "y_depth": true
+        },
+        "script": {
+          "file": "Scripts/Slime.luau"
+        }
+      }
+    },
+    {
+      "id": "32f42d0b-6c1d-5fc3-bae9-a7c1808c7e61",
+      "name": "Key",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          0.0,
+          9.4,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sprite": {
+          "sheet": "def5ba52-0b44-5700-8f3e-5528b2439ba5",
+          "billboard": "none",
+          "cast_shadows": false,
+          "y_depth": true
+        },
+        "light": {
+          "type": "point",
+          "color": "#FFD27A",
+          "intensity": 400,
+          "range": 2.5
         }
       }
     }

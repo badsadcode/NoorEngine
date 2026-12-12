@@ -515,6 +515,14 @@ built games. Next: part 10.
   lands, and a checkpoint the hero flew over (checkpoints are now tall gates). Not here: a Quit button (no
   `noor.quit` yet).
 - **10b NoorIsometric**: enemies that find their way to Coth with grid paths, a door to a second room.
+  **Result (2026-12-12): done.** Slimes that find their way to Coth with grid paths (round pillars, and through the door
+  once it's open: the key sets one tile); the Cellar beyond it with a chest; hearts; an autopilot that plays with grid
+  paths. Proved by `sample.noorisometric_run`: the autopilot reaches the chest (in under 10 s, with a hit on the way);
+  a Coth who stands still is caught, the Room starts again with his hearts refilled, and he can walk in it. Found on the
+  way: a level reloaded under the same name keeps its entities' ids, so "the old map has gone" can't be told by
+  `e:exists()`; scripts take a level as started when the change is over (`noor.scene()`'s second value). NoorPlatformer
+  had the same mistake in Restart run (10a), found by the new test and fixed. The enemies are slimes drawn by the
+  generator, not Tom's other Uncounted characters (they're real friends' likenesses, not cleared for this).
 - **10c Alden on Hillside** (the open question below, decided for Alden: it also exercises water, animation and the big
   world): a menu, saving, and a companion who follows by navmesh.
 - **10d Templates**: First-Person and Third-Person (spec 24.1), made from those samples.
