@@ -336,6 +336,15 @@ explicit API). A game that stays within 2 km of its start never moves its origin
 What it doesn't do: streaming (parts 4–5: a shift will also re-anchor cells then), networking coordinates (ADR-017),
 planet-scale worlds (an expansion goal).
 
+**2a result (2026-12-13): done; ADR-013 accepted.** The far scene (`tests/data/far_world`, the same yard at the origin
+and 30 km out) shows today's problem where it hurts: distant edges move a tenth of a pixel, but a lantern held 0.6 m in
+front of the orbiting camera jumps 2–4 pixels every frame (at the origin: not at all), and a box stack ends 16 mm from
+where it ends at the origin. A prototype shift (`PhysicsSystem::shift_origin` and the root entities) costs **0.40 ms**
+for 10,000 entities, 2,000 bodies and 20 characters (the target was 2 ms), moves every position by exactly the shift
+and leaves every velocity as it was (`test_far_world.cpp`). Jolt's double-precision build measured the same speed as
+its single one on Jolt's own performance test: kept for what one origin can't serve (a server with players far apart,
+ADR-017), not needed for this. Numbers in [ADR-013](../decisions/ADR-013-world-coordinates.md#evidence--benchmark).
+
 ## Highest risks (settle early)
 
 1. **The shift has to reach everything that holds a position.** With one moving origin (ADR-013, revised), a system

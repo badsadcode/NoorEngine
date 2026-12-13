@@ -164,6 +164,11 @@ public:
     // portal). The entity's transform follows. False if it has neither a body nor a character.
     bool teleport(runtime::World& world, const Guid& entity, math::Vec3 position, std::optional<math::Quat> rotation = std::nullopt);
     void add_force(const Guid& entity, math::Vec3 force);      // newtons, during the next step
+    // 9A part 2a (ADR-013, a prototype of the moving origin's shift): the world origin moves by `by`, so every body
+    // (dynamic, kinematic, static, terrain and tilemap pieces), every character and the drawing's smoothing move by
+    // -by in physics' space, keeping their velocities, contacts' sleep and everything else. Entities' transforms are
+    // the caller's (the World shifts its root entities).
+    void shift_origin(math::Vec3 by);
 
     // ---- Characters ----
     [[nodiscard]] bool has_character(const Guid& entity) const;

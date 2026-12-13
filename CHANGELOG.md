@@ -4,6 +4,18 @@ Technical, honest, newest first. "Works" means tested; anything else says what i
 
 ## [Unreleased] — Milestone 8 done (8A sky and environments, 8B particles and sprites, 8C skeletal animation, 8D water)
 
+### 2026-12-13 — 9A part 2a: measured first; ADR-013 accepted (one moving origin)
+**Added**
+- `tests/data/far_world` (`tools/samples/make_far_world.py`): the same yard at the origin and 30 km out, with thin
+  details, physics and a lantern held in front of an orbiting camera.
+- `PhysicsSystem::shift_origin` (a prototype of the moving origin's shift: every body, character and pose moved,
+  velocities and sleep kept); `test_far_world.cpp` (a shift of 10,000 entities and 2,000 bodies timed: 0.40 ms; exact
+  to the bit at the moment of the shift; a shifted world running on like one that never left).
+
+**Docs:** [ADR-013](docs/decisions/ADR-013-world-coordinates.md) **accepted** with its evidence: at 30 km today a
+lantern 0.6 m from the camera jumps 2–4 pixels a frame and a box stack ends 16 mm off; a shift costs a fifth of its
+budget; Jolt's double build is as fast as its single one (kept for a future server, not needed here).
+
 ### 2026-12-12 — 9A part 2 planned: large-world coordinates
 **Docs:** [ADR-013](docs/decisions/ADR-013-world-coordinates.md), proposed: one moving origin for the whole runtime
 (Baltic Drive's approach), doubles only where positions are kept, instead of the earlier doubles-plus-camera-relative

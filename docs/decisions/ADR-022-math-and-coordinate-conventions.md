@@ -27,7 +27,7 @@ Why reverse-Z: with a 32-bit float depth buffer it spreads precision nearly even
 distance, which matters for the 32–64 km worlds in the spec. An infinite far plane removes one
 tuning knob.
 
-Large-world precision is **[ADR-013](ADR-013-world-coordinates.md)** (proposed 2026-12-12: one moving origin, doubles
+Large-world precision is **[ADR-013](ADR-013-world-coordinates.md)** (accepted 2026-12-13: one moving origin, doubles
 only where positions are kept); `noor::math` is single-precision for now and will gain a double vector there.
 
 ## Consequences

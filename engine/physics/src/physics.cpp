@@ -1129,6 +1129,26 @@ bool PhysicsSystem::teleport(runtime::World& world, const Guid& entity, math::Ve
     return true;
 }
 
+void PhysicsSystem::shift_origin(math::Vec3 by) {
+    auto& d = *impl_;
+    auto& bi = d.system.GetBodyInterfaceNoLock();  // the simulation isn't stepping now: no locks needed
+    const JPH::Vec3 delta = to_j(by);
+    const auto move = [&](JPH::BodyID id) { bi.SetPosition(id, bi.GetPosition(id) - delta, JPH::EActivation::DontActivate); };
+    for (const auto& [entity, b] : d.bodies) move(b.id);
+    for (const auto& [entity, list] : d.terrain_bodies)
+        for (const auto id : list) move(id);
+    for (const auto& [entity, tb] : d.tile_bodies)
+        for (const auto id : tb.bodies) move(id);
+    for (auto& [entity, ch] : d.characters) {
+        ch.controller->SetPosition(ch.controller->GetPosition() - delta);
+        if (ch.plane) ch.plane_z -= by.z;
+    }
+    for (auto& [entity, pose] : d.poses) {
+        pose.prev = pose.prev - by;
+        pose.curr = pose.curr - by;
+    }
+}
+
 Triangles PhysicsSystem::static_triangles() const {
     const auto& d = *impl_;
     Triangles out;
