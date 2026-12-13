@@ -440,4 +440,10 @@ std::uint64_t fingerprint(std::span<const Particle> particles, std::uint64_t see
     return h;
 }
 
+void Emitter::shift(math::Vec3 by) {
+    if (!settings_.local_space)
+        for (auto& p : particles_) p.position = p.position - by;
+    for (auto& plane : settings_.collision.planes) plane.point = plane.point - by;
+}
+
 } // namespace noor::fx

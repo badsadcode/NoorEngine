@@ -240,4 +240,21 @@ void Tweens::step(World& w, double dt, double real_dt) {
     for (const auto id : done) tweens_.erase(id);
 }
 
+void Tweens::shift(World& w, math::Vec3 by) {
+    const auto move = [&](asset::Json& v) {
+        if (!v.is_array() || v.size() != 3) return;
+        v = asset::Json::array({v[0].get<float>() - by.x, v[1].get<float>() - by.y, v[2].get<float>() - by.z});
+    };
+    for (auto& [id, t] : tweens_) {
+        bool measured = t.property == "world_position";
+        if (t.property == "position") {
+            const scene::Entity* const found = w.find(t.entity);
+            measured = found && !found->parent;
+        }
+        if (!measured) continue;
+        if (t.started) move(t.from);  // read when it started; before that it's read from the entity, already moved
+        move(t.to);
+    }
+}
+
 } // namespace noor::runtime

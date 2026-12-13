@@ -505,7 +505,7 @@ SceneView collect_view(const scene::Scene& scene, const AssetPath& asset_path, c
         else if (v != p.end() && v->is_number())
             f = {v->get<float>(), v->get<float>()};
         if (const auto v = p.find("anchor"); v != p.end() && v->is_array() && v->size() == 2 && (*v)[0].is_number() && (*v)[1].is_number())
-            a = {(*v)[0].get<float>(), (*v)[1].get<float>()};
+            a = {static_cast<float>((*v)[0].get<double>() - scene.origin.x), (*v)[1].get<float>()};  // absolute X (ADR-013)
         return parallax_offset({viewer.x, viewer.y}, a, f);
     };
     std::function<math::Mat4(std::size_t, int)> world_of = [&](std::size_t i, int depth) -> math::Mat4 {

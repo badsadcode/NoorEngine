@@ -34,6 +34,19 @@ void apply_timeline(runtime::World& world, const Guid& player, const asset::Time
         const auto target = span ? timeline_target(world, player, track.target) : std::nullopt;
         if (!target) continue;
         const double k = span->a == span->b ? 0.0 : runtime::ease(span->b->ease.empty() ? "linear" : span->b->ease, span->f).value_or(span->f);
+        // Keys of a position measured from the world's origin (any "world_position", a root's "position") are absolute
+        // in the asset (ADR-013): measured from the origin here.
+        const auto* e = world.find(*target);
+        const bool absolute = track.property == "world_position" || (track.property == "position" && e && !e->parent);
+        const auto& o = world.origin();
+        if (absolute && (o.x != 0.0 || o.z != 0.0)) {
+            const auto local = [&](const asset::Json& v) {
+                if (!v.is_array() || v.size() != 3) return v;
+                return asset::Json::array({v[0].get<double>() - o.x, v[1].get<double>() - o.y, v[2].get<double>() - o.z});
+            };
+            runtime::write_property(world, *target, track.property, local(span->a->value), local(span->b->value), k);
+            continue;
+        }
         runtime::write_property(world, *target, track.property, span->a->value, span->b->value, k);
     }
 }

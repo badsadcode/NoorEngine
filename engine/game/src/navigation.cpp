@@ -106,7 +106,7 @@ void NavigationSystem::join(runtime::World& world, const Guid& id) {
     params.height = c.value("height", params.height);
     params.avoidance = c.value("avoidance", params.avoidance);
     params.stopping_distance = c.value("stopping_distance", params.stopping_distance);
-    const auto index = crowd_->add(*p, params);
+    const auto index = crowd_->add(to_nav(*p), params);
     if (!index) {
         NOOR_LOG_WARN("Nav", "{}: its nav_agent is nowhere near the navmesh (or the crowd is full): it won't walk", e->name);
         return;
@@ -144,7 +144,8 @@ void NavigationSystem::fixed_update(runtime::World& world, double fixed_dt) {
     for (auto& [id, a] : agents_) {
         const auto s = crowd_->state(a.index);
         if (!world.find(id)) continue;
-        const math::Vec3 at{s.position.x, s.position.y + a.height_above, s.position.z};
+        const math::Vec3 here = from_nav(s.position);
+        const math::Vec3 at{here.x, here.y + a.height_above, here.z};
         auto rotation = runtime::api::world_rotation(world, id).value_or(math::Quat{});
         if (a.turn && std::hypot(s.velocity.x, s.velocity.z) > 0.1f)
             rotation = math::Quat::from_axis_angle({0, 1, 0}, std::atan2(-s.velocity.x, -s.velocity.z));  // facing -Z: forward
@@ -172,6 +173,7 @@ void NavigationSystem::prepare(runtime::World& world) {
     agents_.clear();
     crowd_.reset();
     mesh_.reset();
+    nav_offset_ = {0, 0, 0};  // made from the positions as they are now
     link_kinds_.clear();
     stats_ = {};
     auto settings = level_nav_settings(root_, world.scene());
@@ -229,8 +231,10 @@ std::variant<Json, std::string> NavigationSystem::answer(runtime::World& world, 
     if (op == "closest") {
         const auto p = vec("point");
         if (!p) return std::string("closest: \"point\" is [x, y, z]");
-        const auto c = mesh_->closest(*p, reach);
-        return c ? Json::array({c->x, c->y, c->z}) : Json(nullptr);
+        const auto c = mesh_->closest(to_nav(*p), reach);
+        if (!c) return Json(nullptr);
+        const auto local = from_nav(*c);
+        return Json::array({local.x, local.y, local.z});
     }
     // Agents (part 9b): {"op": "move", "entity", "to"}, {"op": "stop", "entity"}, {"op": "agent", "entity"}.
     if (op == "move" || op == "stop" || op == "agent") {
@@ -257,17 +261,20 @@ std::variant<Json, std::string> NavigationSystem::answer(runtime::World& world, 
         }
         const auto to = vec("to");
         if (!to) return std::string("move: \"to\" is [x, y, z]");
-        const bool ok = crowd_->move(a->second.index, *to);
+        const bool ok = crowd_->move(a->second.index, to_nav(*to));
         a->second.goal = ok ? nav::AgentState::Goal::Moving : nav::AgentState::Goal::Unreachable;
         return Json(ok);
     }
     if (op == "path") {
         const auto from = vec("from"), to = vec("to");
         if (!from || !to) return std::string("path: \"from\" and \"to\" are [x, y, z]");
-        const auto path = mesh_->path(*from, *to, reach);
+        const auto path = mesh_->path(to_nav(*from), to_nav(*to), reach);
         if (!path) return Json(nullptr);
         Json points = Json::array();
-        for (const auto& p : path->points) points.push_back({p.x, p.y, p.z});
+        for (const auto& p : path->points) {
+            const auto local = from_nav(p);
+            points.push_back({local.x, local.y, local.z});
+        }
         return Json{{"points", std::move(points)}, {"complete", path->complete}};
     }
     return std::format("navigation: no op \"{}\" (path, closest, info, move, stop, agent, grid_path)", op);

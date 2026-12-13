@@ -1,6 +1,8 @@
 // 9A part 2a (ADR-013): the moving origin's shift, prototyped. What a shift costs with a streamed world's worth of
 // things (10,000 entities, 2,000 bodies, characters), and a shifted world going on as an unshifted twin does.
 #include "noor/foundation/file_io.h"
+#include "noor/fx/particle_system.h"
+#include "noor/game/navigation.h"
 #include "noor/physics/physics.h"
 #include "noor/runtime/persist.h"
 #include "noor/runtime/script_api.h"
@@ -265,4 +267,166 @@ TEST_CASE("far world: scripts' origin requests") {
     CHECK(get({{"op", "to_absolute"}, {"position", local}}) == Json::array({30000.5, 1.0, -45000.5}));
     CHECK(get({{"op", "absolute"}, {"entity", "2b2b0000-0000-4000-8000-0000000000ff"}}).is_null());
     CHECK(std::holds_alternative<std::string>(runtime::api::world(w, Json{{"op", "teleport"}})));
+}
+
+// ---- 9A part 2c: the moving origin ----
+
+namespace {
+
+// Listens to the game-wide "origin_shifted" message as a script's noor.on would.
+struct Listener final : runtime::System {
+    std::vector<asset::Json> heard;
+    std::string_view name() const override { return "listener"; }
+    void deliver(runtime::World&, std::uint64_t, const std::optional<Guid>&, std::string_view name, const asset::Json& data) override {
+        if (name == "origin_shifted") heard.push_back(data);
+    }
+};
+
+} // namespace
+
+TEST_CASE("far world: the origin follows the player, everything keeps its place") {
+    // A player (no body, moved by the test like a script would) walks east, 3 m a frame; a crate rests, a box slides
+    // along a long floor beside the route.
+    scene::Scene s;
+    auto player = thing("Player", {0, 1, 0});
+    player.tags = {"player"};
+    s.entities.push_back(player);
+    s.entities.push_back(thing("Floor", {0, -0.5f, 0}, {{"collider", {{"shape", "box"}, {"size", {8000, 1, 40}}}}}));
+    s.entities.push_back(thing("Crate", {10, 0.5f, 5}, box_body(1, "dynamic", 10)));
+    s.entities.push_back(thing("Rock", {2500, 0.5f, -5}, {{"collider", {{"shape", "box"}, {"size", {1, 1, 1}}}}}));
+    Sim sim(s);
+    auto* listener_ptr = new Listener;
+    sim.world.add_system(std::unique_ptr<runtime::System>(listener_ptr));
+    sim.world.listen(std::nullopt, "origin_shifted", player.id, listener_ptr, 1);
+    const auto index_of = [&](const char* name) {
+        const auto& list = sim.world.scene().entities;
+        return static_cast<std::size_t>(std::find_if(list.begin(), list.end(), [&](const scene::Entity& e) { return e.name == name; }) - list.begin());
+    };
+    sim.run(30);
+    const auto rock_before = sim.world.scene().absolute_position(index_of("Rock"));
+    const auto crate_before = sim.world.scene().absolute_position(index_of("Crate"));
+    for (int i = 0; i < 1100; ++i) {  // 3.3 km
+        sim.world.scene().entities[index_of("Player")].transform.position.x += 3.0f;
+        sim.world.frame(1.0 / 60.0, {});
+    }
+    const auto& w = sim.world;
+    CHECK(w.origin_shifts() >= 1);
+    CHECK(w.origin_shifts() == 1);
+    CHECK(w.origin().x == 2048.0);  // the jump came as the player passed 2,048 m (snapped there); at 3,300 m it's 1,252 m on
+    CHECK(w.origin().x == std::round(w.origin().x / 1024) * 1024);
+    // Everything in the same absolute place: the rock (static), the crate (resting), the player (moved by the test).
+    CHECK(w.scene().absolute_position(index_of("Rock")) == rock_before);
+    const auto crate_after = w.scene().absolute_position(index_of("Crate"));
+    CHECK(std::abs(crate_after.x - crate_before.x) < 1e-3);
+    CHECK(std::abs(crate_after.y - crate_before.y) < 1e-3);
+    CHECK(std::abs(w.scene().absolute_position(index_of("Player")).x - 3300.0) < 0.01);
+    // Near the player, floats are small again.
+    CHECK(std::abs(w.scene().entities[index_of("Player")].transform.position.x) < 2100.0f);
+    // Scripts heard each jump, with how far and where to.
+    REQUIRE(listener_ptr->heard.size() == w.origin_shifts());
+    CHECK(listener_ptr->heard.back()["origin"][0].get<double>() == w.origin().x);
+}
+
+TEST_CASE("far world: a sliding box carries on through a shift as its unshifted twin does") {
+    // The same box pushed along a floor in two worlds; one shifts its origin by 1 km mid-slide (the World's shift, the
+    // way the moving origin does it), the other doesn't. They agree to the rounding of positions near 1 km.
+    const auto make = [] {
+        scene::Scene s;
+        s.entities.push_back(thing("Floor", {0, -0.5f, 0}, {{"collider", {{"shape", "box"}, {"size", {200, 1, 20}}}}}));
+        s.entities.push_back(thing("Box", {0, 0.25f, 0}, box_body(0.5f, "dynamic", 5)));
+        return s;
+    };
+    Sim a(make());
+    Sim b(make());
+    a.run(30);
+    b.run(30);
+    for (auto* sim : {&a, &b}) sim->physics->set_velocity(sim->world.scene().entities[1].id, {6, 0, 0});
+    a.run(20);
+    b.run(20);
+    b.world.shift_origin({1024, 0, 0});
+    a.run(60);
+    b.run(60);
+    const double xa = a.world.scene().absolute_position(1).x, xb = b.world.scene().absolute_position(1).x;
+    MESSAGE("box after the slide: " << xa << " m (never shifted), " << xb << " m (shifted mid-slide)");
+    CHECK(std::abs(xa - xb) < 0.002);
+    CHECK(xa > 3.0);  // it did slide
+}
+
+TEST_CASE("far world: particles move with the origin, world-space ones only") {
+    fx::EmitterSet set;
+    const Json world_space{{"rate", 200}, {"lifetime", 5}, {"speed", 1}, {"collide", {{"planes", {{{"point", {0, 0, 0}}, {"normal", {0, 1, 0}}}}}}}};
+    const Json local_space{{"rate", 200}, {"lifetime", 5}, {"speed", 1}, {"space", "local"}};
+    const Guid a = Guid::generate(), b = Guid::generate();
+    const std::vector<fx::EmitterSet::Input> inputs{{a, &world_space, math::Mat4::identity()}, {b, &local_space, math::Mat4::identity()}};
+    for (int i = 0; i < 30; ++i) set.step(inputs, 1.0f / 60.0f, {0, 0, 0});
+    std::vector<math::Vec3> before_a, before_b;
+    for (const auto& p : set.find(a)->particles()) before_a.push_back(p.position);
+    for (const auto& p : set.find(b)->particles()) before_b.push_back(p.position);
+    REQUIRE(!before_a.empty());
+    set.shift({1024, 0, -2048});
+    const auto pa = set.find(a)->particles();
+    const auto pb = set.find(b)->particles();
+    for (std::size_t i = 0; i < pa.size(); ++i) CHECK(pa[i].position == before_a[i] - math::Vec3{1024, 0, -2048});
+    for (std::size_t i = 0; i < pb.size(); ++i) CHECK(pb[i].position == before_b[i]);  // their emitter's own space
+    CHECK(set.find(a)->settings().collision.planes[0].point == math::Vec3{-1024, 0, 2048});
+}
+
+TEST_CASE("far world: a tween interrupted by a shift ends where it was going") {
+    scene::Scene s;
+    auto player = thing("Player", {0, 0, 0});
+    player.tags = {"player"};
+    s.entities.push_back(player);
+    s.entities.push_back(thing("Lift", {2040, 0, 0}));
+    runtime::World w(std::move(s));
+    const Guid lift = w.scene().entities[1].id;
+    REQUIRE(std::holds_alternative<std::uint64_t>(runtime::api::tween(w, lift, "position", Json::array({2060, 5, 0}), 1.0)));
+    for (int i = 0; i < 30; ++i) w.frame(1.0 / 60.0, {});
+    w.find(player.id)->transform.position.x = 2100;  // the player runs on: the origin follows next frame
+    for (int i = 0; i < 60; ++i) w.frame(1.0 / 60.0, {});
+    CHECK(w.origin_shifts() == 1);
+    const auto at = w.scene().absolute_position(1);
+    CHECK(std::abs(at.x - 2060) < 1e-3);
+    CHECK(std::abs(at.y - 5) < 1e-3);
+}
+
+TEST_CASE("far world: navigation through a shift: the same paths, an agent still arrives") {
+    const auto dir = std::filesystem::temp_directory_path() / ("noor_far_nav_" + Guid::generate().to_string());
+    std::filesystem::create_directories(dir);
+    scene::Scene s;
+    auto player = thing("Player", {0, 1, 0});
+    player.tags = {"player"};
+    s.entities.push_back(player);
+    s.entities.push_back(thing("Floor", {1000, -0.5f, 0}, {{"collider", {{"shape", "box"}, {"size", {2400, 1, 40}}}}}));
+    s.entities.push_back(thing("Wall", {1500, 1, 4}, {{"collider", {{"shape", "box"}, {"size", {1, 2, 24}}}}}));
+    s.entities.push_back(thing("Navmesh", {0, 0, 0}, {{"navmesh", Json::object()}}));
+    s.entities.push_back(thing("Walker", {1490, 0.9f, 0}, {{"nav_agent", {{"speed", 4}}}}));
+    runtime::World w(std::move(s));
+    w.add_system(std::make_unique<PhysicsSystem>(PhysicsSystem::Options{}));
+    w.add_system(std::make_unique<game::NavigationSystem>(dir));
+    w.frame(1.0 / 60.0, {});
+    const auto ask = [&](const Json& from, const Json& to) { return std::get<Json>(runtime::api::navigation(w, {{"op", "path"}, {"from", from}, {"to", to}})); };
+    const auto before = ask({1490, 0, 0}, {1510, 0, 0});  // round the wall's end
+    REQUIRE(before.is_object());
+    REQUIRE(before["complete"] == true);
+    const Guid walker = w.scene().entities[4].id;
+    REQUIRE(std::get<Json>(runtime::api::navigation(w, {{"op", "move"}, {"entity", walker.to_string()}, {"to", {1510, 0.9, 0}}})) == true);
+    w.frame(1.0 / 60.0, {});
+    w.find(player.id)->transform.position.x = 2100;  // the origin follows: 2,048 m along X
+    w.frame(1.0 / 60.0, {});
+    REQUIRE(w.origin_shifts() == 1);
+    const double ox = w.origin().x;
+    const auto after = ask({1490 - ox, 0, 0}, {1510 - ox, 0, 0});  // the same places, measured from the new origin
+    REQUIRE(after.is_object());
+    REQUIRE(after["points"].size() == before["points"].size());
+    for (std::size_t i = 0; i < after["points"].size(); ++i)
+        CHECK(std::abs(after["points"][i][0].get<double>() + ox - before["points"][i][0].get<double>()) < 1e-3);
+    for (int i = 0; i < 900; ++i) w.frame(1.0 / 60.0, {});  // 15 s: round the wall at 4 m/s
+    const auto& list = w.scene().entities;
+    const auto it = std::find_if(list.begin(), list.end(), [&](const scene::Entity& e) { return e.id == walker; });
+    const auto at = w.scene().absolute_position(static_cast<std::size_t>(it - list.begin()));
+    MESSAGE("the walker sent before the shift ended at " << at.x << ", " << at.z << " (its goal: 1510, 0)");
+    CHECK(std::abs(at.x - 1510) < 0.5);
+    CHECK(std::abs(at.z) < 0.5);
+    std::error_code ec;
+    std::filesystem::remove_all(dir, ec);
 }

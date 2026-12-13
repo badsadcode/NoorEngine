@@ -4,6 +4,23 @@ Technical, honest, newest first. "Works" means tested; anything else says what i
 
 ## [Unreleased] — Milestone 8 done (8A sky and environments, 8B particles and sprites, 8C skeletal animation, 8D water)
 
+### 2026-12-13 — 9A part 2c-1: the origin follows the player (simulation)
+**Added**
+- The moving origin: at the start of a frame, when the player (or else the first camera) is more than 2,048 m from the
+  origin along X or Z, the origin jumps there, snapped to 1,024 m (`World::shift_origin`); root entities and every
+  system move with it (`System::origin_shifted`); scripts hear the game-wide message `origin_shifted` ({by, origin}).
+  The origin moves horizontally only (ADR-013, updated).
+- Shifted with it: physics bodies, characters and poses; world-space particles and collision planes; one-shot sounds
+  still playing; running tweens of measured positions; navigation (an offset in and out of the navmesh and the crowd:
+  paths and agents carry on to the same places).
+- Measured from the origin: 2D follow cameras' `bounds`, parallax `anchor`s, particles' collision planes given as a
+  point, timeline keys of a root's `position` or of `world_position`.
+
+**Tests:** `test_far_world.cpp` (a 3.3 km walk shifting once with every place kept and the message heard; a box
+sliding through a shift as its twin does; particles; a tween; navigation paths and an agent through a shift).
+
+**Not yet (2c-2):** water, cloud and weather patterns jump once at a shift; shadow and pixel snapping; the editor's Play.
+
 ### 2026-12-13 — 9A part 2b: the world's origin and the files
 **Added**
 - `math::DVec3`; `Scene::origin`, `set_origin`, `absolute_position`; entities keep their position as read

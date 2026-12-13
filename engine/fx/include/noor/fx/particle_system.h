@@ -41,6 +41,10 @@ public:
     void step(std::span<const Input> inputs, float dt, math::Vec3 wind, const GroundQuery* ground = nullptr,
               std::uint32_t budget = 0xffffffffu, const GroundQuery* water = nullptr);
     void restart(const Guid& entity);  // a fresh emitter (time 0, no particles) on the next step
+    // The world's origin (9A part 2c, ADR-013): collision planes given as points are absolute, so they're measured from
+    // it as emitters are built; shift() moves every emitter's world-space particles and planes when it moves.
+    void set_origin(math::Vec3 origin) noexcept { origin_ = origin; }
+    void shift(math::Vec3 by);
     void clear();
 
     [[nodiscard]] const std::unordered_map<Guid, Emitter>& emitters() const noexcept { return emitters_; }
@@ -62,6 +66,7 @@ private:
     std::unordered_map<Guid, Emitter> emitters_;
     std::unordered_map<Guid, asset::Json> settings_;             // what each was built from
     std::unordered_map<Guid, std::vector<Guid>> children_;       // an entity's sub-emitters
+    math::Vec3 origin_{0, 0, 0};                                 // the world's origin (horizontal), for planes' points
 };
 
 class ParticleSystem final : public runtime::System {
@@ -84,6 +89,7 @@ public:
     void attached(runtime::World& world) override;
     void fixed_update(runtime::World& world, double fixed_dt) override;
     void entity_destroyed(runtime::World& world, const scene::Entity& entity) override;
+    void origin_shifted(runtime::World& world, math::Vec3 by) override;
     void shutdown(runtime::World& world) override;
 
     // The emitters, by entity (drawing; scripts, part 6).

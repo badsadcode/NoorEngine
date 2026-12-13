@@ -81,6 +81,10 @@ public:
     virtual void late_update(World&, double /*dt*/) {}
     // Called before the entity is removed (for each entity of a destroyed subtree).
     virtual void entity_destroyed(World&, const scene::Entity&) {}
+    // The world's origin moved by `by` (9A part 2c, ADR-013): everything this system keeps in positions (bodies,
+    // particles, caches) moves by -by now, at the start of a frame, before anything updates. Root entities' transforms
+    // have already been moved by the World.
+    virtual void origin_shifted(World&, math::Vec3 /*by*/) {}
     // The World is shutting down (Stop).
     virtual void shutdown(World&) {}
     // Messages (gameplay foundations, part 3): a message one of this system's listeners waits for (World::listen).
@@ -119,6 +123,14 @@ public:
     [[nodiscard]] const scene::Scene& scene() const noexcept { return scene_; }
     // Where the entities' float (0, 0, 0) is in the world (ADR-013): the scene's origin.
     [[nodiscard]] const math::DVec3& origin() const noexcept { return scene_.origin; }
+    // The moving origin (9A part 2c): at the start of every frame, if the focus (the player: a root entity tagged
+    // "player", or else the first camera) is more than kOriginShiftDistance from the origin along X or Z, the origin
+    // jumps to the focus's place snapped to kOriginStep (horizontally only: heights stay the world's own); root entities and every system move with it (origin_shifted),
+    // and scripts hear the game-wide message "origin_shifted" ({by, origin}). A game that stays near its start never
+    // shifts.
+    static constexpr double kOriginShiftDistance = 2048.0, kOriginStep = 1024.0;
+    void shift_origin(const math::DVec3& by);
+    [[nodiscard]] std::uint64_t origin_shifts() const noexcept { return origin_shifts_; }
     [[nodiscard]] const Input& input() const noexcept { return input_; }
     [[nodiscard]] Input& input() noexcept { return input_; }
     // Where players' own bindings are saved (part 6e: rebinding from a settings menu); empty: they can't be saved.
@@ -372,6 +384,8 @@ private:
     std::uint64_t spawned_ = 0;
     WaterQuery water_query_;
     std::unordered_map<Guid, math::Mat4> render_poses_;
+    std::uint64_t origin_shifts_ = 0;
+    void follow_focus();  // the moving origin's check, at the start of a frame
     std::vector<UiCommand> ui_;
     double time_ = 0.0;
     bool paused_ = false;

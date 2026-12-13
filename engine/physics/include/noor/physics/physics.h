@@ -169,6 +169,7 @@ public:
     // -by in physics' space, keeping their velocities, contacts' sleep and everything else. Entities' transforms are
     // the caller's (the World shifts its root entities).
     void shift_origin(math::Vec3 by);
+    void origin_shifted(runtime::World&, math::Vec3 by) override { shift_origin(by); }
 
     // ---- Characters ----
     [[nodiscard]] bool has_character(const Guid& entity) const;

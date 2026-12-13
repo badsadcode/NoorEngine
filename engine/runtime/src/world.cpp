@@ -11,20 +11,30 @@ namespace noor::runtime {
 
 namespace {
 
-// Where a level's floats should be measured from (ADR-013): its player's place (a root entity tagged "player"), or
-// else its first camera's, snapped to 1,024 m, when that's more than 2,048 m from the world's zero; else zero.
-math::DVec3 initial_origin(const scene::Scene& s) {
-    std::optional<std::size_t> focus;
-    for (std::size_t i = 0; i < s.entities.size() && !focus; ++i)
-        if (std::ranges::find(s.entities[i].tags, "player") != s.entities[i].tags.end()) focus = i;
-    for (std::size_t i = 0; i < s.entities.size() && !focus; ++i)
-        if (s.entities[i].has("camera")) focus = i;
-    if (!focus) return {};
-    const math::DVec3 at = s.absolute_position(*focus);
-    constexpr double kFar = 2048.0, kStep = 1024.0;
-    if (std::abs(at.x) <= kFar && std::abs(at.y) <= kFar && std::abs(at.z) <= kFar) return {};
+// The moving origin's focus (ADR-013): the player (a root entity tagged "player"), or else the first camera.
+std::optional<std::size_t> focus_of(const scene::Scene& s) {
+    for (std::size_t i = 0; i < s.entities.size(); ++i)
+        if (!s.entities[i].parent && std::ranges::find(s.entities[i].tags, "player") != s.entities[i].tags.end()) return i;
+    for (std::size_t i = 0; i < s.entities.size(); ++i)
+        if (s.entities[i].has("camera")) return i;
+    return std::nullopt;
+}
+
+// A place snapped to the origin's step, if it's farther than the shift distance from zero along X or Z; else zero.
+// Horizontal only: heights stay the world's own (fog, clouds' altitude and the atmosphere compare against them, and a
+// float is still 0.24 mm at 3 km up).
+math::DVec3 snapped_if_far(const math::DVec3& at) {
+    constexpr double kFar = World::kOriginShiftDistance, kStep = World::kOriginStep;
+    if (std::abs(at.x) <= kFar && std::abs(at.z) <= kFar) return {};
     const auto snap = [](double v) { return std::round(v / kStep) * kStep; };
-    return {snap(at.x), snap(at.y), snap(at.z)};
+    return {snap(at.x), 0.0, snap(at.z)};
+}
+
+// Where a level's floats should be measured from (ADR-013): its focus's place snapped to 1,024 m when that's more than
+// 2,048 m from the world's zero; else zero.
+math::DVec3 initial_origin(const scene::Scene& s) {
+    const auto focus = focus_of(s);
+    return focus ? snapped_if_far(s.absolute_position(*focus)) : math::DVec3{};
 }
 
 } // namespace
@@ -33,6 +43,26 @@ World::World(scene::Scene scene, InputMap input_map)
     : scene_(std::move(scene)), input_(std::move(input_map)), session_id_(scene_.id) {
     if (const math::DVec3 o = initial_origin(scene_); o != scene_.origin) scene_.set_origin(o);
     reindex();
+}
+
+void World::follow_focus() {
+    const auto focus = focus_of(scene_);
+    if (!focus) return;
+    const math::Mat4 m = scene_.world_matrix(*focus);
+    const math::DVec3 by = snapped_if_far(math::DVec3(m.transform_point({0, 0, 0})));  // the focus's place from the origin
+    if (by != math::DVec3{}) shift_origin(by);
+}
+
+void World::shift_origin(const math::DVec3& by) {
+    const math::Vec3 f = by.to_vec3();  // whole kilometres: exact in float
+    scene_.set_origin(scene_.origin + by);
+    tweens_.shift(*this, f);
+    for (auto& s : systems_) s->origin_shifted(*this, f);
+    ++origin_shifts_;
+    NOOR_LOG_INFO("World", "origin moved by ({:.0f}, {:.0f}, {:.0f}) to ({:.0f}, {:.0f}, {:.0f})", by.x, by.y, by.z, scene_.origin.x,
+                  scene_.origin.y, scene_.origin.z);
+    emit(std::nullopt, "origin_shifted",
+         {{"by", {by.x, by.y, by.z}}, {"origin", {scene_.origin.x, scene_.origin.y, scene_.origin.z}}});
 }
 
 World::~World() {
@@ -242,6 +272,7 @@ void World::frame(double dt, const InputState& input) {
     start_new_entities();
     if (!restoring.is_null()) persist::restore_motion_and_state(*this, restoring, pending_restore_version_);
     arrive();  // after a swap: players to the spawn point, "scene_changed" (the new level's scripts have started)
+    follow_focus();  // the moving origin (9A part 2c): before anything moves this frame
     // Messages queued since last frame (UI events): before anything runs, so scripts see them this frame.
     for (auto& q : std::exchange(queued_, {})) emit(q.emitter, q.name, q.data);
     // Gamepads plugged in or out (part 6e): game-wide messages {player, name}.

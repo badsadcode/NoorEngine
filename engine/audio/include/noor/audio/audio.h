@@ -53,6 +53,9 @@ public:
     [[nodiscard]] std::string_view name() const override { return "audio"; }
     void entity_started(runtime::World& world, scene::Entity& entity) override;
     void late_update(runtime::World& world, double dt) override;
+    // The world's origin moved (9A part 2c): one-shots still playing, placed once when they started, move by -by
+    // (sources and the listener follow their entities every frame anyway).
+    void origin_shifted(runtime::World& world, math::Vec3 by) override;
     void entity_destroyed(runtime::World& world, const scene::Entity& entity) override;
     void shutdown(runtime::World& world) override;
 

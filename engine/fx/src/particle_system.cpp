@@ -56,9 +56,15 @@ Guid sub_emitter_id(const Guid& parent, std::size_t index) {
 
 // ---- EmitterSet ----
 
+void EmitterSet::shift(math::Vec3 by) {
+    origin_ = origin_ + by;
+    for (auto& [id, e] : emitters_) e.shift(by);
+}
+
 Emitter& EmitterSet::ensure(const Guid& id, const Json& settings, bool sub) {
     const auto parsed = [&] {
         EmitterSettings s = EmitterSettings::parse(settings);
+        for (auto& plane : s.collision.planes) plane.point = plane.point - origin_;  // absolute in the settings
         if (sub) {  // a sub-emitter: world space, bursts only (unless it says otherwise), no sub-emitters of its own
             s.local_space = false;
             if (!settings.contains("rate")) s.rate = 0.0f;
@@ -187,7 +193,10 @@ math::Vec3 ParticleSystem::wind(runtime::World& world) const {
     return {0, 0, 0};
 }
 
+void ParticleSystem::origin_shifted(runtime::World&, math::Vec3 by) { set_.shift(by); }
+
 void ParticleSystem::attached(runtime::World& world) {
+    set_.set_origin(world.origin().to_vec3());
     world.handle("emitter.burst", [this](runtime::World&, const Guid& entity, const Json& args) {
         const int count = args.is_object() && args.contains("count") && args["count"].is_number() ? args["count"].get<int>() : 0;
         if (count > 0) bursts_.emplace_back(entity, std::min(count, 100000));

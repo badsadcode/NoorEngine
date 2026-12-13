@@ -15,10 +15,21 @@ what they always were, and nothing on this page costs anything.
   and rendering are then measured from it: small numbers, full precision.
 - **Files always hold absolute positions** (in double precision): scenes, prefabs placed in them, saved games. An entity
   nobody moved is written back exactly as it was read, whatever the origin was meanwhile.
-- *Coming in 9A part 2c:* the origin follows the player as they travel, jumping by a kilometre at a time; scripts will
-  hear `origin_shifted`.
+- **The origin follows the player.** At the start of a frame, if the player (or the camera) is more than 2,048 m from
+  the origin along X or Z, the origin jumps to their place, snapped to 1,024 m. Everything moves with it in that one
+  step: entities, physics bodies and characters (keeping their speed), particles, sounds still playing, running
+  tweens, navigation (paths and agents carry on to the same places). It costs well under a millisecond. Heights stay
+  the world's own: the origin moves horizontally only.
+- **Scripts hear it**: the game-wide message `origin_shifted`, `{by = {x, y, z}, origin = {x, y, z}}`. A script that
+  keeps a position (a vector) across frames moves it by `-by`, or keeps it absolute in the first place.
 
 ## In scripts
+
+```lua
+noor.on("origin_shifted", function(d)
+    self.home = self.home - vector.create(d.by[1], d.by[2], d.by[3])  -- a position kept across frames
+end)
+```
 
 Positions (`vector`, `Vector3`) are measured from the origin, as always. For a place that must stay put whatever the
 origin does (a quest marker 40 km away, a waypoint in a script's params), use **absolute positions**, which are
@@ -41,6 +52,14 @@ Vector3d back = World.ToAbsolute(here);
 A script whose params hold places in the world should turn them into positions with `noor.to_local` / `World.ToLocal`
 (the far-world test's camera does: `tests/data/far_world/Scripts/Orbit.luau`).
 
+**Component data that holds places in the world** is measured from the origin by the engine: a 2D follow camera's
+`bounds`, a parallax layer's `anchor`, particles' collision planes given as a point, and timeline keys of a root
+entity's `position` or of `world_position`.
+
 ## Not yet
 
-The origin following the player (9A part 2c), the editor far from the start (2d), streaming (parts 4–5).
+Patterns drawn from world positions don't follow a shift yet (9A part 2c-2): water waves, ripples and foam, cloud
+textures and their shadows, rain and snow drops jump once when the origin moves. The editor's Play far from the start
+(2d), streaming (parts 4–5). A navmesh is used at the coordinates it was made in (a few millimetres of rounding 30 km
+out, finer than its polygons); a level that starts with a different origin than when its navmesh was cooked bakes it
+again as it starts (cells will fix that in part 4).

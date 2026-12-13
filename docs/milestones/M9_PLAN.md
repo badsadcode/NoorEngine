@@ -357,6 +357,21 @@ requests. And the far scene with its origin: the held lantern on the same pixels
 (it jumped 2–4 pixels before), the picture 0.5% different instead of a third, the bodies 0.45 mm apart after 4 s
 instead of 16 mm. Not yet: the origin following the player (2c).
 
+**2c is split** (2026-12-13): an inventory of everything that keeps positions found more than one step's worth. **2c-1,
+simulation:** the shift itself (at the start of a frame, when the focus is 2,048 m out along X or Z; horizontal only),
+physics, particles, sounds, tweens, navigation, and component data holding absolute places. **2c-2, rendering:**
+patterns drawn from world positions (water waves, ripples, foam, caustics; cloud textures and shadows; rain and snow),
+shadow-map and pixel snapping, the editor's Play view.
+
+**2c-1 result (2026-12-13): done.** `World::shift_origin` and its trigger, `System::origin_shifted`, the
+`origin_shifted` message; physics (bodies, characters, poses), particles (world-space ones and collision planes),
+one-shot sounds, tweens of measured positions, navigation (an offset in and out of the navmesh and crowd), and 2D
+follow bounds, parallax anchors and timeline keys measured from the origin. Proved (`test_far_world.cpp`): a player
+walking 3.3 km moves the origin once, everything keeping its absolute place and scripts hearing it once; a sliding box
+shifted mid-slide ends 0.2 mm from its unshifted twin; world-space particles move exactly, local ones don't; a tween
+interrupted by a shift ends where it was going; paths asked before and after a shift are the same places, and an agent
+sent before it arrives after it.
+
 ## Highest risks (settle early)
 
 1. **The shift has to reach everything that holds a position.** With one moving origin (ADR-013, revised), a system

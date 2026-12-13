@@ -352,6 +352,14 @@ bool AudioSystem::is_playing(const Guid& entity) const {
     return it != impl_->sources.end() && ma_sound_is_playing(it->second.sound.get());
 }
 
+void AudioSystem::origin_shifted(runtime::World&, math::Vec3 by) {
+    for (const auto& s : impl_->one_shots) {
+        if (!ma_sound_is_spatialization_enabled(s.get())) continue;
+        const ma_vec3f p = ma_sound_get_position(s.get());
+        impl_->place(s.get(), {p.x - by.x, p.y - by.y, p.z - by.z});
+    }
+}
+
 bool AudioSystem::play_one_shot(std::string_view clip, std::optional<math::Vec3> position, float volume, std::string_view bus) {
     auto& d = *impl_;
     std::string error;

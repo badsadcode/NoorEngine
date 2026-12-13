@@ -58,6 +58,8 @@ answer.
 ## Consequences
 
 - `noor::math` gains double vectors (`DVec3`) for absolute positions; nothing else changes type.
+- **The origin moves horizontally only** (decided in 9A part 2c): fog, clouds' altitude and the atmosphere compare
+  against real heights, and a float is still 0.24 mm at 3 km up. Worlds far higher (space) would need the vertical too.
 - The `World` owns the origin (double) and the shift; systems register what they hold; each system's shift is tested.
 - Scene files keep absolute positions for root entities (JSON numbers are already doubles); loading subtracts the
   origin, saving adds it back. Children stay relative to their parents, as now.

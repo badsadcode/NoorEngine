@@ -184,6 +184,8 @@ public:
 
     [[nodiscard]] const EmitterSettings& settings() const noexcept { return settings_; }
     [[nodiscard]] std::span<const Particle> particles() const noexcept { return particles_; }
+    // The world's origin moved by `by` (9A part 2c, ADR-013): world-space particles and the collision planes move by -by.
+    void shift(math::Vec3 by);
     [[nodiscard]] double time() const noexcept { return time_; }
     [[nodiscard]] std::uint64_t spawned() const noexcept { return spawned_; }
     [[nodiscard]] bool finished() const noexcept;  // a one-shot emitter past its duration with no particles left

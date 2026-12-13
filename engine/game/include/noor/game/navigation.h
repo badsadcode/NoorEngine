@@ -59,6 +59,9 @@ public:
     void fixed_update(runtime::World& world, double fixed_dt) override;
     void entity_started(runtime::World& world, scene::Entity& entity) override;
     void entity_destroyed(runtime::World& world, const scene::Entity& entity) override;
+    // The world's origin moved (9A part 2c, ADR-013): the navmesh and the crowd stay where they were made, and an
+    // offset (how far the origin has moved since) is added to every point going in and taken off every point coming out.
+    void origin_shifted(runtime::World&, math::Vec3 by) override { nav_offset_ = nav_offset_ + by; }
 
     [[nodiscard]] const nav::NavMesh* mesh() const noexcept { return mesh_.get(); }
     struct Stats {
@@ -76,6 +79,10 @@ private:
     std::variant<asset::Json, std::string> answer(runtime::World& world, const asset::Json& request);
 
     std::variant<asset::Json, std::string> grid_path(runtime::World& world, const asset::Json& request);
+
+    math::Vec3 nav_offset_{0, 0, 0};  // the navmesh's coordinates = positions + this (whole kilometres)
+    [[nodiscard]] math::Vec3 to_nav(math::Vec3 p) const noexcept { return p + nav_offset_; }
+    [[nodiscard]] math::Vec3 from_nav(math::Vec3 p) const noexcept { return p - nav_offset_; }
 
     std::filesystem::path root_;
     AssetFile tileset_file_;

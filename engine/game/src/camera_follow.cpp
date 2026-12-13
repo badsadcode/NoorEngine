@@ -65,7 +65,10 @@ void CameraFollowSystem::late_update(runtime::World& world, double dt) {
             for (const auto& v : *b) ok = ok && v.is_number();
             if (ok) {
                 s.bounded = true;
-                s.bounds = {(*b)[0].get<float>(), (*b)[1].get<float>(), (*b)[2].get<float>(), (*b)[3].get<float>()};
+                // Absolute in the component; measured from the world's origin (ADR-013: it moves along X and Z only).
+                const double ox = world.origin().x;
+                s.bounds = {static_cast<float>((*b)[0].get<double>() - ox), (*b)[1].get<float>(), static_cast<float>((*b)[2].get<double>() - ox),
+                            (*b)[3].get<float>()};
                 const Json* cam = e.components.contains("camera") ? &e.components.at("camera") : nullptr;
                 const float height = cam && cam->is_object() && cam->contains("height") && (*cam)["height"].is_number() ? (*cam)["height"].get<float>() : 10.0f;
                 s.half_view = {height * 0.5f * aspect_, height * 0.5f};

@@ -13,6 +13,7 @@
 
 #include "noor/asset/json.h"
 #include "noor/foundation/guid.h"
+#include "noor/foundation/math.h"
 
 #include <cstdint>
 #include <map>
@@ -53,6 +54,9 @@ public:
     [[nodiscard]] std::size_t count() const noexcept { return tweens_.size(); }
     // Moves them all on (game dt and real dt), in the order they started.
     void step(World& w, double dt, double real_dt);
+    // The world's origin moved by `by` (9A part 2c, ADR-013): tweens of a position measured from it (any entity's
+    // "world_position", a root entity's "position") have their ends moved by -by, so they carry on to the same places.
+    void shift(World& w, math::Vec3 by);
 
 private:
     struct Tween {
