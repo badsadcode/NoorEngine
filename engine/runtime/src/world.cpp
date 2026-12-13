@@ -10,47 +10,17 @@
 
 namespace noor::runtime {
 
-namespace {
-
-// The moving origin's focus (ADR-013): the player (a root entity tagged "player"), or else the first camera.
-std::optional<std::size_t> focus_of(const scene::Scene& s) {
-    for (std::size_t i = 0; i < s.entities.size(); ++i)
-        if (!s.entities[i].parent && std::ranges::find(s.entities[i].tags, "player") != s.entities[i].tags.end()) return i;
-    for (std::size_t i = 0; i < s.entities.size(); ++i)
-        if (s.entities[i].has("camera")) return i;
-    return std::nullopt;
-}
-
-// A place snapped to the origin's step, if it's farther than the shift distance from zero along X or Z; else zero.
-// Horizontal only: heights stay the world's own (fog, clouds' altitude and the atmosphere compare against them, and a
-// float is still 0.24 mm at 3 km up).
-math::DVec3 snapped_if_far(const math::DVec3& at) {
-    constexpr double kFar = World::kOriginShiftDistance, kStep = World::kOriginStep;
-    if (std::abs(at.x) <= kFar && std::abs(at.z) <= kFar) return {};
-    const auto snap = [](double v) { return std::round(v / kStep) * kStep; };
-    return {snap(at.x), 0.0, snap(at.z)};
-}
-
-// Where a level's floats should be measured from (ADR-013): its focus's place snapped to 1,024 m when that's more than
-// 2,048 m from the world's zero; else zero.
-math::DVec3 initial_origin(const scene::Scene& s) {
-    const auto focus = focus_of(s);
-    return focus ? snapped_if_far(s.absolute_position(*focus)) : math::DVec3{};
-}
-
-} // namespace
-
 World::World(scene::Scene scene, InputMap input_map)
     : scene_(std::move(scene)), input_(std::move(input_map)), session_id_(scene_.id) {
-    if (const math::DVec3 o = initial_origin(scene_); o != scene_.origin) scene_.set_origin(o);
+    if (const math::DVec3 o = scene_.starting_origin(); o != scene_.origin) scene_.set_origin(o);
     reindex();
 }
 
 void World::follow_focus() {
-    const auto focus = focus_of(scene_);
+    const auto focus = scene_.origin_focus();
     if (!focus) return;
     const math::Mat4 m = scene_.world_matrix(*focus);
-    const math::DVec3 by = snapped_if_far(math::DVec3(m.transform_point({0, 0, 0})));  // the focus's place from the origin
+    const math::DVec3 by = scene::origin_step_towards(math::DVec3(m.transform_point({0, 0, 0})));  // the focus's place from the origin
     if (by != math::DVec3{}) shift_origin(by);
 }
 

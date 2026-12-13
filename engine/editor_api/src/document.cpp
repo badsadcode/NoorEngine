@@ -35,6 +35,12 @@ namespace {
 using asset::Json;
 namespace stdfs = std::filesystem;
 
+// Three numbers in double (an absolute position, ADR-013).
+std::optional<math::DVec3> read_dvec3(const Json& j) {
+    if (!j.is_array() || j.size() != 3 || !j[0].is_number() || !j[1].is_number() || !j[2].is_number()) return std::nullopt;
+    return math::DVec3{j[0].get<double>(), j[1].get<double>(), j[2].get<double>()};
+}
+
 bool read_vec(const Json& j, std::size_t n, float* out) {
     if (!j.is_array() || j.size() != n) return false;
     for (std::size_t i = 0; i < n; ++i) {
@@ -57,7 +63,9 @@ Json transform_json(const scene::Transform& t) {
 
 } // namespace
 
-Document::Document(asset::Project project) : project_(std::move(project)), prefabs_(project_, registry_) {}
+Document::Document(asset::Project project) : project_(std::move(project)), prefabs_(project_, registry_) {
+    channel_->set_camera_handler([this](const math::DVec3& at) { follow_camera(at); });  // 9A part 2d
+}
 
 Result<std::unique_ptr<Document>> Document::open(const stdfs::path& project) {
     auto p = asset::Project::open(project);
@@ -990,9 +998,10 @@ Result<Json> Document::scatter_edit(const Json& command) {
     const math::Mat4 world = scene_->world_matrix(static_cast<std::size_t>(index));
     const math::Mat4 to_local = math::inverse(world);
     for (const auto& dab : command.value("dabs", Json::array())) {
-        float p[3];
-        if (!dab.is_object() || !dab.contains("point") || !read_vec(dab["point"], 3, p)) continue;
-        const math::Vec3 point{p[0], p[1], p[2]};
+        if (!dab.is_object() || !dab.contains("point")) continue;
+        const auto at = read_point(dab["point"]);  // absolute at the API (ADR-013)
+        if (!at) continue;
+        const math::Vec3 point = *at;
         Json comp = scene_->entities[static_cast<std::size_t>(index)].components["scatter"];
         bool edited = false;
         if (s.plant) {
@@ -1066,6 +1075,7 @@ Status Document::open_scene(std::string_view relative) {
     if (!s) return std::unexpected(s.error());
     for (const auto& m : s->migrations_applied) NOOR_LOG_INFO("Editor", "Scene upgraded on open: {}", m);
     scene_ = std::move(*s);
+    scene_->set_origin(scene_->starting_origin());  // far from the world's zero: measured from near its focus (ADR-013)
     scene_file_ = *path;
     history_.clear();
     stroke_.reset();
@@ -1147,6 +1157,10 @@ Json Document::scene_snapshot() const {
         j["layer"] = e.layer;
         j["tags"] = e.tags;
         j["transform"] = transform_json(e.transform);
+        if (!e.parent) {  // a root's position is absolute at this API (ADR-013), in double
+            const math::DVec3 at = scene::stored_or_current(e, shown.origin);
+            j["transform"]["position"] = {at.x, at.y, at.z};
+        }
         j["components"] = e.components;
         j["from_prefab"] = from_prefab;
         if (from_prefab && e.parent) {
@@ -1197,16 +1211,35 @@ Status Document::execute(const Json& command) {
         scene::Transform t = target->transform;
         const Json tj = command.value("transform", Json::object());
         float v[4];
-        if (tj.contains("position") && read_vec(tj["position"], 3, v)) t.position = {v[0], v[1], v[2]};
+        // A root's position is absolute (ADR-013): kept in double as its stored position, so it saves exactly as given.
+        std::optional<math::DVec3> absolute;
+        if (tj.contains("position")) {
+            if (!target->parent) {
+                if (auto a = read_dvec3(tj["position"])) {
+                    // An axis whose float didn't change keeps its exact value (a drag along X reports Y and Z back as
+                    // origin + float: -40,010.2 would come back as -40,010.19999695 and be saved so).
+                    const math::DVec3 now = scene::stored_or_current(*target, scene_->origin);
+                    const math::Vec3 local = (*a - scene_->origin).to_vec3();
+                    if (local.x == target->transform.position.x) a->x = now.x;
+                    if (local.y == target->transform.position.y) a->y = now.y;
+                    if (local.z == target->transform.position.z) a->z = now.z;
+                    absolute = *a;
+                    t.position = (*a - scene_->origin).to_vec3();
+                }
+            } else if (read_vec(tj["position"], 3, v)) {
+                t.position = {v[0], v[1], v[2]};
+            }
+        }
         if (tj.contains("rotation") && read_vec(tj["rotation"], 4, v)) t.rotation = {v[0], v[1], v[2], v[3]};
         if (tj.contains("scale") && read_vec(tj["scale"], 3, v)) t.scale = {v[0], v[1], v[2]};
+        auto command_for = [&] { return absolute ? scene::set_transform(*id, t, *absolute) : scene::set_transform(*id, t); };
         // An optional "label" names the undo step ("Rotate" from a gizmo instead of "Move").
         if (command.contains("label") && command["label"].is_string()) {
             history_.begin_transaction(command["label"].get<std::string>());
-            applied = history_.execute(*scene_, scene::set_transform(*id, t));
+            applied = history_.execute(*scene_, command_for());
             history_.end_transaction();
         } else {
-            applied = history_.execute(*scene_, scene::set_transform(*id, t));
+            applied = history_.execute(*scene_, command_for());
         }
     } else if (op == "rename") {
         applied = history_.execute(*scene_, scene::rename(*id, command.value("name", std::string{})));
@@ -1260,7 +1293,16 @@ Status Document::create(const Json& command) {
     }
     const Json tj = command.value("transform", Json::object());
     float v[4];
-    if (tj.contains("position") && read_vec(tj["position"], 3, v)) e.transform.position = {v[0], v[1], v[2]};
+    if (tj.contains("position")) {
+        if (!e.parent) {  // absolute (ADR-013): stored in double, measured from the origin as a float
+            if (const auto a = read_dvec3(tj["position"])) {
+                e.stored_position = *a;
+                e.transform.position = (*a - scene_->origin).to_vec3();
+            }
+        } else if (read_vec(tj["position"], 3, v)) {
+            e.transform.position = {v[0], v[1], v[2]};
+        }
+    }
     if (tj.contains("rotation") && read_vec(tj["rotation"], 4, v)) e.transform.rotation = {v[0], v[1], v[2], v[3]};
     if (tj.contains("scale") && read_vec(tj["scale"], 3, v)) e.transform.scale = {v[0], v[1], v[2]};
     if (command.contains("components")) {
@@ -1282,8 +1324,8 @@ Status Document::add_asset(const Json& command) {
     const asset::AssetRecord* rec = registry_.find(*guid);
     if (!rec) return fail(ErrorCode::NotFound, std::format("Unknown asset {}", guid->to_string()));
     scene::Transform placement;
-    float v[3];
-    if (command.contains("position") && read_vec(command["position"], 3, v)) placement.position = {v[0], v[1], v[2]};
+    if (command.contains("position"))
+        if (const auto p = read_point(command["position"])) placement.position = *p;  // absolute at the API (ADR-013)
     const std::string name = command.value("name", stdfs::path(rec->path).stem().string());
 
     // Build the new entities in a scratch scene, then add them through the history so the whole
@@ -1336,9 +1378,29 @@ void Document::changed() {
     publish(expanded_for_view(), authored);
 }
 
+math::DVec3 Document::origin() const { return scene_ ? scene_->origin : math::DVec3{}; }
+
+std::optional<math::Vec3> Document::read_point(const Json& j) const {
+    const auto a = read_dvec3(j);
+    if (!a) return std::nullopt;
+    return (*a - origin()).to_vec3();
+}
+
+void Document::follow_camera(const math::DVec3& camera) {
+    if (!scene_ || world_ || stroke_ || scatter_stroke_) return;  // playing: the game's own origin; mid-stroke: after
+    const math::DVec3 by = scene::origin_step_towards(camera - scene_->origin);
+    if (by == math::DVec3{}) return;
+    const math::DVec3 from = scene_->origin, to = from + by;
+    history_.set_origin(*scene_, to);  // the scene and every undo step's remembered places
+    for (auto& [id, e] : timeline_preview_) scene::rebase(e, from, to);
+    NOOR_LOG_INFO("Editor", "origin moved to ({:.0f}, {:.0f}, {:.0f}), near the camera", to.x, to.y, to.z);
+    changed();
+}
+
 void Document::publish(const scene::Scene& expanded, const std::unordered_set<Guid>& authored) {
     auto snap = std::make_shared<RenderSnapshot>();
     snap->revision = revision_;
+    snap->origin = expanded.origin;
     const auto& entities = expanded.entities;
     std::unordered_map<Guid, std::size_t> index;
     for (std::size_t i = 0; i < entities.size(); ++i) index.emplace(entities[i].id, i);
@@ -1767,8 +1829,10 @@ void Document::apply_dabs(const Json& dabs) {
     if (!stroke_ || !dabs.is_array()) return;
     Stroke& s = *stroke_;
     for (const auto& d : dabs) {
-        float p[3];
-        if (!d.is_object() || !d.contains("point") || !read_vec(d["point"], 3, p)) continue;
+        if (!d.is_object() || !d.contains("point")) continue;
+        const auto point = read_point(d["point"]);  // absolute at the API (ADR-013)
+        if (!point) continue;
+        const float p[3] = {point->x, point->y, point->z};
         const float seconds = std::clamp(json_float(d, "seconds", 0.0f), 0.0f, 0.25f);  // a stall doesn't make a mountain
         const math::Vec2 local{p[0] - s.position.x, p[2] - s.position.z};
         if (s.first_dab) {
@@ -1960,6 +2024,7 @@ Result<float> Document::terrain_height(const Guid& terrain, float x, float z) {
 // ---- Procedural graphs (Milestone 7, part 2) ----
 
 Document::~Document() {
+    channel_->set_camera_handler({});  // viewports may outlive the document
     if (job_ && job_->thread.joinable()) {
         job_->cancel = true;  // closing the document stops a running graph; nothing half-written is kept
         job_->thread.join();

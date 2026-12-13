@@ -7,7 +7,7 @@ public static class Native
 {
     private const string Dll = "noor_editor_api";
 
-    public const uint ExpectedApiVersion = 34;
+    public const uint ExpectedApiVersion = 35;
 
     [DllImport(Dll)] public static extern uint noor_editor_api_version();
     [DllImport(Dll)] private static extern IntPtr noor_last_error();
@@ -57,7 +57,7 @@ public static class Native
     [DllImport(Dll)] private static extern IntPtr noor_viewport_poll_events(IntPtr viewport);
     [DllImport(Dll)] private static extern IntPtr noor_viewport_render_stats(IntPtr viewport);
     [DllImport(Dll)] public static extern void noor_viewport_set_options(IntPtr viewport, [MarshalAs(UnmanagedType.LPUTF8Str)] string optionsJson);
-    [DllImport(Dll)] public static extern int noor_viewport_world_to_screen(IntPtr viewport, float[] world, float[] output);
+    [DllImport(Dll)] public static extern int noor_viewport_world_to_screen(IntPtr viewport, double[] world, float[] output);  // v35: absolute
     [DllImport(Dll)] public static extern void noor_viewport_test_pointer(IntPtr viewport, int enabled, int x, int y, int buttons);
     [DllImport(Dll)] public static extern void noor_viewport_set_mouse_capture(IntPtr viewport, int capture);
     [DllImport(Dll)] public static extern void noor_viewport_set_play(IntPtr viewport, IntPtr doc);
@@ -115,6 +115,7 @@ public static class Native
     [DllImport(Dll)] public static extern int noor_doc_new_scene(IntPtr doc, [MarshalAs(UnmanagedType.LPUTF8Str)] string relativePath, [MarshalAs(UnmanagedType.LPUTF8Str)] string name);
     [DllImport(Dll)] public static extern int noor_doc_save_scene(IntPtr doc);
     [DllImport(Dll)] private static extern IntPtr noor_doc_scene(IntPtr doc);
+    [DllImport(Dll)] public static extern void noor_doc_origin(IntPtr doc, double[] output);  // v35: the open scene's origin
     [DllImport(Dll)] public static extern int noor_doc_execute(IntPtr doc, [MarshalAs(UnmanagedType.LPUTF8Str)] string commandJson);
     [DllImport(Dll)] public static extern int noor_doc_undo(IntPtr doc);
     [DllImport(Dll)] public static extern int noor_doc_redo(IntPtr doc);

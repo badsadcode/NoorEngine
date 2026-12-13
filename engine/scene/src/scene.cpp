@@ -4,6 +4,8 @@
 #include "noor/asset/migration.h"
 #include "noor/foundation/file_io.h"
 
+#include <algorithm>
+#include <cmath>
 #include <format>
 #include <unordered_map>
 #include <unordered_set>
@@ -148,13 +150,33 @@ math::DVec3 stored_or_current(const Entity& e, const math::DVec3& origin) {
     return base + math::DVec3(e.transform.position);
 }
 
+void rebase(Entity& e, const math::DVec3& from, const math::DVec3& to) {
+    if (e.parent) return;
+    e.transform.position = (stored_or_current(e, from) - to).to_vec3();
+}
+
+math::DVec3 origin_step_towards(const math::DVec3& at) {
+    if (std::abs(at.x) <= kOriginShiftDistance && std::abs(at.z) <= kOriginShiftDistance) return {};
+    const auto snap = [](double v) { return std::round(v / kOriginStep) * kOriginStep; };
+    return {snap(at.x), 0.0, snap(at.z)};
+}
+
 void Scene::set_origin(const math::DVec3& to) {
-    for (auto& e : entities) {
-        if (e.parent) continue;
-        const math::DVec3 absolute = stored_or_current(e, origin);
-        e.transform.position = (absolute - to).to_vec3();
-    }
+    for (auto& e : entities) rebase(e, origin, to);
     origin = to;
+}
+
+std::optional<std::size_t> Scene::origin_focus() const {
+    for (std::size_t i = 0; i < entities.size(); ++i)
+        if (!entities[i].parent && std::ranges::find(entities[i].tags, "player") != entities[i].tags.end()) return i;
+    for (std::size_t i = 0; i < entities.size(); ++i)
+        if (entities[i].has("camera")) return i;
+    return std::nullopt;
+}
+
+math::DVec3 Scene::starting_origin() const {
+    const auto focus = origin_focus();
+    return focus ? origin_step_towards(absolute_position(*focus)) : math::DVec3{};
 }
 
 math::DVec3 Scene::absolute_position(std::size_t index) const {

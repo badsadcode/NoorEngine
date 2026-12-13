@@ -61,9 +61,19 @@ shadows, rain and snow, the shadow map's texels and a pixel-snapped 2D camera al
 `bounds`, a parallax layer's `anchor`, particles' collision planes given as a point, and timeline keys of a root
 entity's `position` or of `world_position`.
 
+## In the editor
+
+The editor works anywhere: open a scene 40 km out and the Inspector shows `40000.37`, the gizmo moves things on the
+world's grid (snapping to whole metres of the world, not of some nearby point), and saving writes back exactly what
+you typed or what the file said. Inside, the editor measures from an origin near its camera, which follows it as you
+fly about (by whole kilometres, without the view jumping); that's never an edit: nothing to undo, nothing to save.
+
+For tools talking to the editor API (v35): positions of root entities are absolute, in double, everywhere: the scene
+JSON, `set_transform`, `create`, `add_asset`, brush points, the viewport's events and `noor_viewport_world_to_screen`.
+
 ## Not yet
 
-The editor far from the start (2d): its own camera and gizmos, and particle previews outside Play. Streaming (parts
-4–5). A navmesh is used at the coordinates it was made in (a few millimetres of rounding 30 km
+New entities from the Create menu appear at the world's zero, not where you're looking (far out, that's far away).
+Particle previews outside Play and streaming (parts 4–5). A navmesh is used at the coordinates it was made in (a few millimetres of rounding 30 km
 out, finer than its polygons); a level that starts with a different origin than when its navmesh was cooked bakes it
 again as it starts (cells will fix that in part 4).

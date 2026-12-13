@@ -216,6 +216,7 @@ ExpandedScene expand_prefabs(const Scene& scene, const PrefabResolver& resolve) 
     ExpandedScene result;
     result.scene.id = scene.id;
     result.scene.name = scene.name;
+    result.scene.origin = scene.origin;  // positions stay measured from where they were (ADR-013)
     result.scene.entities.reserve(scene.entities.size());
     Expander expander{resolve, result.scene.entities, result.issues};
     for (const Entity& e : scene.entities) {

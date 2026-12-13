@@ -34,6 +34,7 @@ void Document::load_nav_view() {
         return;
     }
     auto view = std::make_shared<RenderSnapshot::NavView>();
+    view->origin = scene_->starting_origin();  // the game cooks it measured from there (ADR-013)
     const auto g = (*mesh)->triangles(&view->polygon);
     view->positions.reserve(g.indices.size());
     for (const auto i : g.indices) view->positions.push_back(g.positions[i]);

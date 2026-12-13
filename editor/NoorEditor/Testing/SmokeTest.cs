@@ -179,6 +179,7 @@ internal static class SmokeTest
         // 7. Viewport interaction with real (posted) mouse input on the engine's child window.
         await ViewportInteraction(window, id, Check, Shot);
         await ScaleSnapAndComponents(window, settings, id, Check, Shot);
+        await FarChecks(window, settings, id, Check, Shot);
         await PlayReloadAndWindows(window, id, results, Check, Shot);
         await PhysicsChecks(window, id, results, Check, Shot);
         await PlayerChecks(window, results, Check, Shot);
@@ -586,6 +587,82 @@ internal static class SmokeTest
         check(comps.SetComponent("smoke_test", null) && !doc.Selected!.Components.ContainsKey("smoke_test"), "remove a component");
         check(doc.Undo() && doc.Selected!.Components.ContainsKey("smoke_test"), "undo the removal");
         check(doc.Undo() && doc.Undo() && !doc.Selected!.Components.ContainsKey("smoke_test"), "undo back to no component");
+        Native.noor_viewport_test_pointer(_testViewport, 0, 0, 0, 0);  // give the mouse back
+    }
+
+    // The editor far from the world's start (9A part 2d, ADR-013): a crate 40 km out is framed (the document's origin
+    // follows the camera, the view doesn't jump), moved by the gizmo onto the 1 m grid, saved exactly; then the camera
+    // goes home and the origin with it.
+    private static async Task FarChecks(MainWindow window, EditorSettings settings, string homeId, Action<bool, string> check,
+                                        Action<Window, string> shot)
+    {
+        var doc = window.Doc;
+        var panel = window.ViewportView!;
+        var vp = panel.Viewport;
+        var hwnd = vp.NativeWindow;
+        _testViewport = vp.EngineHandle;
+        async Task Settle()
+        {
+            await Task.Delay(250);
+            panel.DrainEvents();
+        }
+        double[] Origin()
+        {
+            var o = new double[3];
+            Native.noor_doc_origin(doc.Handle, o);
+            return o;
+        }
+        var start = new Vec3(40000.37, 0.5, -40010.2);
+        var id = doc.Create("Far crate", new System.Text.Json.Nodes.JsonObject { ["primitive"] = EntityTemplates.Box() }, start);
+        check(id != null && doc.Selected?.Transform.Position == start, "an entity created 40 km out reads back exactly where it was put");
+        if (id == null) return;
+        vp.Frame([id]);
+        for (var i = 0; i < 8 && Origin()[0] == 0; i++) await Settle();  // the viewport asks, the document follows
+        await Settle();
+        var o = Origin();
+        check(o[0] == 39936 && o[1] == 0 && o[2] == -39936, $"the origin followed the camera 40 km out ({o[0]}, {o[1]}, {o[2]})");
+        var stats = vp.Stats!.Value;
+        var seen = vp.WorldToScreen(start);
+        check(seen is { } c && Math.Abs(c.X - stats.Width / 2.0) < stats.Width * 0.2 && Math.Abs(c.Y - stats.Height / 2.0) < stats.Height * 0.2,
+              $"the framed crate is still in the middle after the origin moved ({seen?.X:0}, {seen?.Y:0} of {stats.Width}x{stats.Height})");
+        shot(window, "editor_8b_far_crate.png");
+
+        // A snapped drag along X: onto a whole metre of the world, exactly; Y and Z untouched, exactly.
+        var prefs = settings.Preferences.Copy();
+        prefs.Snap = true;
+        prefs.MoveStep = 1.0;
+        settings.SetPreferences(prefs);
+        doc.Select(id);
+        doc.SetTool(EditorTool.Move);
+        await Task.Delay(300);
+        var size = Native.GizmoScreenScale * (vp.WorldToScreen(start)?.Distance ?? 0);
+        var path = new List<(float X, float Y)>();
+        for (var i = 0; i <= 5; i++)
+            if (vp.WorldToScreen(start with { X = start.X + 0.6 * size + 2.37 * i / 5.0 }) is { } s) path.Add((s.X, s.Y));
+        await Drag(hwnd, path);
+        await Settle();
+        var moved = doc.Selected!.Transform.Position;
+        check(moved.X == Math.Round(moved.X) && Math.Abs(moved.X - (start.X + 2.37)) < 0.75 && moved.Y == start.Y && moved.Z == start.Z,
+              $"a snapped gizmo move 40 km out lands on the world's grid exactly (x = {moved.X:R}, y = {moved.Y:R}, z = {moved.Z:R})");
+        prefs = settings.Preferences.Copy();
+        prefs.Snap = false;
+        settings.SetPreferences(prefs);
+
+        // Saved: exactly those numbers in the file.
+        check(doc.Save(), "save the scene with the far crate");
+        var file = Path.Combine(doc.ProjectRoot, "Scenes", "Main.noorscene");
+        var saved = (JsonNode.Parse(File.ReadAllText(file))!["entities"] as JsonArray ?? [])
+            .FirstOrDefault(e => e?["id"]?.GetValue<string>() == id)?["transform"]?["position"];
+        check(saved?[0]?.GetValue<double>() == moved.X && saved?[1]?.GetValue<double>() == start.Y && saved?[2]?.GetValue<double>() == start.Z,
+              $"the file holds the far crate's position exactly ({saved?.ToJsonString()})");
+
+        // Home again: the crate goes, the camera frames the building, the origin comes back to the world's zero.
+        check(doc.Remove(id), "remove the far crate");
+        vp.Frame(doc.Subtree(homeId));
+        for (var i = 0; i < 8 && Origin()[0] != 0; i++) await Settle();
+        o = Origin();
+        check(o[0] == 0 && o[2] == 0, $"the origin came home with the camera ({o[0]}, {o[2]})");
+        doc.Save();
         Native.noor_viewport_test_pointer(_testViewport, 0, 0, 0, 0);  // give the mouse back
     }
 

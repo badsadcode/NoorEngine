@@ -51,6 +51,16 @@ struct Entity {
 // A root entity's absolute position (its stored one while unmoved, else origin + its float position); a child's is its
 // own (relative to its parent).
 [[nodiscard]] math::DVec3 stored_or_current(const Entity& e, const math::DVec3& origin);
+// Re-measures a root entity's float position from `to` instead of `from`, keeping its absolute place (exactly, through
+// its stored position while unmoved). Children are left alone. Scene::set_origin and the editor's history use it.
+void rebase(Entity& e, const math::DVec3& from, const math::DVec3& to);
+
+// The moving origin's rules (ADR-013), shared by the game (runtime::World) and the editor: it moves when its focus is
+// more than kOriginShiftDistance from it along X or Z, to the focus's place snapped to kOriginStep; horizontally only.
+inline constexpr double kOriginShiftDistance = 2048.0, kOriginStep = 1024.0;
+// `at` (measured from the origin) snapped to kOriginStep when it is farther than kOriginShiftDistance along X or Z (y
+// stays 0); else (0, 0, 0): how far the origin should move.
+[[nodiscard]] math::DVec3 origin_step_towards(const math::DVec3& at);
 
 class Scene {
 public:
@@ -64,6 +74,11 @@ public:
     void set_origin(const math::DVec3& origin);
     // An entity's absolute position (world, double): a root's from the origin; a child's from its world matrix.
     [[nodiscard]] math::DVec3 absolute_position(std::size_t index) const;
+    // What the origin follows: the root entity tagged "player", else the first entity with a camera.
+    [[nodiscard]] std::optional<std::size_t> origin_focus() const;
+    // Where a scene's floats should start being measured from: its focus's absolute place snapped to kOriginStep when
+    // that is farther than kOriginShiftDistance from the world's zero; else (0, 0, 0).
+    [[nodiscard]] math::DVec3 starting_origin() const;
 
     // Upgrades applied while loading (e.g. "1 -> 2: ..."). Not saved. Saving writes the current
     // format and keeps the previous file as <file>.bak.

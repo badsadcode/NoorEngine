@@ -128,7 +128,7 @@ public:
     // jumps to the focus's place snapped to kOriginStep (horizontally only: heights stay the world's own); root entities and every system move with it (origin_shifted),
     // and scripts hear the game-wide message "origin_shifted" ({by, origin}). A game that stays near its start never
     // shifts.
-    static constexpr double kOriginShiftDistance = 2048.0, kOriginStep = 1024.0;
+    static constexpr double kOriginShiftDistance = scene::kOriginShiftDistance, kOriginStep = scene::kOriginStep;
     void shift_origin(const math::DVec3& by);
     [[nodiscard]] std::uint64_t origin_shifts() const noexcept { return origin_shifts_; }
     // The longest a shift's own work has taken (milliseconds: moving the scene, the tweens and every system; not its log

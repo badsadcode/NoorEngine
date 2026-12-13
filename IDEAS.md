@@ -18,6 +18,7 @@ This file makes sure **no idea is lost** and **no idea derails the current miles
 
 | Idea | From | Date |
 |---|---|---|
+| **Create where I'm looking** (from 9A part 2d): the Create menu places new entities at fixed spots near the world's zero (a box at 0, 0.5, 0); 40 km out that's 40 km away. **Sage's notes:** place them at the camera's target (or on what's under the middle of the view), snapped to the grid when snapping is on. | Sage | 2026-12-13 |
 | **A log that never makes the game wait** (from the 64 km flight, 9A part 2c-2): the file log flushes at most once a second, but on the game's thread; with the disk busy, one flush took 16 ms of a frame. **Sage's notes:** hand lines to a writer thread (a small queue); warnings and errors still reach the disk at once, and everything on a crash. | Sage | 2026-12-13 |
 | **`noor.quit()`**: scripts can't quit the game, so no sample menu has Quit (from the gameplay review). **Sage's notes:** small: a request the player and built games honour at the end of the frame; the editor's Play stops instead. | Sage | 2026-12-12 |
 | **A third-person camera that doesn't go through trees and walls** (from Alden's lost map). **Sage's notes:** a sphere cast from the player to where the camera wants to be, pulled in to the hit; smoothed back out. | Sage | 2026-12-12 |

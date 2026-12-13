@@ -4,6 +4,26 @@ Technical, honest, newest first. "Works" means tested; anything else says what i
 
 ## [Unreleased] — Milestone 8 done (8A sky and environments, 8B particles and sprites, 8C skeletal animation, 8D water)
 
+### 2026-12-13 — 9A part 2d: the editor far out
+**Added**
+- The editor measures its floats from an origin near its camera, which follows it in 1,024 m steps (not an edit:
+  no undo step, nothing modified); the viewport moves its camera with it, so the view doesn't jump.
+- Editor API v35: positions of root entities are absolute, in double (scene JSON, `set_transform`, `create`,
+  `add_asset`, brush points, `transform`/`stroke` events, `noor_viewport_world_to_screen` takes doubles);
+  `noor_doc_origin`, `noor_doc_follow_camera`. Typed positions save exactly.
+- `Command::origin_shifted` and `History::set_origin`: undo and redo stay exact when the origin moves.
+- `scene::origin_step_towards`, `Scene::starting_origin`, `Scene::origin_focus`, `scene::rebase` (the origin's rules,
+  shared by the game and the editor); `set_transform` with an absolute position.
+
+**Changed**
+- Gizmo snapping lands on the world's grid (in double), wherever the origin is.
+
+**Fixed**
+- `expand_prefabs` kept the scene's origin (it dropped it).
+
+**Tests:** `test_far_editor_api.cpp` (40 km out: exact in, out, through undo across origin moves, saved and reopened);
+the editor smoke test's far step (framed, snapped gizmo move, saved, the origin home again).
+
 ### 2026-12-13 — 9A part 2c-2: what you see stays put (rendering)
 **Changed**
 - Patterns drawn from world positions are tied to the world, not the origin: water waves (the origin folded into their

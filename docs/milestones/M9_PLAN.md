@@ -389,6 +389,24 @@ line, and at 40 m a frame shifts come every 0.85 s) with the disk busy. The chec
 own work to 2 ms; a log that never blocks the game is noted in IDEAS.md. The editor's
 Play draws through the same frame, so it follows too; its own camera and previews far out are 2d.
 
+**2d result (2026-12-13): done.** The editor document measures its floats from an origin near the viewport's camera:
+set from the scene's focus when it opens, moved (1,024 m steps) when the camera gets 2,048 m away. The viewport asks
+when it drains its events, on the UI thread, never mid-drag or mid-stroke; the snapshot carries its origin and the
+viewport moves its camera by the difference in the frame it first shows it. Not an edit: the history re-measures the
+root positions its steps remember (`Command::origin_shifted`, `History::set_origin`), so undo and redo land exactly
+after any number of moves. The editor API (v35) speaks absolute positions for roots, in double: the scene JSON,
+`set_transform` and `create` (kept as the entity's stored position, so typed values save exactly; an axis whose float
+didn't change keeps its exact value), `add_asset`, brush points, the viewport's `transform` and `stroke` events,
+`noor_viewport_world_to_screen` (now doubles); `noor_doc_origin`, `noor_doc_follow_camera`. Gizmo snapping is on the
+world's grid, in double; the navmesh view is placed from the origin it was cooked at. The origin rules moved into the
+scene library (`scene::origin_step_towards`, `Scene::starting_origin`), shared with the game. Found on the way:
+`expand_prefabs` dropped the scene's origin. Proved: API tests (a yard 40 km out: exact positions in and out; two moves,
+the origin moving three times between undos and redos, a delete restored, a create; saved and reopened to the bit), and
+the editor smoke test (a crate made 40 km out, framed: the origin follows and the crate stays in the middle; a snapped
+gizmo drag lands on a whole metre exactly with Y and Z untouched; saved exactly; back home, the origin returns to
+zero). The editor's ground isn't a grid of lines, so "the grid" was only snapping. Not done: the Create menu still
+places new entities at the world's zero (IDEAS.md).
+
 ## Highest risks (settle early)
 
 1. **The shift has to reach everything that holds a position.** With one moving origin (ADR-013, revised), a system

@@ -430,6 +430,22 @@ NOOR_API const char* noor_doc_scene(noor_doc* doc) {
     return guarded<>(static_cast<const char*>(nullptr), [&] { return give(doc->doc->scene_snapshot()); });
 }
 
+NOOR_API void noor_doc_origin(noor_doc* doc, double out[3]) {
+    if (!out) return;
+    const noor::math::DVec3 o = doc ? doc->doc->origin() : noor::math::DVec3{};
+    out[0] = o.x;
+    out[1] = o.y;
+    out[2] = o.z;
+}
+
+NOOR_API void noor_doc_follow_camera(noor_doc* doc, const double at[3]) {
+    if (!doc || !at) return;
+    guarded<>(0, [&] {
+        doc->doc->follow_camera({at[0], at[1], at[2]});
+        return 0;
+    });
+}
+
 NOOR_API const char* noor_doc_sculpt(noor_doc* doc, const char* command_json) {
     if (!doc || !command_json) return nullptr;
     return guarded<>(static_cast<const char*>(nullptr), [&]() -> const char* {

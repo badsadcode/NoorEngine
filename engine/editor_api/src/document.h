@@ -25,6 +25,7 @@
 #include <filesystem>
 #include <map>
 #include <memory>
+#include <functional>
 #include <mutex>
 #include <optional>
 #include <string>
@@ -101,6 +102,9 @@ struct TerrainEdit {
 
 // What a viewport needs to draw the document's scene, immutable once published.
 struct RenderSnapshot {
+    // Where this snapshot's (0, 0, 0) is in the world (9A part 2d, ADR-013): every matrix and point below is measured
+    // from it. When it changes, a viewport moves its camera by the difference (the view doesn't jump).
+    math::DVec3 origin;
     struct Mesh {
         std::string asset_path;  // absolute path of the GLB
         int mesh_index = -1;
@@ -204,6 +208,7 @@ struct RenderSnapshot {
         std::vector<math::Vec3> positions;
         std::vector<std::uint32_t> polygon;  // one per triangle
         std::vector<std::pair<math::Vec3, math::Vec3>> links;
+        math::DVec3 origin;  // what its positions are measured from: the scene's starting origin, as the game cooks it
     };
     std::shared_ptr<const NavView> navmesh;
 };
@@ -219,10 +224,25 @@ public:
         std::scoped_lock lock(mutex_);
         return current_;
     }
+    // A viewport's camera (absolute, 9A part 2d) reaches the document, which may move its origin to follow it. Called
+    // on the UI thread (noor_viewport_poll_events); the document sets the handler while it lives.
+    void camera_at(const math::DVec3& at) {
+        std::function<void(const math::DVec3&)> handler;
+        {
+            std::scoped_lock lock(mutex_);
+            handler = camera_handler_;
+        }
+        if (handler) handler(at);
+    }
+    void set_camera_handler(std::function<void(const math::DVec3&)> handler) {
+        std::scoped_lock lock(mutex_);
+        camera_handler_ = std::move(handler);
+    }
 
 private:
     mutable std::mutex mutex_;
     std::shared_ptr<const RenderSnapshot> current_;
+    std::function<void(const math::DVec3&)> camera_handler_;
 };
 
 class Document {
@@ -270,6 +290,13 @@ public:
     [[nodiscard]] Status new_scene(std::string_view relative, std::string_view name);
     [[nodiscard]] Status save_scene();
     [[nodiscard]] asset::Json scene_snapshot() const;
+    // The editor's origin (9A part 2d, ADR-013): where the open scene's float positions are measured from, near the
+    // viewport's camera. Root entities' positions at this API are absolute (the scene JSON, set_transform, create,
+    // add_asset, brush points); the snapshots the viewports draw are measured from the origin they carry.
+    [[nodiscard]] math::DVec3 origin() const;
+    // A viewport's camera is at `camera` (absolute): the origin moves there (snapped to 1,024 m) when it is more than
+    // 2,048 m away along X or Z. Not an edit: no undo step, the scene isn't marked modified. Not while playing.
+    void follow_camera(const math::DVec3& camera);
 
     // Applies one command (ADR-025 command JSON). Every change goes through the undo history.
     [[nodiscard]] Status execute(const asset::Json& command);
@@ -433,6 +460,8 @@ private:
     mutable scene::PrefabLibrary prefabs_;  // a cache of prefab files: filling it isn't a change
     std::optional<scene::Scene> scene_;
     std::unordered_map<Guid, scene::Entity> timeline_preview_;  // entities a timeline preview moved, as they really are
+    // A point given at this API (absolute, in double) as a position measured from the open scene's origin.
+    [[nodiscard]] std::optional<math::Vec3> read_point(const asset::Json& j) const;
     struct PageHistory {
         std::vector<std::string> undo, redo;  // a page's text before each change (part 6d)
     };

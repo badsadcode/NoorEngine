@@ -29,22 +29,47 @@ std::vector<std::size_t> subtree(const Scene& s, const Guid& root) {
 
 class SetTransform final : public Command {
 public:
-    SetTransform(Guid id, Transform value) : id_(id), new_(value) {}
+    SetTransform(Guid id, Transform value, std::optional<math::DVec3> absolute = std::nullopt)
+        : id_(id), new_(value), new_stored_(absolute), set_stored_(absolute.has_value()) {}
     std::string label() const override { return "Move"; }
     bool apply(Scene& s) override {
         const auto i = index_of(s, id_);
         if (i < 0) return false;
-        old_ = s.entities[static_cast<std::size_t>(i)].transform;
-        s.entities[static_cast<std::size_t>(i)].transform = new_;
+        Entity& e = s.entities[static_cast<std::size_t>(i)];
+        old_ = e.transform;
+        old_stored_ = e.stored_position;
+        root_ = !e.parent;
+        e.transform = new_;
+        if (set_stored_) e.stored_position = new_stored_;
         return true;
     }
     void revert(Scene& s) override {
-        if (const auto i = index_of(s, id_); i >= 0) s.entities[static_cast<std::size_t>(i)].transform = old_;
+        if (const auto i = index_of(s, id_); i >= 0) {
+            Entity& e = s.entities[static_cast<std::size_t>(i)];
+            e.transform = old_;
+            e.stored_position = old_stored_;
+        }
+    }
+    void origin_shifted(const math::DVec3& from, const math::DVec3& to) override {
+        if (!root_) return;
+        // Each remembered transform with the stored position it went with: re-measured as an entity would be.
+        const auto shift = [&](Transform& t, const std::optional<math::DVec3>& stored) {
+            Entity e;
+            e.transform = t;
+            e.stored_position = stored;
+            rebase(e, from, to);
+            t = e.transform;
+        };
+        shift(new_, set_stored_ ? new_stored_ : old_stored_);
+        shift(old_, old_stored_);
     }
 
 private:
     Guid id_;
     Transform new_, old_;
+    std::optional<math::DVec3> new_stored_, old_stored_;
+    bool set_stored_ = false;
+    bool root_ = true;
 };
 
 class Rename final : public Command {
@@ -141,6 +166,8 @@ public:
         if (const auto i = index_of(s, entity_.id); i >= 0) s.entities.erase(s.entities.begin() + i);
     }
 
+    void origin_shifted(const math::DVec3& from, const math::DVec3& to) override { rebase(entity_, from, to); }
+
 private:
     Entity entity_;
 };
@@ -162,6 +189,10 @@ public:
         for (const auto& [index, entity] : removed_) {  // ascending order restores original positions
             s.entities.insert(s.entities.begin() + static_cast<std::ptrdiff_t>(index), entity);
         }
+    }
+
+    void origin_shifted(const math::DVec3& from, const math::DVec3& to) override {
+        for (auto& [index, entity] : removed_) rebase(entity, from, to);
     }
 
 private:
@@ -199,6 +230,10 @@ public:
     }
     void revert(Scene& s) override { s.entities = before_; }
 
+    void origin_shifted(const math::DVec3& from, const math::DVec3& to) override {
+        for (auto& e : before_) rebase(e, from, to);
+    }
+
 private:
     Guid id_;
     std::optional<Guid> new_, old_;
@@ -233,6 +268,10 @@ public:
     }
     void revert(Scene& s) override { s.entities = before_; }
 
+    void origin_shifted(const math::DVec3& from, const math::DVec3& to) override {
+        for (auto& e : before_) rebase(e, from, to);
+    }
+
 private:
     Guid id_;
     std::optional<Guid> sibling_;
@@ -266,6 +305,18 @@ void History::end_transaction() {
         if (undo_.size() > max_steps_) undo_.erase(undo_.begin());
     }
     open_.reset();
+}
+
+void History::set_origin(Scene& scene, const math::DVec3& to) {
+    const math::DVec3 from = scene.origin;
+    if (from == to) return;
+    scene.set_origin(to);
+    const auto shift = [&](Step& step) {
+        for (auto& c : step.commands) c->origin_shifted(from, to);
+    };
+    for (auto& step : undo_) shift(step);
+    for (auto& step : redo_) shift(step);
+    if (open_) shift(*open_);
 }
 
 bool History::undo(Scene& scene) {
@@ -303,6 +354,9 @@ void History::clear() {
 }
 
 std::unique_ptr<Command> set_transform(const Guid& e, const Transform& v) { return std::make_unique<SetTransform>(e, v); }
+std::unique_ptr<Command> set_transform(const Guid& e, const Transform& v, const math::DVec3& absolute) {
+    return std::make_unique<SetTransform>(e, v, absolute);
+}
 std::unique_ptr<Command> rename(const Guid& e, std::string n) { return std::make_unique<Rename>(e, std::move(n)); }
 std::unique_ptr<Command> set_component(const Guid& e, std::string t, asset::Json v) {
     return std::make_unique<SetComponent>(e, std::move(t), std::move(v));

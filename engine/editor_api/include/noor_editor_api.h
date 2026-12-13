@@ -38,7 +38,7 @@ extern "C" {
  * 8: audio (ADR-011) in play mode; noor_doc_set_audio_device; noor_rt_api v2 (sound).
  * 9: noor_viewport_set_play (play mode ticked on the viewport's render thread, in step with the
  *    screen); "mouse_capture" viewport events. */
-#define NOOR_EDITOR_API_VERSION 34u
+#define NOOR_EDITOR_API_VERSION 35u
 
 NOOR_API uint32_t noor_editor_api_version(void);
 
@@ -343,8 +343,18 @@ NOOR_API int32_t noor_doc_open_scene(noor_doc* doc, const char* relative_path);
 NOOR_API int32_t noor_doc_new_scene(noor_doc* doc, const char* relative_path, const char* name);
 NOOR_API int32_t noor_doc_save_scene(noor_doc* doc);
 /* {open, path, name, modified, can_undo, undo_label, can_redo, redo_label, revision,
- *  entities: [{id, name, parent, layer, tags, transform, components, from_prefab, instance?}], issues} */
+ *  entities: [{id, name, parent, layer, tags, transform, components, from_prefab, instance?}], issues}
+ * v35 (9A part 2d, ADR-013): positions at this API are absolute for root entities (in double: a scene 40 km out
+ * reads 40000.1, and set_transform/create with 40000.1 save exactly that); a child's is relative to its parent, as
+ * always. That holds for the scene JSON, set_transform, create, add_asset's "position", brush points (strokes, scatter),
+ * the viewport's "transform" and "stroke" events and noor_viewport_world_to_screen. Inside, the document measures
+ * float positions from an origin near the viewport's camera, which follows it (no undo step, nothing modified). */
 NOOR_API const char* noor_doc_scene(noor_doc* doc);
+/* v35: the open scene's origin (absolute, x y z): where its float positions are measured from (0s with no scene). */
+NOOR_API void noor_doc_origin(noor_doc* doc, double out[3]);
+/* v35: a camera is at `at` (absolute): the origin moves near it when it is more than 2,048 m away along X or Z.
+ * Viewports call this themselves (noor_viewport_poll_events); for hosts without one, and tests. */
+NOOR_API void noor_doc_follow_camera(noor_doc* doc, const double at[3]);
 
 /* Command JSON: {"op": "set_transform" | "rename" | "set_component" | "remove" | "reparent" |
  * "add_asset" | "create" | "begin" | "end", ...}. See ADR-025.
@@ -421,7 +431,7 @@ NOOR_API const char* noor_viewport_poll_events(noor_viewport* viewport);
  * x/y in the viewport's physical pixels (origin top-left). Returns 0 if the point is behind
  * the camera or nothing was drawn yet. Gizmo arrows are NOOR_GIZMO_SCREEN_SCALE x their
  * distance from the camera long (times the "gizmo_scale" option). */
-NOOR_API int32_t noor_viewport_world_to_screen(noor_viewport* viewport, const float world[3], float out[3]);
+NOOR_API int32_t noor_viewport_world_to_screen(noor_viewport* viewport, const double world[3], float out[3]);  /* v35: absolute, double */
 #define NOOR_GIZMO_SCREEN_SCALE 0.16f
 
 /* Play mode in step with the screen: while `doc` is set, the viewport's render thread runs one

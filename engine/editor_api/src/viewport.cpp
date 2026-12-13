@@ -44,6 +44,7 @@
 #include <algorithm>
 #include <atomic>
 #include <chrono>
+#include <array>
 #include <cmath>
 #include <cstring>
 #include <filesystem>
@@ -110,6 +111,7 @@ struct noor_viewport {
     std::mutex camera_mutex;
     std::optional<ed::CameraBasis> camera;
     float camera_width = 0, camera_height = 0;
+    noor::math::DVec3 camera_origin;  // what that frame was measured from (9A part 2d): world_to_screen takes absolute points
 
     // Game input bookkeeping (whoever calls noor_viewport_game_input: see api_internal.h).
     std::int32_t last_game_mouse_x = 0, last_game_mouse_y = 0;
@@ -134,6 +136,9 @@ struct noor_viewport {
     // Written by the render thread, drained by the UI thread.
     std::mutex event_mutex;
     noor::asset::Json events = noor::asset::Json::array();
+    // The camera's absolute place, when it has gone far enough from the snapshot's origin for the document to follow
+    // it (9A part 2d); handed to the document by noor_viewport_poll_events, on the UI thread.
+    std::optional<noor::math::DVec3> follow_request;
 };
 
 namespace {
@@ -450,6 +455,9 @@ void render_thread_main(noor_viewport* vp) {
     Vec3 scene_lo{-10, 0, -10}, scene_hi{10, 10, 10};
     bool framed_once = false;
     ed::EditorCamera camera;
+    // What the camera's position is measured from (9A part 2d): the shown snapshot's origin. When a snapshot comes with
+    // another, the camera moves by the difference in the same frame, so the view doesn't jump.
+    noor::math::DVec3 camera_at;
     bool alt_orbit = false;  // this left-drag orbits instead of picking
     auto last_frame_time = std::chrono::steady_clock::now();
 
@@ -472,6 +480,7 @@ void render_thread_main(noor_viewport* vp) {
         noor::scene::Transform local;
         bool changed = false;
         const char* label = "Move";
+        std::array<bool, 3> snapped{};  // axes a move snapped to the world's grid (their absolute value is exact)
     } drag_result;
     std::optional<Preview> preview;
     ed::Handle hovered = ed::Handle::None;
@@ -675,6 +684,10 @@ void render_thread_main(noor_viewport* vp) {
         if (snap != shown) {
             // The material preview frames its object when it first appears.
             if (!shown && snap && !snap->show_grid && !frame_request) frame_request.emplace();
+            if (snap && snap->origin != camera_at) {  // the document's origin moved: so does what the camera is measured from
+                camera.target = camera.target - (snap->origin - camera_at).to_vec3();
+                camera_at = snap->origin;
+            }
             shown = snap;
             scene_draws.clear();
             snapshot_palettes.clear();
@@ -1162,7 +1175,10 @@ void render_thread_main(noor_viewport* vp) {
             }
             auto stroke_event = [&](const char* phase) {
                 noor::asset::Json ev{{"type", "stroke"}, {"phase", phase}, {"terrain", brush_terrain->to_string()}, {"seconds", frame_seconds}};
-                if (brush_hit) ev["point"] = {brush_hit->x, brush_hit->y, brush_hit->z};
+                if (brush_hit) {  // absolute at the API (9A part 2d)
+                    const noor::math::DVec3 o = shown ? shown->origin : noor::math::DVec3{};
+                    ev["point"] = {o.x + brush_hit->x, o.y + brush_hit->y, o.z + brush_hit->z};
+                }
                 push_event(vp, std::move(ev));
             };
             if (pressed && !alt_orbit && brush_hit) {
@@ -1285,11 +1301,19 @@ void render_thread_main(noor_viewport* vp) {
                 res.label = "Scale";
             } else {
                 Vec3 d = drag->translation(ray);
-                if (snapping) {  // land on the world grid, on the axes being moved
+                if (snapping && options.move_step > 0.0f) {  // land on the world grid, on the axes being moved
+                    // The world's grid, not the frame's (9A part 2d): measured from the world's zero, in double.
+                    const noor::math::DVec3 o = shown ? shown->origin : noor::math::DVec3{};
+                    const double step = options.move_step;
+                    const auto on_grid = [&](float local, double origin) {
+                        const double at = origin + static_cast<double>(local);
+                        return static_cast<float>(std::round(at / step) * step - origin);
+                    };
                     const bool all = h == ed::Handle::MoveXZ;
-                    if (h == ed::Handle::MoveX || all) d.x = ed::snap(c.x + d.x, options.move_step) - c.x;
-                    if (h == ed::Handle::MoveY) d.y = ed::snap(c.y + d.y, options.move_step) - c.y;
-                    if (h == ed::Handle::MoveZ || all) d.z = ed::snap(c.z + d.z, options.move_step) - c.z;
+                    if (h == ed::Handle::MoveX || all) d.x = on_grid(c.x + d.x, o.x) - c.x;
+                    if (h == ed::Handle::MoveY) d.y = on_grid(c.y + d.y, o.y) - c.y;
+                    if (h == ed::Handle::MoveZ || all) d.z = on_grid(c.z + d.z, o.z) - c.z;
+                    res.snapped = {h == ed::Handle::MoveX || all, h == ed::Handle::MoveY, h == ed::Handle::MoveZ || all};
                 }
                 res.delta = noor::math::translation(d);
                 res.local.position = res.local.position + noor::math::transform_vector(noor::math::inverse(parent_world), d);
@@ -1301,8 +1325,20 @@ void render_thread_main(noor_viewport* vp) {
         if (released) {
             if (drag && preview && target) {
                 if (drag_result.changed) {
+                    noor::asset::Json t = transform_json(drag_result.local);
+                    if (!target->parent) {
+                        // A root's position is absolute at the API (9A part 2d, ADR-013), in double; axes snapped to
+                        // the grid land on it exactly (rounding the float's few ulps away).
+                        const noor::math::DVec3 o = shown ? shown->origin : noor::math::DVec3{};
+                        double at[3] = {o.x + drag_result.local.position.x, o.y + drag_result.local.position.y,
+                                        o.z + drag_result.local.position.z};
+                        const double step = options.move_step;
+                        for (int a = 0; a < 3; ++a)
+                            if (drag_result.snapped[a] && step > 0) at[a] = std::round(at[a] / step) * step;
+                        t["position"] = {at[0], at[1], at[2]};
+                    }
                     push_event(vp, {{"type", "transform"}, {"entity", target->id.to_string()}, {"label", drag_result.label},
-                                    {"transform", transform_json(drag_result.local)}});
+                                    {"transform", std::move(t)}});
                     preview->shown_at_release = shown.get();
                     preview->released = std::chrono::steady_clock::now();
                 } else {
@@ -1363,6 +1399,16 @@ void render_thread_main(noor_viewport* vp) {
             vp->camera = basis;
             vp->camera_width = static_cast<float>(size.width);
             vp->camera_height = static_cast<float>(size.height);
+            vp->camera_origin = shown ? shown->origin : noor::math::DVec3{};
+        }
+        // Far from the origin (9A part 2d): ask the document to follow, unless something is being dragged or painted
+        // (their points are measured from the origin they started with). While playing, the game keeps its own.
+        if (shown && !shown->camera && !drag && !stroking && !tiling) {
+            const Vec3 eye = camera.eye();
+            if (noor::scene::origin_step_towards(noor::math::DVec3(eye)) != noor::math::DVec3{}) {
+                std::scoped_lock lock(vp->event_mutex);
+                vp->follow_request = camera_at + noor::math::DVec3(eye);
+            }
         }
 
         // ---- Draw ----
@@ -1459,7 +1505,9 @@ void render_thread_main(noor_viewport* vp) {
                 }
             }
             if (nav_mesh.valid()) {
-                noor::render::DrawItem nav_item{nav_mesh, Mat4::identity()};
+                // Cooked measured from the scene's starting origin (9A part 2d): placed from the shown one.
+                const Vec3 nav_at = shown && shown->navmesh ? (shown->navmesh->origin - shown->origin).to_vec3() : Vec3{0, 0, 0};
+                noor::render::DrawItem nav_item{nav_mesh, noor::math::translation(nav_at)};
                 nav_item.material = nav_material;
                 nav_item.cast_shadow = false;
                 frame_draws.push_back(nav_item);
@@ -2078,11 +2126,13 @@ NOOR_API void noor_viewport_set_options(noor_viewport* viewport, const char* opt
     ++viewport->options_version;
 }
 
-NOOR_API int32_t noor_viewport_world_to_screen(noor_viewport* viewport, const float world[3], float out[3]) {
+NOOR_API int32_t noor_viewport_world_to_screen(noor_viewport* viewport, const double world[3], float out[3]) {
     if (!viewport || !world || !out) return 0;
     std::scoped_lock lock(viewport->camera_mutex);
     if (!viewport->camera) return 0;
-    const auto sp = ed::world_to_screen(*viewport->camera, viewport->camera_width, viewport->camera_height, {world[0], world[1], world[2]});
+    const auto& o = viewport->camera_origin;  // absolute in, measured from the frame's origin (9A part 2d)
+    const noor::math::Vec3 at{static_cast<float>(world[0] - o.x), static_cast<float>(world[1] - o.y), static_cast<float>(world[2] - o.z)};
+    const auto sp = ed::world_to_screen(*viewport->camera, viewport->camera_width, viewport->camera_height, at);
     if (!sp) return 0;
     out[0] = sp->x;
     out[1] = sp->y;
@@ -2187,9 +2237,19 @@ NOOR_API const char* noor_viewport_render_stats(noor_viewport* viewport) {
 
 NOOR_API const char* noor_viewport_poll_events(noor_viewport* viewport) {
     noor::asset::Json events = noor::asset::Json::array();
+    std::optional<noor::math::DVec3> follow;
     if (viewport) {
         std::scoped_lock lock(viewport->event_mutex);
         std::swap(events, viewport->events);
+        std::swap(follow, viewport->follow_request);
+    }
+    if (follow) {  // the document may move its origin near the camera (9A part 2d): here, on the UI thread it lives on
+        std::shared_ptr<ed::SnapshotChannel> channel;
+        {
+            std::scoped_lock lock(viewport->doc_mutex);
+            channel = viewport->channel;
+        }
+        if (channel) channel->camera_at(*follow);
     }
     t_events = events.dump();
     return t_events.c_str();

@@ -114,8 +114,10 @@ Result<Json> Document::tilemap(const Json& command) {
                 scene::Transform t = now->transform;
                 const math::Vec3 local = math::rotate(t.rotation, math::Vec3{off.x * t.scale.x, off.y * t.scale.y, 0.0f});
                 t.position = t.position + local;
+                // set_transform takes a root's position absolute (ADR-013); a child's as it is.
+                const math::DVec3 at = now->parent ? math::DVec3(t.position) : scene_->origin + math::DVec3(t.position);
                 if (auto s = execute({{"op", "set_transform"}, {"entity", id->to_string()},
-                                      {"transform", {{"position", {t.position.x, t.position.y, t.position.z}}}}});
+                                      {"transform", {{"position", {at.x, at.y, at.z}}}}});
                     !s)
                     return std::unexpected(s.error());
                 out["shifted"] = {r.shift.x, r.shift.y};

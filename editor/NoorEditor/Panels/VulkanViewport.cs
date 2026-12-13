@@ -141,7 +141,7 @@ public sealed class VulkanViewport : NativeControlHost
     {
         if (_viewport == IntPtr.Zero) return null;
         var output = new float[3];
-        return Native.noor_viewport_world_to_screen(_viewport, [(float)p.X, (float)p.Y, (float)p.Z], output) == 1
+        return Native.noor_viewport_world_to_screen(_viewport, [p.X, p.Y, p.Z], output) == 1
             ? (output[0], output[1], output[2]) : null;
     }
 
