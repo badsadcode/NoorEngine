@@ -1513,7 +1513,8 @@ void render_thread_main(noor_viewport* vp) {
             water_draws.clear();
             if (shown) {
                 water_draws.assign(shown->water.begin(), shown->water.end());
-                noor::game::set_water_time(water_draws, shown->game_time ? *shown->game_time : static_cast<double>(frame.lighting.time));
+                noor::game::set_water_time(water_draws, shown->game_time ? *shown->game_time : static_cast<double>(frame.lighting.time),
+                                           frame.lighting.world_origin);
             }
             frame.water = water_draws;
             frame.water_debug = shown->water_debug;

@@ -3,6 +3,7 @@
 
 #include "noor/foundation/log.h"
 
+#include <chrono>
 #include <algorithm>
 #include <cmath>
 #include <format>
@@ -54,11 +55,14 @@ void World::follow_focus() {
 }
 
 void World::shift_origin(const math::DVec3& by) {
+    const auto started = std::chrono::steady_clock::now();
     const math::Vec3 f = by.to_vec3();  // whole kilometres: exact in float
     scene_.set_origin(scene_.origin + by);
     tweens_.shift(*this, f);
     for (auto& s : systems_) s->origin_shifted(*this, f);
     ++origin_shifts_;
+    origin_shift_worst_ms_ = std::max(origin_shift_worst_ms_,
+                                      std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - started).count());
     NOOR_LOG_INFO("World", "origin moved by ({:.0f}, {:.0f}, {:.0f}) to ({:.0f}, {:.0f}, {:.0f})", by.x, by.y, by.z, scene_.origin.x,
                   scene_.origin.y, scene_.origin.z);
     emit(std::nullopt, "origin_shifted",

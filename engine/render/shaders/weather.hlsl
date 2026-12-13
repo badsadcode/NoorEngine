@@ -75,7 +75,10 @@ VertexOutput VSMain(uint vertex : SV_VertexID, uint instance : SV_InstanceID)
         travelled += float3(sin(t * rate + phase), 0.0, cos(t * rate * 0.8 + phase * 1.7)) * sway;
     }
     const float3 eye = frame.camera_position.xyz;
-    const float3 local = frac((base + travelled - eye) / kind.box);  // 0..1 in the box around the camera
+    // The drops' lattice is tied to the world (9A part 2c-2): the eye measured from it, by the origin mod 240 m (a
+    // whole number of every box), so the drops stay put in the air when the origin moves.
+    const float3 eye_world = eye + float3(frame.world_offset.z, 0.0, frame.world_offset.w);
+    const float3 local = frac((base + travelled - eye_world) / kind.box);  // 0..1 in the box around the camera
     const float3 centre = eye + (local - 0.5) * kind.box;
     // Faded near the box's sides (no popping where drops wrap round) and right in front of the lens.
     const float3 edge = abs(local - 0.5) * 2.0;

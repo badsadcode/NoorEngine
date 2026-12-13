@@ -61,12 +61,17 @@ float depth_at(const render::WaterDepthMap* map, math::Vec2 p, math::Vec2* gradi
     return a + (b - a) * fz;
 }
 
-std::array<float, kWaveCount> Waves::phases(double time) const noexcept {
+std::array<float, kWaveCount> Waves::phases(double time, double origin_x, double origin_z) const noexcept {
     std::array<float, kWaveCount> out{};
+    const auto waves = waves_of(*this);  // the direction and wavenumber the shader uses, so the two agree
     for (int i = 0; i < kWaveCount; ++i) {
         const double k = kTwoPi / (static_cast<double>(length) * kWaveLength[i]);
         const double omega = std::sqrt(static_cast<double>(kGravity) * k);
-        out[i] = static_cast<float>(std::fmod(omega * time, kTwoPi));
+        const double kf = static_cast<double>(waves[i].k);
+        const double along = kf * (static_cast<double>(waves[i].dir.x) * origin_x + static_cast<double>(waves[i].dir.y) * origin_z);
+        double phase = std::fmod(omega * time - along, kTwoPi);
+        if (phase < 0) phase += kTwoPi;
+        out[i] = static_cast<float>(phase);
     }
     return out;
 }
@@ -190,7 +195,7 @@ asset::WaterLook water_look(const asset::Json& wc, const AssetPath& asset_path) 
     return look;
 }
 
-std::optional<WaterSurface> water_surface(const std::vector<WaterBody>& bodies, math::Vec2 xz, double time) {
+std::optional<WaterSurface> water_surface(const std::vector<WaterBody>& bodies, math::Vec2 xz, double time, const math::DVec3& origin) {
     std::optional<WaterSurface> best;
     for (const WaterBody& b : bodies) {
         WaterSurface s;
@@ -202,7 +207,7 @@ std::optional<WaterSurface> water_surface(const std::vector<WaterBody>& bodies, 
             s.flow = {r->tangent.x * b.river->speed, 0.0f, r->tangent.y * b.river->speed};
         } else {
             if (!b.covers(xz)) continue;
-            s.height = b.center.y + b.waves.height_at(xz, b.waves.phases(time), &s.normal, b.depth.get());
+            s.height = b.center.y + b.waves.height_at(xz, b.waves.phases(time, origin.x, origin.z), &s.normal, b.depth.get());
         }
         s.entity = b.entity;
         if (!best || s.height > best->height) best = s;
@@ -210,19 +215,21 @@ std::optional<WaterSurface> water_surface(const std::vector<WaterBody>& bodies, 
     return best;
 }
 
-void set_water_time(std::span<render::WaterDraw> draws, double time) {
+void set_water_time(std::span<render::WaterDraw> draws, double time, const math::DVec3& origin) {
     for (auto& d : draws) {
         d.time = time;
         Waves w;
         w.height = d.wave_height;
         w.length = d.wave_length;
-        d.wave_phase = w.phases(time);
+        w.direction = d.wave_direction;
+        w.choppiness = d.choppiness;
+        d.wave_phase = w.phases(time, origin.x, origin.z);
     }
 }
 
 void WaterSystem::attached(runtime::World& world) {
     world.set_water_query([this](const runtime::World& w, float x, float z) -> std::optional<runtime::World::WaterSample> {
-        const auto s = water_surface(bodies_, {x, z}, w.time());
+        const auto s = water_surface(bodies_, {x, z}, w.time(), w.origin());
         if (!s) return std::nullopt;
         return runtime::World::WaterSample{s->height, s->normal, s->entity, s->flow};
     });

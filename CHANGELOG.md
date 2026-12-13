@@ -4,6 +4,22 @@ Technical, honest, newest first. "Works" means tested; anything else says what i
 
 ## [Unreleased] — Milestone 8 done (8A sky and environments, 8B particles and sprites, 8C skeletal animation, 8D water)
 
+### 2026-12-13 — 9A part 2c-2: what you see stays put (rendering)
+**Changed**
+- Patterns drawn from world positions are tied to the world, not the origin: water waves (the origin folded into their
+  phases in double, also for floating and swimming), ripples, foam, rain rings, caustics and light shafts, cloud
+  textures and their shadows, the environment's copy of the clouds (seen from the camera's place, in steps), rain and
+  snow drops, the shadow map's texel grid, a pixel-snapped orthographic camera.
+- `world_from_clip` (frame uniforms) is measured from the eye: view rays no longer lose a pixel 1.3 km from the origin.
+
+**Added**
+- `Lighting::world_origin`; `World::origin_shift_worst_ms`; `noor_player --origin X,Z` (tests); the player's report
+  has `origin` (where, how many shifts, a shift's own worst, what shifting frames cost).
+- `tests/data/far_world`: the Sea and Flight scenes (`tools/samples/make_far_world.py`).
+
+**Tests:** `player.origin_patterns` (one view from three origins: 0.01% of pixels differ), `player.origin_flight` (64 km,
+32 shifts, a shift's own work 0.015 ms; run alone), unit tests for waves and shadow texels from different origins.
+
 ### 2026-12-13 — 9A part 2c-1: the origin follows the player (simulation)
 **Added**
 - The moving origin: at the start of a frame, when the player (or else the first camera) is more than 2,048 m from the

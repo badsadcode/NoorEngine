@@ -30,7 +30,7 @@ struct FrameUniforms
     float4 camera_forward;
     uint4 light_count;       // x: local lights in use
     GpuLight lights[16];
-    float4x4 world_from_clip;
+    float4x4 world_from_clip;  // clip -> world measured from the eye (9A part 2c-2): view rays; positions from depth + eye
     float4 environment;      // x: intensity * exposure, y: cos(rotation), z: sin(rotation), w: last mip
     uint4 background;
     float4 fog;              // x density, y falloff, z height, w anisotropy (fog.hlsli)
@@ -40,6 +40,7 @@ struct FrameUniforms
     float4 cloud_b[2];       // per layer: drift x, z km; [0].z planet radius km, [0].w camera height km
     uint4 cloud_flags;       // seed 0, seed 1, enabled 0, enabled 1
     float4 cloud_c;          // part 7b: thickness km 0, 1; volume 0, 1 (1 = a volume)
+    float4 world_offset;     // 9A part 2c-2: the world's origin (x, z): xy mod 16,384 m (patterns), zw mod 240 m (weather)
 };
 [[vk::binding(0, 0)]] ConstantBuffer<FrameUniforms> frame;
 [[vk::combinedImageSampler]] [[vk::binding(1, 0)]] Texture2DArray<float> shadow_map;

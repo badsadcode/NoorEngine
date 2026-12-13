@@ -213,6 +213,7 @@ void Renderer::Impl::update_frame_uniforms(const FrameDesc& frame) {
         ShadowCascadeParams params;
         params.shadow_distance = std::max(1.0f, frame.lighting.shadow_distance);
         params.resolution = shadow_size;
+        params.world_origin = frame.lighting.world_origin;
         cascades = compute_cascades(frame.camera, aspect_ratio, frame.lighting.sun_direction, params);
     }
     const Lighting& l = frame.lighting;
@@ -271,7 +272,14 @@ void Renderer::Impl::update_frame_uniforms(const FrameDesc& frame) {
                        {d.x, d.y, d.z, light.type == LocalLight::Type::Spot ? 1.0f : 0.0f},
                        {std::cos(outer), std::cos(inner), 0, 0}};
     }
-    u.world_from_clip = math::inverse(clip_from_world);
+    // Clip space back to the world, measured from the eye (9A part 2c-2): the view without its translation, so view rays
+    // and positions rebuilt from depth carry no kilometres from the origin (a point on the near plane, 1.3 km out,
+    // would only be good to a tenth of a millimetre: a pixel of sky).
+    {
+        math::Mat4 view_turn = frame.camera.view;
+        view_turn.m[3] = {0, 0, 0, 1};
+        u.world_from_clip = math::inverse(frame.camera.projection(aspect_ratio) * view_turn);
+    }
     u.environment = {frame.lighting.environment_intensity * exposure, std::cos(frame.lighting.environment_rotation),
                      std::sin(frame.lighting.environment_rotation), static_cast<float>(environment.mip_count - 1)};
     u.background[0] = live_sky.active ? live_sky.copies[frame_index].sky_slot
@@ -289,9 +297,12 @@ void Renderer::Impl::update_frame_uniforms(const FrameDesc& frame) {
             const CloudLayer& layer = frame.lighting.clouds[i];
             if (!layer.enabled || layer.coverage <= 0.0f) continue;
             const math::Vec2 drift = cloud_offset(layer, frame.lighting.time);
+            // Clouds tied to the world (9A part 2c-2): the frame's positions are measured from the origin, so the drift
+            // loses the origin (in km, in double), and the texture stays where it was in the sky when the origin moves.
+            const double ox_km = frame.lighting.world_origin.x * 0.001, oz_km = frame.lighting.world_origin.z * 0.001;
             clouds.a[i] = {std::clamp(layer.coverage, 0.0f, 1.0f), std::max(0.0f, layer.density), std::max(0.05f, layer.altitude_km),
                            std::max(0.05f, layer.scale_km)};
-            clouds.b[i] = {drift.x, drift.y, 0.0f, 0.0f};
+            clouds.b[i] = {static_cast<float>(drift.x - ox_km), static_cast<float>(drift.y - oz_km), 0.0f, 0.0f};
             clouds.flags[i] = layer.seed;
             clouds.flags[2 + i] = 1u;
             // Volumes (part 7b) are drawn by the sky pass only; the live sky's lighting sees their coverage as a layer.
@@ -310,6 +321,14 @@ void Renderer::Impl::update_frame_uniforms(const FrameDesc& frame) {
     const float sky_scale = live_sky.active ? live_sky_scale(math::normalize(live_sky.desc.to_sun).y, clouds.moon.w) : 1.0f;
     clouds.scale = {sky_scale, 0.0f, 0.0f, 0.0f};
     u.environment.x /= sky_scale;
+    {
+        // Patterns tied to the world (9A part 2c-2). Hash-drawn ones (ripples, foam, caustics, shafts) take the origin
+        // mod 16,384 m: still 2 mm fine when added to a position, and their pattern changes only where the origin
+        // crosses a multiple of 16 km. Weather drops take it mod 240 m, a whole number of every drop box: exact.
+        const auto wrap = [](double v, double period) { return static_cast<float>(v - std::floor(v / period) * period); };
+        const auto& o = frame.lighting.world_origin;
+        u.world_offset = {wrap(o.x, 16384.0), wrap(o.z, 16384.0), wrap(o.x, 240.0), wrap(o.z, 240.0)};
+    }
     std::memcpy(u.cloud_a, clouds.a, sizeof(clouds.a));
     std::memcpy(u.cloud_b, clouds.b, sizeof(clouds.b));
     std::memcpy(u.cloud_flags, clouds.flags, sizeof(clouds.flags));
@@ -335,6 +354,19 @@ void Renderer::Impl::update_frame_uniforms(const FrameDesc& frame) {
         u.bodies[i * 4 + 3] = {b.ring_color.x, b.ring_color.y, b.ring_color.z, std::max(0.0f, b.ring_outer)};
     }
     frame_clouds = clouds;
+    // The live sky's copy (reflections, the light from all around) sees the clouds from its own (0, 0, 0) (9A part
+    // 2c-2): put that at the camera's place in the world, snapped to 1% of the layer's size in the world's own grid, so
+    // it is the same sky whatever the origin, and is rebuilt as the camera travels, in steps (as the wind's drift is).
+    for (std::size_t i = 0; i < kCloudLayers; ++i) {
+        if (frame_clouds.flags[2 + i] == 0u) continue;
+        const double step_km = 0.01 * static_cast<double>(frame_clouds.a[i].w);
+        const auto snapped = [&](double local_m, double origin_m) { return std::round((local_m + origin_m) * 0.001 / step_km) * step_km; };
+        const double ex = snapped(eye.x, frame.lighting.world_origin.x), ez = snapped(eye.z, frame.lighting.world_origin.z);
+        const double ox = frame.lighting.world_origin.x * 0.001, oz = frame.lighting.world_origin.z * 0.001;
+        // b holds drift - origin; the copy wants drift - (the snapped eye's absolute place).
+        frame_clouds.b[i].x = static_cast<float>(static_cast<double>(clouds.b[i].x) + ox - ex);
+        frame_clouds.b[i].y = static_cast<float>(static_cast<double>(clouds.b[i].y) + oz - ez);
+    }
     frame_world_from_clip = u.world_from_clip;
     frame_eye = eye;
     GpuBuffer& ubo = frame_ubos[frame_index];

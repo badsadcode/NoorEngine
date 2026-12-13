@@ -28,6 +28,9 @@ struct ShadowCascadeParams {
     std::uint32_t resolution = 2048;
     float split_lambda = 0.75f;     // 0: equal slices, 1: logarithmic (finer near the camera)
     float caster_reach = 150.0f;    // also catch casters this far behind a slice, towards the sun
+    // Where the frame's (0, 0, 0) is in the world (9A part 2c-2): texels are snapped to a grid tied to the world, so
+    // shadow edges don't shimmer when the origin moves.
+    math::DVec3 world_origin{};
 };
 
 // The cascades for a camera (view matrix, fov, near plane; `aspect` = width / height) and a sun

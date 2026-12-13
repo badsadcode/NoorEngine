@@ -309,6 +309,10 @@ struct SkyObjects {
 inline constexpr std::uint32_t kMaxLocalLights = 16;
 
 struct Lighting {
+    // Where the frame's (0, 0, 0) is in the world (9A part 2c-2, ADR-013): patterns tied to the world (cloud
+    // textures, rain and snow, water's ripples and foam, shadow-map snapping) are drawn from it, so they don't jump
+    // when the origin moves.
+    math::DVec3 world_origin{};
     math::Vec3 sun_direction = math::normalize(math::Vec3{-0.4f, -0.8f, -0.45f});  // the way sunlight travels
     math::Vec3 sun_color{1.0f, 0.96f, 0.9f};  // linear
     float sun_illuminance = 100000.0f;        // lux

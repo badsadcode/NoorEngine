@@ -113,7 +113,7 @@ void water_light(float3 p, out float3 sun, out float3 sky, out float depth, out 
         const float strength = s.extent.w * saturate(d / 0.25) * exp(-d / 7.0);
         if (strength > 0.001)
         {
-            const float2 at = p.xz + ls.xz * (d / max(ls.y, 0.05));
+            const float2 at = p.xz + frame.world_offset.xy + ls.xz * (d / max(ls.y, 0.05));  // tied to the world (9A 2c-2)
             sun *= lerp(1.0, caustics_at(at, water_clock()), saturate(strength));
         }
         depth = d;

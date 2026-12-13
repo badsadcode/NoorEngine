@@ -170,7 +170,7 @@ float2 box_local(float2 xz)
 float3 scene_world(float2 uv, float depth)
 {
     const float4 p = mul(frame.world_from_clip, float4(uv * 2.0 - 1.0, depth, 1.0));
-    return p.xyz / p.w;
+    return p.xyz / p.w + frame.camera_position.xyz;  // world_from_clip is measured from the eye (9A part 2c-2)
 }
 
 // How much of the colour wet ground at `p` keeps (1: dry): wet up to where the waves reach, drying over `wet_height`.
@@ -491,10 +491,12 @@ float4 PSMain(VertexOutput input) : SV_Target0
     const float wind = s.map.w;
     const bool river = input.flow.w > 0.5;
     const float2 river_t = river ? normalize(input.tangent) : float2(1.0, 0.0);
-    const float2 ripple_at = river ? float2(input.flow.x - s.body.w * t, input.flow.y) : world.xz;
+    // Patterns tied to the world are drawn from it (9A part 2c-2): positions plus the origin (mod 4,096 m).
+    const float2 world_at = world.xz + frame.world_offset.xy;
+    const float2 ripple_at = river ? float2(input.flow.x - s.body.w * t, input.flow.y) : world_at;
     float2 slope = ripple_slope(ripple_at, river ? 0.35 * t : t, footprint, lost) * (1.0 + wind * 0.12);
     if (river) slope = slope.x * river_t + slope.y * float2(-river_t.y, river_t.x);
-    slope += rain_slope(world.xz, t, s.shore.w, footprint);
+    slope += rain_slope(world_at, t, s.shore.w, footprint);
     // The waves' normal at this pixel's point, tilted by the ripples.
     float3 wave_n;
     float squeeze;
@@ -717,7 +719,8 @@ bool fog_path(float4 position, WaterSettings s, out float3 start, out float3 dir
     start = scene_world(uv, 1.0);  // reverse-Z: the near plane
     // The water on the lens isn't a ruler-straight edge: a few millimetres of wobble running along it.
     const float t = pc.params.y;
-    const float wobble = 0.0012 * sin(dot(start.xz, float2(61.0, 37.0)) + t * 2.7) + 0.0008 * sin(dot(start.xz, float2(-43.0, 89.0)) - t * 3.9);
+    const float2 start_at = start.xz + frame.world_offset.xy;
+    const float wobble = 0.0012 * sin(dot(start_at, float2(61.0, 37.0)) + t * 2.7) + 0.0008 * sin(dot(start_at, float2(-43.0, 89.0)) - t * 3.9);
     const float above = start.y - surface_height(start.xz, s) + wobble;
     edge = saturate(abs(above) / (1.5 * fwidth(above) + 1e-6));
     dir = normalize(start - frame.camera_position.xyz);
@@ -774,7 +777,7 @@ float4 PSFogAdd(VertexOutput input) : SV_Target0
         const float3 x = start + dir * ((float(i) + jitter) * ds);
         const float d = pc.center_yaw.y - x.y;
         // Shafts: where the sun's ray to this point came through the surface, the waves gathered or spread it.
-        const float2 at = x.xz + ls.xz * (max(d, 0.0) / max(ls.y, 0.05));
+        const float2 at = x.xz + frame.world_offset.xy + ls.xz * (max(d, 0.0) / max(ls.y, 0.05));
         const float n = value_noise(at * 0.22 + float2(t * 0.05, t * 0.035)) * 0.6 + value_noise(at * 0.61 - float2(t * 0.09, -t * 0.03)) * 0.4;
         const float lit = smoothstep(0.42, 0.78, n);
         const float shaft = lerp(1.0, 0.08 + 3.2 * lit * lit, shafts * exp(-max(d, 0.0) / 40.0));

@@ -48,6 +48,7 @@ struct FrameUniforms
     float4 cloud_b[2];
     uint4 cloud_flags;
     float4 cloud_c;
+    float4 world_offset;  // 9A part 2c-2 (frame.hlsli)
 };
 [[vk::binding(0, 0)]] ConstantBuffer<FrameUniforms> frame;
 [[vk::binding(1, 0)]] StructuredBuffer<float4> cloud_light;  // [2i] sun, [2i + 1] sky at layer i (relative)
@@ -184,7 +185,7 @@ float3 view_ray(float2 pixel, float2 size)
 {
     const float2 ndc = (pixel + 0.5) / size * 2.0 - 1.0;  // the sky pass's full-screen ndc, at this pixel's centre
     const float4 p = mul(frame.world_from_clip, float4(ndc, 1.0, 1.0));
-    return frame.camera_forward.w > 0.5 ? frame.camera_forward.xyz : normalize(p.xyz / p.w - frame.camera_position.xyz);
+    return frame.camera_forward.w > 0.5 ? frame.camera_forward.xyz : normalize(p.xyz / p.w);  // measured from the eye
 }
 
 [numthreads(8, 8, 1)]

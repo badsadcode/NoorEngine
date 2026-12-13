@@ -27,6 +27,7 @@ struct FrameUniforms
     float4 cloud_b[2];       // per layer: drift x, z km; [0].z planet radius km, [0].w camera height km
     uint4 cloud_flags;       // seed 0, seed 1, enabled 0, enabled 1
     float4 cloud_c;          // part 7b: thickness km 0, 1; volume 0, 1 (1 = a volume)
+    float4 world_offset;     // 9A part 2c-2 (frame.hlsli)
     float4 sky_sun_direction;  // towards the real sun
     float4 sky_sun_seen;       // its disc's colour x illuminance through the air (exposed)
     float4 sky_sun_outer;      // its colour x illuminance outside the air (exposed): lights the bodies
@@ -183,7 +184,7 @@ float4 PSMain(VertexOutput input) : SV_Target
     // The view ray through this pixel: unproject a point on the near plane.
     const float4 p = mul(frame.world_from_clip, float4(input.ndc, 1.0, 1.0));
     // An orthographic camera (9A part 1) looks one way everywhere: its forward.
-    float3 d = frame.camera_forward.w > 0.5 ? frame.camera_forward.xyz : normalize(p.xyz / p.w - frame.camera_position.xyz);
+    float3 d = frame.camera_forward.w > 0.5 ? frame.camera_forward.xyz : normalize(p.xyz / p.w);  // measured from the eye
     const float3 world_d = d;
     const float pixel_angle = length(fwidth(world_d));  // how much sky one pixel covers (clouds' detail)
     // The environment's turn about +Y.

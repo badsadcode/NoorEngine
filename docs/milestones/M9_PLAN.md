@@ -372,6 +372,23 @@ shifted mid-slide ends 0.2 mm from its unshifted twin; world-space particles mov
 interrupted by a shift ends where it was going; paths asked before and after a shift are the same places, and an agent
 sent before it arrives after it.
 
+**2c-2 result (2026-12-13): done.** The frame knows the world's origin (`Lighting::world_origin`). Tied to the world:
+water waves (the origin folded into their phases, in double, on the CPU and so in gameplay too), ripples, foam, rain
+rings, caustics and light shafts (the origin mod 16,384 m added in the shader), cloud textures and their shadows (the
+drift less the origin), the environment's copy of the clouds (seen from the camera's place in the world, snapped to 1%
+of the layer), rain and snow (mod 240 m, exact), the shadow map's texel grid and a pixel-snapped camera (the origin's
+leftover from whole texels or pixels, in double). Found on the way: the sky's view rays were rebuilt through a matrix
+holding the camera's distance from the origin, a pixel of error 1.3 km out; it is measured from the eye now (sky,
+volume clouds, aerial perspective, water's depth reconstruction). Proved: `player.origin_patterns` draws a sea 30 km
+out, in rain under clouds, with a shadow, from three origins: 0.01% of pixels differ (with only the waves and cloud textures fixed: 46%); unit
+tests for waves (heights at the same place from three origins within 1 mm) and shadows (0.016 texels).
+`player.origin_flight` flies 64 km from 30 km out: 32 shifts, the camera ends 1.2 km from the origin, a shift's own
+work 0.015 ms at worst (`World::origin_shift_worst_ms`), a shifting frame's game update 0.22 ms against 0.13 ms, no
+errors. Run with the whole suite, one shifting frame once took 16 ms: the log's once-a-second flush (a shift writes a
+line, and at 40 m a frame shifts come every 0.85 s) with the disk busy. The check runs alone now, and holds the shift's
+own work to 2 ms; a log that never blocks the game is noted in IDEAS.md. The editor's
+Play draws through the same frame, so it follows too; its own camera and previews far out are 2d.
+
 ## Highest risks (settle early)
 
 1. **The shift has to reach everything that holds a position.** With one moving origin (ADR-013, revised), a system

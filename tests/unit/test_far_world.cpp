@@ -3,6 +3,8 @@
 #include "noor/foundation/file_io.h"
 #include "noor/fx/particle_system.h"
 #include "noor/game/navigation.h"
+#include "noor/game/water.h"
+#include "noor/render/shadows.h"
 #include "noor/physics/physics.h"
 #include "noor/runtime/persist.h"
 #include "noor/runtime/script_api.h"
@@ -429,4 +431,53 @@ TEST_CASE("far world: navigation through a shift: the same paths, an agent still
     CHECK(std::abs(at.z) < 0.5);
     std::error_code ec;
     std::filesystem::remove_all(dir, ec);
+}
+
+TEST_CASE("far world: waves stay where they are in the world whatever the origin") {
+    game::Waves w;
+    w.height = 2.0f;
+    w.length = 30.0f;
+    w.direction = 0.7f;
+    w.choppiness = 0.5f;
+    const math::DVec3 at{30012.3, 0, 29987.6};  // a point on a sea 30 km out
+    for (const double time : {0.0, 12.5, 3600.25}) {
+        double previous = 0;
+        bool first = true;
+        for (const math::DVec3 origin : {math::DVec3{29696, 0, 30720}, math::DVec3{30720, 0, 29696}, math::DVec3{31744, 0, 28672}}) {
+            const math::Vec2 local{static_cast<float>(at.x - origin.x), static_cast<float>(at.z - origin.z)};
+            const double h = w.height_at(local, w.phases(time, origin.x, origin.z));
+            if (!first) CHECK(std::abs(h - previous) < 1e-3);
+            previous = h;
+            first = false;
+        }
+    }
+}
+
+TEST_CASE("far world: shadow-map texels are a grid of the world, not of the origin") {
+    // The same camera and sun, measured from two origins 2 km apart: a point must land on the same spot of every
+    // cascade's shadow map (to a small part of a texel), or shadow edges would shimmer when the origin moves.
+    const math::DVec3 a_origin{28672, 0, 28672}, b_origin{30720, 0, 27648};
+    const math::DVec3 eye{30000.4, 4.0, 29010.7}, look{30003.0, 0.5, 29000.0};
+    const math::Vec3 sun = math::normalize(math::Vec3{-0.4f, -0.8f, -0.45f});
+    const auto local = [](const math::DVec3& p, const math::DVec3& o) {
+        return math::Vec3{static_cast<float>(p.x - o.x), static_cast<float>(p.y - o.y), static_cast<float>(p.z - o.z)};
+    };
+    const auto cascades = [&](const math::DVec3& origin) {
+        render::Camera cam;
+        cam.view = math::look_at(local(eye, origin), local(look, origin), {0, 1, 0});
+        render::ShadowCascadeParams params;
+        params.world_origin = origin;
+        return render::compute_cascades(cam, 16.0f / 9.0f, sun, params);
+    };
+    const auto a = cascades(a_origin), b = cascades(b_origin);
+    const math::DVec3 point{30001.25, 0.3, 29004.5};
+    double worst = 0;
+    for (std::size_t i = 0; i < a.size(); ++i) {
+        const auto pa = a[i].clip_from_world.transform_point(local(point, a_origin));
+        const auto pb = b[i].clip_from_world.transform_point(local(point, b_origin));
+        const double texels = 0.5 * 2048.0;  // clip units to texels
+        worst = std::max({worst, std::abs(pa.x - pb.x) * texels, std::abs(pa.y - pb.y) * texels});
+    }
+    MESSAGE("a point on the shadow map, from two origins: " << worst << " texels apart at worst");
+    CHECK(worst < 0.1);
 }

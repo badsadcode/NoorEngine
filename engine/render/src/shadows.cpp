@@ -22,6 +22,11 @@ std::array<ShadowCascade, kShadowCascades> compute_cascades(const Camera& camera
     const Vec3 dir = math::length(sun_direction) > 1e-6f ? math::normalize(sun_direction) : Vec3{0, -1, 0};
     const Vec3 helper = std::abs(dir.y) > 0.99f ? Vec3{0, 0, 1} : Vec3{0, 1, 0};
     const math::Mat4 light_view = math::look_at({0, 0, 0}, dir, helper);
+    // The origin in the sun's view, in double (the light view only rotates): the snapping grid's phase.
+    const auto& o = params.world_origin;
+    const auto& lm = light_view.m;
+    const double origin_lx = lm[0].x * o.x + lm[1].x * o.y + lm[2].x * o.z;
+    const double origin_ly = lm[0].y * o.x + lm[1].y * o.y + lm[2].y * o.z;
 
     float previous = near_plane;
     for (std::uint32_t i = 0; i < kShadowCascades; ++i) {
@@ -48,8 +53,12 @@ std::array<ShadowCascade, kShadowCascades> compute_cascades(const Camera& camera
         // Snap the centre to whole shadow-map texels, in the sun's view.
         const float texel = 2.0f * radius / static_cast<float>(std::max(1u, params.resolution));
         Vec3 ls = light_view.transform_point(center);
-        ls.x = std::floor(ls.x / texel) * texel;
-        ls.y = std::floor(ls.y / texel) * texel;
+        // Whole texels of the world, not of the frame (9A part 2c-2): the origin's own offset from that grid is put
+        // back after snapping.
+        const float phase_x = static_cast<float>(origin_lx - std::floor(origin_lx / texel) * texel);
+        const float phase_y = static_cast<float>(origin_ly - std::floor(origin_ly / texel) * texel);
+        ls.x = std::floor((ls.x + phase_x) / texel) * texel - phase_x;
+        ls.y = std::floor((ls.y + phase_y) / texel) * texel - phase_y;
         // Depth along the sun (view space looks down -z): from caster_reach behind the slice to its far side.
         const float depth_center = -ls.z;
         const float dmin = depth_center - radius - params.caster_reach;

@@ -88,6 +88,7 @@ struct Options {
     std::string display;                                // --display <file.json>: in place of Settings/display.json (tests)
     std::string pad_script;                             // --pad-script <file.json>: a simulated gamepad (tests)
     std::string user_dir;                               // --user-dir <folder>: the player's own settings (tests)
+    std::optional<noor::math::DVec3> origin;            // --origin X,Z: the world's origin to start from (tests, 9A 2c-2)
 };
 
 bool parse(int argc, char** argv, Options& o) {
@@ -111,6 +112,12 @@ bool parse(int argc, char** argv, Options& o) {
         else if (a == "--display" && more) o.display = argv[++i];
         else if (a == "--pad-script" && more) o.pad_script = argv[++i];
         else if (a == "--user-dir" && more) o.user_dir = argv[++i];
+        else if (a == "--origin" && more) {
+            const std::string xz = argv[++i];
+            const auto comma = xz.find(',');
+            if (comma == std::string::npos) return false;
+            o.origin = noor::math::DVec3{std::stod(xz.substr(0, comma)), 0.0, std::stod(xz.substr(comma + 1))};
+        }
         else if (a == "--window" && more) {
             const std::string size = argv[++i];
             const auto x = size.find('x');
@@ -383,6 +390,10 @@ int run(const Options& o) {
                 NOOR_LOG_FATAL("Player", "{}", world.error().describe());
                 exit_code = 1;
             } else {
+                if (o.origin) {  // a test's origin (9A part 2c-2): the same world, measured from elsewhere
+                    const auto& from = (*world)->origin();
+                    (*world)->shift_origin({o.origin->x - from.x, 0.0, o.origin->z - from.z});
+                }
                 noor::game::SceneRenderer scene_renderer(**renderer, project->root() / ".noor" / "cache" / "textures",
                                                          noor::game::file_resolver(noor::game::registry_asset_path(*project, registry)));
                 scene_renderer.set_cooked_root(project->root());
@@ -435,6 +446,7 @@ int run(const Options& o) {
                     double scene = -1, scene_copy = -1, see_through = -1;  // GPU passes (8D: what water costs)
                     double ui = -1;                                        // the game UI's pass (part 6c)
                     double cpu = 0;  // 9A part 1: the game, the view and recording together (what a frame costs the CPU, vsync aside)
+                    bool shifted = false;  // 9A part 2c-2: the world's origin moved in this frame's game update
                 };
                 double first_frame_at = -1;  // 9A part 1: seconds from the process starting to its first frame drawn
                 // Changing levels (part 8): the frame a swap happened in, whole (the swap, the new level's first draw and
@@ -494,6 +506,7 @@ int run(const Options& o) {
                         }
                     }
                     const double t_game = noor::platform::time_seconds();
+                    const std::uint64_t shifts_before = (*world)->origin_shifts();
                     if (game_ui.ui()) {  // the UI's input first: what it does reaches scripts this frame
                         noor::ui::WorldUi::Input ui_in;
                         ui_in.mouse = false;
@@ -615,7 +628,7 @@ int run(const Options& o) {
                     std::span<const noor::render::ParticleDraw> particle_draws;
                     if (const auto* ps = (*world)->system<noor::fx::ParticleSystem>())
                         particle_draws = scene_renderer.particles(*ps, **world, noor::math::inverse(frame_camera.view).transform_point({0, 0, 0}));
-                    noor::game::set_water_time(view.water, (*world)->time());  // waves and ripples on the game's clock
+                    noor::game::set_water_time(view.water, (*world)->time(), (*world)->origin());  // waves and ripples on the game's clock
                     // Game UI, laid out in the game's picture, over the HUD.
                     ui_frame = game_ui.draw(static_cast<std::int32_t>(layout.x), static_cast<std::int32_t>(layout.y),
                                             static_cast<std::int32_t>(layout.width), static_cast<std::int32_t>(layout.height));
@@ -645,6 +658,7 @@ int run(const Options& o) {
                             else if (name == "Game UI") timings.back().ui = pass.ms;
                         }
                         timings.back().cpu = timings.back().game + timings.back().view + std::max(0.0, timings.back().record);
+                        timings.back().shifted = (*world)->origin_shifts() != shifts_before;
                         if (frame_had_change) worst_change_frame_ms = std::max(worst_change_frame_ms, timings.back().wall);
                         frame_start = t_end;
                     }
@@ -813,6 +827,26 @@ int run(const Options& o) {
                                                {"particles", stat(&Timing::particles)},
                                                {"cpu", stat(&Timing::cpu)}};
                     }
+                    // The world's origin (9A part 2c-2): where it ended, how often it moved, and what the frames it moved in
+                    // cost against the rest (the game update, and the CPU's whole frame).
+                    {
+                        Json origin{{"at", {(*world)->origin().x, (*world)->origin().y, (*world)->origin().z}}, {"shifts", (*world)->origin_shifts()},
+                                    {"shift_worst_ms", (*world)->origin_shift_worst_ms()}};
+                        std::vector<double> shift_game, shift_cpu, other_game, other_cpu;
+                        for (std::size_t i = std::min<std::size_t>(60, timings.size()); i < timings.size(); ++i) {
+                            (timings[i].shifted ? shift_game : other_game).push_back(timings[i].game);
+                            (timings[i].shifted ? shift_cpu : other_cpu).push_back(timings[i].cpu);
+                        }
+                        const auto summary = [](std::vector<double> v) {
+                            if (v.empty()) return Json(nullptr);
+                            std::ranges::sort(v);
+                            return Json{{"frames", v.size()}, {"median", v[v.size() / 2]}, {"p99", v[std::min(v.size() - 1, v.size() * 99 / 100)]},
+                                        {"max", v.back()}};
+                        };
+                        origin["shift_frames"] = {{"game", summary(shift_game)}, {"cpu", summary(shift_cpu)}};
+                        origin["other_frames"] = {{"game", summary(other_game)}, {"cpu", summary(other_cpu)}};
+                        report["origin"] = std::move(origin);
+                    }
                     // Effect particles (Milestone 8B): how many, and a fingerprint of every one (equal runs, equal fingerprints).
                     if (const auto* particles = (*world)->system<noor::fx::ParticleSystem>()) {
                         const auto ps = particles->stats();
@@ -884,7 +918,7 @@ int main(int argc, char** argv) {
     Options options;
     if (!parse(argc, argv, options)) {
         NOOR_LOG_ERROR("Player", "Usage: noor_player [project folder] [--scene <path>] [--title <text>] [--frames N] "
-                                 "[--report <file.json>] [--screenshot <file.bmp>] [--no-audio] [--no-input] [--validation] [--log <file>] [--msaa 1|2|4|8] [--cpu-sky] [--trace-environment]");
+                                 "[--report <file.json>] [--screenshot <file.bmp>] [--no-audio] [--no-input] [--validation] [--log <file>] [--msaa 1|2|4|8] [--cpu-sky] [--trace-environment] [--origin X,Z]");
         return 64;
     }
     // There's no console (a windowed program): the log goes to a file, by default <exe name>.log

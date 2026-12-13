@@ -464,6 +464,7 @@ math::Vec3 effect_wind(runtime::World& world, const AssetPath& asset_path) { ret
 SceneView collect_view(const scene::Scene& scene, const AssetPath& asset_path, const std::unordered_map<Guid, math::Mat4>* render_poses,
                        const std::filesystem::path& project_root) {
     SceneView view;
+    view.lighting.world_origin = scene.origin;  // patterns tied to the world are drawn from it (9A part 2c-2)
     std::vector<std::pair<WaterBody, asset::WaterLook>> pending_water;  // water bodies, waved once the wind is known
     Json water_environment;  // the environment as blended (its underwater settings, 8D part 4)
     const auto& entities = scene.entities;

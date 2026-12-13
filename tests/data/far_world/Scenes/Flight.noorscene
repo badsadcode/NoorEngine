@@ -1,0 +1,2571 @@
+{
+  "noor_scene": 2,
+  "id": "ec244bd2-133d-50ed-af6d-efd8080bb165",
+  "name": "Flight",
+  "entities": [
+    {
+      "id": "43dced78-0dbf-59d5-8201-69ada8ea72b0",
+      "name": "Sun",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          30000.0,
+          30,
+          30000.0
+        ],
+        "rotation": [
+          -0.33,
+          0.3,
+          0.11,
+          0.89
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "light": {
+          "type": "directional",
+          "color": "#FFF1DE",
+          "illuminance": 100000,
+          "shadows": true
+        }
+      }
+    },
+    {
+      "id": "aaa5cd7b-075d-5998-b7f7-44ce46edf37f",
+      "name": "Sky",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          30000.0,
+          0,
+          30000.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "environment": {
+          "sky": "atmosphere",
+          "time_of_day": 15.0,
+          "latitude": 50,
+          "day_of_year": 172,
+          "rain": 0.4,
+          "wind_speed": 4,
+          "wind_direction": 60,
+          "weather_seed": 3,
+          "cloud_coverage": 0.45,
+          "cloud_altitude": 1800,
+          "cloud_scale": 3000,
+          "cloud_wind_speed": 12,
+          "cloud_wind_direction": 80,
+          "cloud_seed": 5
+        }
+      }
+    },
+    {
+      "id": "d492d272-4a3b-5736-b7d9-873fbedf9349",
+      "name": "Sea",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          30000.0,
+          0,
+          30000.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "water": {
+          "shape": "sea",
+          "preset": "Deep sea"
+        }
+      }
+    },
+    {
+      "id": "e080b02b-8206-5a11-9279-5be5705e0266",
+      "name": "Pillar 0",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          30000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "e261be99-fc95-5a2e-9d55-4cf030a2d447",
+      "name": "Pillar 1",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          31000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "52c45a62-857f-5ec2-9447-4d6255328e0b",
+      "name": "Pillar 2",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          32000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "5863f973-1c56-52dd-8bde-a55e3c5cb160",
+      "name": "Pillar 3",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          33000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "c8ee4c05-3de3-53a9-a4f6-e5cbd61e7e43",
+      "name": "Pillar 4",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          34000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "9cf69465-7634-5015-abb9-c43207120fc3",
+      "name": "Pillar 5",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          35000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "cacaf221-dfa3-518c-a97f-38213d47f76d",
+      "name": "Pillar 6",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          36000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "95f1ba13-b5ae-5015-8cc9-af67119bba00",
+      "name": "Pillar 7",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          37000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "6e5ac714-b781-5259-b756-7ed5eb9ac4a8",
+      "name": "Pillar 8",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          38000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "5f011b56-3f8c-570b-8da2-bb76c1758450",
+      "name": "Pillar 9",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          39000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "a4d69adb-c36e-5416-9d62-e6dbec3145b2",
+      "name": "Pillar 10",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          40000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "d6dd2060-2c80-5473-9c48-24f29b3100c6",
+      "name": "Pillar 11",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          41000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "b33a7fae-d2fe-5100-aa27-ca1ed93cad4c",
+      "name": "Pillar 12",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          42000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "ebd42cf0-1330-5e11-b293-de5cce42a71a",
+      "name": "Pillar 13",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          43000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "13a6db4d-ad72-59a1-b4cf-ede22081cec7",
+      "name": "Pillar 14",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          44000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "b897378a-e8ba-5c31-9a8a-99380a9a261a",
+      "name": "Pillar 15",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          45000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "708389c1-3c1f-52f3-8b36-aa7e0777a4d1",
+      "name": "Pillar 16",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          46000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "f20fc041-9517-5eb2-b68a-7c4089fdc35c",
+      "name": "Pillar 17",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          47000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "d76de40e-7f67-535e-be31-927600d0ade2",
+      "name": "Pillar 18",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          48000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "d1de1585-7689-5022-9272-76c233803b0c",
+      "name": "Pillar 19",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          49000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "cedc77ab-bab0-5310-a0c0-31f40eb957a1",
+      "name": "Pillar 20",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          50000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "0be70232-a690-5b31-9160-d5c1fc5215b1",
+      "name": "Pillar 21",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          51000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "20c44ae2-8062-57da-8cf4-bc2eceb854e2",
+      "name": "Pillar 22",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          52000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "aa196da0-94a0-54e0-8b35-be40ad8950fb",
+      "name": "Pillar 23",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          53000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "95b31704-b1e4-56ef-8473-2188c813df51",
+      "name": "Pillar 24",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          54000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "2df9e5b8-1779-5a29-822a-f7afeeedaccd",
+      "name": "Pillar 25",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          55000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "d7a3e54d-2d57-5ba2-ba12-02ad1ca681e9",
+      "name": "Pillar 26",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          56000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "2a0063cc-44ee-5f6d-9f3e-3cee98fa71ed",
+      "name": "Pillar 27",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          57000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "137ed4f2-734c-5c6b-aa87-7d299a57bbc7",
+      "name": "Pillar 28",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          58000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "875c96ff-1904-5aa3-8b97-fc90afe253a6",
+      "name": "Pillar 29",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          59000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "57db7759-f67b-5706-8016-6eeba7d56e8f",
+      "name": "Pillar 30",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          60000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "474bb387-5b0e-58e3-a025-0b0fd4d23c5e",
+      "name": "Pillar 31",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          61000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "d082b7e1-e2de-58cb-9985-bb293d47aeb0",
+      "name": "Pillar 32",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          62000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "5e6f52c1-c08c-5ff4-be68-11f5cf679a48",
+      "name": "Pillar 33",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          63000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "714f3709-eff5-56c2-badf-c35316efde48",
+      "name": "Pillar 34",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          64000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "2a1a9273-1ae1-5350-ab67-19f82e423fdf",
+      "name": "Pillar 35",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          65000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "067d6f4c-5d89-542f-8718-d242e64f90fa",
+      "name": "Pillar 36",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          66000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "ffff87b2-8474-5dc1-b788-706bdd881175",
+      "name": "Pillar 37",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          67000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "2c6b039d-6547-5342-a8a6-6eadc3024d65",
+      "name": "Pillar 38",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          68000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "b585f3ec-66b2-5e24-b847-58020e7526fb",
+      "name": "Pillar 39",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          69000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "24c7783f-2336-521c-9967-817f027d1ae4",
+      "name": "Pillar 40",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          70000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "7bb9911e-35ee-5b11-a463-62d6277ceba3",
+      "name": "Pillar 41",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          71000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "85f86b74-6513-5f4d-8be3-e339300f278f",
+      "name": "Pillar 42",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          72000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "53613673-1ff2-52c8-af40-ceb814aa485f",
+      "name": "Pillar 43",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          73000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "ed822646-242b-57c8-8b13-242220620b80",
+      "name": "Pillar 44",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          74000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "f5a3ffa9-b559-5cfd-ae69-14ec636a8e6d",
+      "name": "Pillar 45",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          75000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "637cfe6f-cbc8-5973-8df4-b3db16aa0432",
+      "name": "Pillar 46",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          76000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "3461d6d8-9453-5d87-a457-4bb89e423f87",
+      "name": "Pillar 47",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          77000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "c22d9f48-8afd-57b3-a079-b824ab2556fe",
+      "name": "Pillar 48",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          78000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "40c3b22a-5ed4-5b80-aac6-7a4fcda01d09",
+      "name": "Pillar 49",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          79000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "e3be509b-c331-5223-aa4c-50ec8c1941df",
+      "name": "Pillar 50",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          80000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "ca5b2c39-c943-5364-8952-573e1062336b",
+      "name": "Pillar 51",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          81000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "cb9a9440-09fa-5f06-843f-47722907142a",
+      "name": "Pillar 52",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          82000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "6221fff8-2560-571b-97ac-178483f16766",
+      "name": "Pillar 53",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          83000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "6d08baea-d3de-53e4-b548-32ce76b95bde",
+      "name": "Pillar 54",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          84000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "ac522189-e358-503c-95e0-283660f556ff",
+      "name": "Pillar 55",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          85000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "51bb0489-6978-536e-83da-a822bb21e4da",
+      "name": "Pillar 56",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          86000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "e0a6cd35-1dc1-56e0-948d-8552e6b75805",
+      "name": "Pillar 57",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          87000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "cc51ebe5-2cfa-5f40-b557-4b730f41e696",
+      "name": "Pillar 58",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          88000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "1a1a9585-b5f2-5869-a017-172e2fcf23a8",
+      "name": "Pillar 59",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          89000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "c481d2fe-a132-5eef-bc9c-a1369a2eb719",
+      "name": "Pillar 60",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          90000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "faab1b65-d267-5031-84c8-4c04e36848ed",
+      "name": "Pillar 61",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          91000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "cec56ea8-9866-56db-9a7e-8d06d044befe",
+      "name": "Pillar 62",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          92000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "60a7be7b-611e-5929-bd52-ae54b23e347c",
+      "name": "Pillar 63",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          93000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "f85ad3b3-1e6c-5697-8405-cf8b8ed66fed",
+      "name": "Pillar 64",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          94000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "45d37afd-314d-5b80-b4c0-64d33eea8ca4",
+      "name": "Pillar 65",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          95000.0,
+          4,
+          29970.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "42bc8da5-6711-57d7-98a3-993377729d58",
+      "name": "Camera",
+      "layer": "default",
+      "tags": [
+        "player"
+      ],
+      "parent": null,
+      "transform": {
+        "position": [
+          30000.0,
+          12,
+          30000.0
+        ],
+        "rotation": [
+          0.0,
+          -0.7071067811865476,
+          0.0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "camera": {
+          "fov": 60,
+          "near": 0.1,
+          "ev100": 14
+        },
+        "script": {
+          "file": "Scripts/Fly.luau",
+          "params": {
+            "start": [
+              30000.0,
+              12,
+              30000.0
+            ],
+            "metres_per_frame": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "de70b42b-ab88-5917-a7d3-91795fa76b4b",
+      "name": "Lantern",
+      "layer": "default",
+      "tags": [],
+      "parent": "42bc8da5-6711-57d7-98a3-993377729d58",
+      "transform": {
+        "position": [
+          0.22,
+          -0.16,
+          -0.6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            0.08,
+            0.12,
+            0.08
+          ],
+          "color": "#FF4FA0"
+        }
+      }
+    }
+  ]
+}

@@ -64,7 +64,9 @@ struct Waves {
 
     [[nodiscard]] bool flat() const noexcept { return height <= 0.0f; }
     // Each wave's phase at `time` (radians, in [0, 2 pi)).
-    [[nodiscard]] std::array<float, kWaveCount> phases(double time) const noexcept;
+    // `origin_x`, `origin_z` (9A part 2c-2): the world's origin. Positions are measured from it, so the phases carry
+    // k (d . origin), worked out in double: the waves stay where they are in the world when the origin moves.
+    [[nodiscard]] std::array<float, kWaveCount> phases(double time, double origin_x = 0, double origin_z = 0) const noexcept;
     // How a point of the surface at rest at `rest` (x, z) moves: {sideways x, up, sideways z}, calmed by the depth there
     // (no map: deep water).
     [[nodiscard]] math::Vec3 offset(math::Vec2 rest, const std::array<float, kWaveCount>& phases,
@@ -134,10 +136,11 @@ struct WaterSurface {
     Guid entity;
     math::Vec3 flow{0, 0, 0};  // the water's velocity (a river's current)
 };
-[[nodiscard]] std::optional<WaterSurface> water_surface(const std::vector<WaterBody>& bodies, math::Vec2 xz, double time);
+[[nodiscard]] std::optional<WaterSurface> water_surface(const std::vector<WaterBody>& bodies, math::Vec2 xz, double time,
+                                                       const math::DVec3& origin = {});
 
 // The renderer's water draws at `time`: their phases (and time, for the ripples) set.
-void set_water_time(std::span<render::WaterDraw> draws, double time);
+void set_water_time(std::span<render::WaterDraw> draws, double time, const math::DVec3& origin = {});
 
 // Water for gameplay: keeps the scene's water bodies (once a frame) and answers the World's water queries
 // (runtime::api::water_height, Lua noor.water_height, C# Water.Height) at the world's time.

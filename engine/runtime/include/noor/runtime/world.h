@@ -131,6 +131,9 @@ public:
     static constexpr double kOriginShiftDistance = 2048.0, kOriginStep = 1024.0;
     void shift_origin(const math::DVec3& by);
     [[nodiscard]] std::uint64_t origin_shifts() const noexcept { return origin_shifts_; }
+    // The longest a shift's own work has taken (milliseconds: moving the scene, the tweens and every system; not its log
+    // line or the message's delivery). ADR-013's budget: 2 ms.
+    [[nodiscard]] double origin_shift_worst_ms() const noexcept { return origin_shift_worst_ms_; }
     [[nodiscard]] const Input& input() const noexcept { return input_; }
     [[nodiscard]] Input& input() noexcept { return input_; }
     // Where players' own bindings are saved (part 6e: rebinding from a settings menu); empty: they can't be saved.
@@ -385,6 +388,7 @@ private:
     WaterQuery water_query_;
     std::unordered_map<Guid, math::Mat4> render_poses_;
     std::uint64_t origin_shifts_ = 0;
+    double origin_shift_worst_ms_ = 0;
     void follow_focus();  // the moving origin's check, at the start of a frame
     std::vector<UiCommand> ui_;
     double time_ = 0.0;

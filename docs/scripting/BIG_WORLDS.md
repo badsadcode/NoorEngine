@@ -52,14 +52,18 @@ Vector3d back = World.ToAbsolute(here);
 A script whose params hold places in the world should turn them into positions with `noor.to_local` / `World.ToLocal`
 (the far-world test's camera does: `tests/data/far_world/Scripts/Orbit.luau`).
 
+**What you see is tied to the world**, not to the origin: water's waves, ripples and foam, cloud textures and their
+shadows, rain and snow, the shadow map's texels and a pixel-snapped 2D camera all stay put when the origin moves.
+(Ripples and foam take the origin modulo 16 km: their fine pattern changes once where the origin crosses a multiple of
+16,384 m, nowhere else.)
+
 **Component data that holds places in the world** is measured from the origin by the engine: a 2D follow camera's
 `bounds`, a parallax layer's `anchor`, particles' collision planes given as a point, and timeline keys of a root
 entity's `position` or of `world_position`.
 
 ## Not yet
 
-Patterns drawn from world positions don't follow a shift yet (9A part 2c-2): water waves, ripples and foam, cloud
-textures and their shadows, rain and snow drops jump once when the origin moves. The editor's Play far from the start
-(2d), streaming (parts 4–5). A navmesh is used at the coordinates it was made in (a few millimetres of rounding 30 km
+The editor far from the start (2d): its own camera and gizmos, and particle previews outside Play. Streaming (parts
+4–5). A navmesh is used at the coordinates it was made in (a few millimetres of rounding 30 km
 out, finer than its polygons); a level that starts with a different origin than when its navmesh was cooked bakes it
 again as it starts (cells will fix that in part 4).

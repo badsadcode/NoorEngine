@@ -182,7 +182,7 @@ struct FrameUniforms {
     math::Vec4 camera_forward;
     std::uint32_t light_count[4];
     GpuLight lights[kMaxLocalLights];
-    math::Mat4 world_from_clip;          // the sky's view rays
+    math::Mat4 world_from_clip;          // clip -> world measured from the eye (the sky's view rays, positions from depth)
     math::Vec4 environment;              // x: intensity * exposure, y: cos(rotation), z: sin(rotation), w: last mip
     std::uint32_t background[4];         // x: background texture slot, y: sun disc
     math::Vec4 fog;                      // x density, y falloff, z height, w anisotropy (fog.h)
@@ -195,6 +195,7 @@ struct FrameUniforms {
     math::Vec4 cloud_b[2];
     std::uint32_t cloud_flags[4];
     math::Vec4 cloud_c;  // part 7b (ADR-034): thickness km of layer 0 and 1, then 1 where that layer is a volume
+    math::Vec4 world_offset;  // 9A part 2c-2: the world's origin (x, z): xy mod 16,384 m (patterns), zw mod 240 m (weather)
     // Sky objects (part 5; sky.hlsl): the real sun (direction; seen radiance for its disc; outside radiance for the
     // bodies, both exposed), x space, y star brightness x exposure (0 off), z sidereal hours, w latitude; the air
     // straight up; counts (bodies, star seed); per body 4 float4: (direction, angular radius), (albedo, -),

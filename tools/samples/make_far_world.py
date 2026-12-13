@@ -11,6 +11,13 @@ with shadows; a camera that orbits the yard slowly (Scripts/Orbit.luau, round it
 camera is where a far scene shakes; a lantern held 0.6 m in front of it (where rounding is pixels). Everything is a primitive: no assets.
 
 tests/far_world_check.cmake compares the two (pictures, a still camera frame to frame, the bodies' resting places).
+
+  Scenes/Sea.noorscene      (9A part 2c-2) a still view 30 km out over a sea, in rain under clouds, with a pillar
+                            casting a shadow: everything drawn from world positions. tests/origin_patterns_check.cmake
+                            draws it from three origins (noor_player --origin): the pictures must be the same.
+  Scenes/Flight.noorscene   (9A part 2c-2) a camera flying 64 km east over the same sea from 30 km out, past a pillar
+                            every kilometre (Scripts/Fly.luau): the origin follows it ~60 times;
+                            tests/origin_flight_check.cmake checks how often and what those frames cost.
 """
 import json
 import math
@@ -130,6 +137,82 @@ return Orbit
 """)
 write(".gitignore", "# Derived data, rebuilt on demand\n.noor/\n")
 write("Assets/README.md", "No assets: the far scene is made of primitives (a project needs its Assets folder).\n")
+def sea():
+    fx, fz = FAR[0], FAR[2]
+
+    def ent(name, pos, comps, rotation=(0, 0, 0, 1)):
+        return {"id": gid(f"Sea {name}"), "name": name, "layer": "default", "tags": [], "parent": None,
+                "transform": {"position": [pos[0] + fx, pos[1], pos[2] + fz], "rotation": list(rotation), "scale": [1, 1, 1]},
+                "components": comps}
+
+    h = math.radians(-12) / 2  # looking a little down: sea, shore, pillar and clouds in one view
+    ents = [
+        ent("Sun", (0, 30, 0), {"light": {"type": "directional", "color": "#FFF1DE", "illuminance": 100000, "shadows": True}},
+            rotation=(-0.33, 0.30, 0.11, 0.89)),
+        ent("Sky", (0, 0, 0), {"environment": {"sky": "atmosphere", "time_of_day": 15.0, "latitude": 50, "day_of_year": 172,
+                                               "rain": 0.7, "wind_speed": 4, "wind_direction": 60, "weather_seed": 3,
+                                               "cloud_coverage": 0.45, "cloud_altitude": 1800, "cloud_scale": 3000,
+                                               "cloud_wind_speed": 12, "cloud_wind_direction": 80, "cloud_seed": 5}}),
+        ent("Sea", (0, 0, 0), {"water": {"shape": "sea", "preset": "Deep sea"}}),
+        ent("Shore", (0, -0.4, 6), {"primitive": {"shape": "box", "size": [14, 1, 6], "color": "#B8A27A", "roughness": 0.9}}),
+        ent("Pillar", (2.5, 1.5, 5), {"primitive": {"shape": "box", "size": [0.6, 3, 0.6], "color": "#8C8478"}}),
+        ent("Camera", (0, 3, 12), {"camera": {"fov": 60, "near": 0.1, "ev100": 14}},
+            rotation=(math.sin(h), 0.0, 0.0, math.cos(h))),
+    ]
+    write("Scenes/Sea.noorscene", json.dumps({"noor_scene": 2, "id": gid("scene Sea"), "name": "Sea", "entities": ents},
+                                             indent=2) + "\n")
+
+
+def flight():
+    fx, fz = FAR[0], FAR[2]
+
+    def ent(name, pos, comps, rotation=(0, 0, 0, 1), parent=None):
+        p = list(pos) if parent else [pos[0] + fx, pos[1], pos[2] + fz]
+        return {"id": gid(f"Flight {name}"), "name": name, "layer": "default", "tags": [], "parent": parent,
+                "transform": {"position": p, "rotation": list(rotation), "scale": [1, 1, 1]}, "components": comps}
+
+    ents = [
+        ent("Sun", (0, 30, 0), {"light": {"type": "directional", "color": "#FFF1DE", "illuminance": 100000, "shadows": True}},
+            rotation=(-0.33, 0.30, 0.11, 0.89)),
+        ent("Sky", (0, 0, 0), {"environment": {"sky": "atmosphere", "time_of_day": 15.0, "latitude": 50, "day_of_year": 172,
+                                               "rain": 0.4, "wind_speed": 4, "wind_direction": 60, "weather_seed": 3,
+                                               "cloud_coverage": 0.45, "cloud_altitude": 1800, "cloud_scale": 3000,
+                                               "cloud_wind_speed": 12, "cloud_wind_direction": 80, "cloud_seed": 5}}),
+        ent("Sea", (0, 0, 0), {"water": {"shape": "sea", "preset": "Deep sea"}}),
+    ]
+    for k in range(66):  # a pillar every kilometre along the way, 30 m to the left
+        ents.append(ent(f"Pillar {k}", (k * 1000.0, 4, -30), {"primitive": {"shape": "box", "size": [2, 10, 2], "color": "#8C8478"}}))
+    h = math.radians(-90) / 2  # looking east (+X), along the flight
+    ents.append(ent("Camera", (0, 12, 0), {"camera": {"fov": 60, "near": 0.1, "ev100": 14},
+                                          "script": {"file": "Scripts/Fly.luau",
+                                                     "params": {"start": [fx, 12, fz], "metres_per_frame": 40}}},
+                    rotation=(0.0, math.sin(h), 0.0, math.cos(h))))
+    ents[-1]["tags"] = ["player"]
+    ents.append(ent("Lantern", (0.22, -0.16, -0.6), {"primitive": {"shape": "box", "size": [0.08, 0.12, 0.08], "color": "#FF4FA0"}},
+                    parent=gid("Flight Camera")))
+    write("Scenes/Flight.noorscene", json.dumps({"noor_scene": 2, "id": gid("scene Flight"), "name": "Flight",
+                                                 "entities": ents}, indent=2) + "\n")
+
+
+write("Scripts/Fly.luau", """-- The far world's flight (9A part 2c-2): flies east from `start` (an absolute place) at `metres_per_frame`, counted in
+-- frames so every run takes the same path. Kept as an absolute distance, turned into a position each frame: the
+-- origin moving underneath doesn't disturb it.
+local Fly = {}
+
+function Fly:on_start()
+    self.frame = 0
+end
+
+function Fly:on_update()
+    local p = self.params
+    self.frame += 1
+    self.entity:set_position(noor.to_local(p.start[1] + self.frame * p.metres_per_frame, p.start[2], p.start[3]))
+end
+
+return Fly
+""")
 scene("Origin", (0.0, 0.0, 0.0))
 scene("Far", FAR)
+sea()
+flight()
 print("far world written to", PROJECT)

@@ -452,7 +452,7 @@ void CSAerial(uint3 id : SV_DispatchThreadID)
     if (id.x >= kAerial || id.y >= kAerial) return;
     const float2 ndc = (float2(id.xy) + 0.5) / kAerial * 2.0 - 1.0;
     const float4 far_point = mul(aerial_camera.world_from_clip, float4(ndc, 1.0, 1.0));
-    const float3 view = normalize(far_point.xyz / far_point.w - aerial_camera.eye.xyz);
+    const float3 view = normalize(far_point.xyz / far_point.w);  // world_from_clip is measured from the eye (9A 2c-2)
     const float3 to_sun = normalize(p.sun.xyz);
     const float r = bottom() + clamp(aerial_camera.params.z, 0.0, height_range() - 0.01);
     const float c = dot(view, to_sun);

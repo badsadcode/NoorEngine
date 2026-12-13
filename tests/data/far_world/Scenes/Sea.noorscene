@@ -1,0 +1,219 @@
+{
+  "noor_scene": 2,
+  "id": "3297bbe1-d053-57bb-941d-7930309f07d1",
+  "name": "Sea",
+  "entities": [
+    {
+      "id": "8b386e72-6469-5a25-bc76-b3f93b516ce6",
+      "name": "Sun",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          30000.0,
+          30,
+          30000.0
+        ],
+        "rotation": [
+          -0.33,
+          0.3,
+          0.11,
+          0.89
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "light": {
+          "type": "directional",
+          "color": "#FFF1DE",
+          "illuminance": 100000,
+          "shadows": true
+        }
+      }
+    },
+    {
+      "id": "02669fbd-5896-5236-9abd-4c8cdfef63f3",
+      "name": "Sky",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          30000.0,
+          0,
+          30000.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "environment": {
+          "sky": "atmosphere",
+          "time_of_day": 15.0,
+          "latitude": 50,
+          "day_of_year": 172,
+          "rain": 0.7,
+          "wind_speed": 4,
+          "wind_direction": 60,
+          "weather_seed": 3,
+          "cloud_coverage": 0.45,
+          "cloud_altitude": 1800,
+          "cloud_scale": 3000,
+          "cloud_wind_speed": 12,
+          "cloud_wind_direction": 80,
+          "cloud_seed": 5
+        }
+      }
+    },
+    {
+      "id": "6bca87e1-d455-52ee-a7de-9557437c4bce",
+      "name": "Sea",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          30000.0,
+          0,
+          30000.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "water": {
+          "shape": "sea",
+          "preset": "Deep sea"
+        }
+      }
+    },
+    {
+      "id": "0643188a-14bb-54bf-aee0-6443ab99a7d7",
+      "name": "Shore",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          30000.0,
+          -0.4,
+          30006.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            14,
+            1,
+            6
+          ],
+          "color": "#B8A27A",
+          "roughness": 0.9
+        }
+      }
+    },
+    {
+      "id": "1ed287bb-18b7-51a5-ba2a-dc666a867783",
+      "name": "Pillar",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          30002.5,
+          1.5,
+          30005.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "primitive": {
+          "shape": "box",
+          "size": [
+            0.6,
+            3,
+            0.6
+          ],
+          "color": "#8C8478"
+        }
+      }
+    },
+    {
+      "id": "ee4e7c41-f56f-5af3-9143-4b0b54188280",
+      "name": "Camera",
+      "layer": "default",
+      "tags": [],
+      "parent": null,
+      "transform": {
+        "position": [
+          30000.0,
+          3,
+          30012.0
+        ],
+        "rotation": [
+          -0.10452846326765347,
+          0.0,
+          0.0,
+          0.9945218953682733
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "camera": {
+          "fov": 60,
+          "near": 0.1,
+          "ev100": 14
+        }
+      }
+    }
+  ]
+}

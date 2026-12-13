@@ -1017,8 +1017,18 @@ Result<FrameResult> Renderer::render_frame(const FrameDesc& frame) {
     }
     if (snap) {
         const float step = adapted.camera.ortho_height / static_cast<float>(impl_->render_extent.height);
-        adapted.camera.view.m[3].x = std::round(adapted.camera.view.m[3].x / step) * step;
-        adapted.camera.view.m[3].y = std::round(adapted.camera.view.m[3].y / step) * step;
+        // Whole pixels of the world, not of the frame (9A part 2c-2): the view's translation measured from the world's
+        // zero is what gets rounded, so a moving origin doesn't nudge the picture by part of a pixel. The origin's
+        // part is worked out in double (the view's rotation applied to it), its leftover from whole pixels put back.
+        const auto& v = adapted.camera.view.m;
+        const auto& o = frame.lighting.world_origin;
+        const auto phase = [&](int axis) {
+            const double ro = (axis == 0 ? v[0].x * o.x + v[1].x * o.y + v[2].x * o.z : v[0].y * o.x + v[1].y * o.y + v[2].y * o.z);
+            return static_cast<float>(ro - std::floor(ro / step) * step);
+        };
+        const float px = phase(0), py = phase(1);
+        adapted.camera.view.m[3].x = std::round((adapted.camera.view.m[3].x - px) / step) * step + px;
+        adapted.camera.view.m[3].y = std::round((adapted.camera.view.m[3].y - py) / step) * step + py;
     }
     return impl_->render_frame(adapted);
 }

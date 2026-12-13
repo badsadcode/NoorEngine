@@ -976,6 +976,19 @@ if(TARGET noor_scripting_managed)
             -P ${CMAKE_CURRENT_SOURCE_DIR}/levels_check.cmake)
     set_tests_properties(player.levels PROPERTIES LABELS "gpu;player" TIMEOUT 240 FIXTURES_REQUIRED built_ui_project)
 
+    # A moving origin draws the same picture (9A part 2c-2): a sea 30 km out, in rain under clouds, with a shadow,
+    # drawn from three origins (noor_player --origin) must look the same: waves, ripples, foam, clouds, drops, shadows.
+    add_test(NAME player.origin_patterns
+        COMMAND ${CMAKE_COMMAND} -DPLAYER=$<TARGET_FILE:noor_player> -DCOMPARE=$<TARGET_FILE:noor_image_compare>
+            -DPROJECT=${CMAKE_CURRENT_SOURCE_DIR}/data/far_world -DWORK=${CMAKE_CURRENT_BINARY_DIR}/origin_patterns
+            -P ${CMAKE_CURRENT_SOURCE_DIR}/origin_patterns_check.cmake)
+    set_tests_properties(player.origin_patterns PROPERTIES LABELS "gpu;player" TIMEOUT 240)
+    # The 64 km flight (9A part 2c-2): the origin follows a camera flying 64 km; how often, and what those frames cost.
+    add_test(NAME player.origin_flight
+        COMMAND ${CMAKE_COMMAND} -DPLAYER=$<TARGET_FILE:noor_player> -DPROJECT=${CMAKE_CURRENT_SOURCE_DIR}/data/far_world
+            -DWORK=${CMAKE_CURRENT_BINARY_DIR}/origin_flight -P ${CMAKE_CURRENT_SOURCE_DIR}/origin_flight_check.cmake)
+    set_tests_properties(player.origin_flight PROPERTIES LABELS "gpu;player" TIMEOUT 300 RUN_SERIAL TRUE)
+
     # Navigation (gameplay foundations, part 9a): a walker follows the navmesh's path round a wall, baked at the start,
     # cooked by noor_cli bake-nav (Lua), and baked by noor_cli build (C# in the built game).
     add_test(NAME player.navigation
