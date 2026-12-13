@@ -70,7 +70,7 @@ Json rooms_of(World& w, bool without_kept) {
             kept.insert(e.id);
             if (without_kept) continue;
         }
-        if (e.has("room") && !w.being_destroyed(e.id)) rooms.push_back(scene::entity_to_json(e));
+        if (e.has("room") && !w.being_destroyed(e.id)) rooms.push_back(scene::entity_to_json(e, w.origin()));
     }
     return rooms;
 }
@@ -85,7 +85,7 @@ Json capture(World& w, bool leaving) {
     for (const auto* e : list) copies.push_back(*e);
     Json entities = Json::array();
     for (const auto& e : copies) {
-        Json record{{"entity", scene::entity_to_json(e)}};
+        Json record{{"entity", scene::entity_to_json(e, w.origin())}};  // absolute positions (ADR-013)
         if (Json m = w.motion(e.id); !m.is_null()) record["motion"] = std::move(m);
         if (auto state = call_script(w, e.id, "on_save", "OnSave", Json::array()); state && !state->is_null())
             record["state"] = std::move(*state);
@@ -123,7 +123,7 @@ void restore_entities(World& w, const Json& captured) {
     if (captured.contains("rooms") && captured["rooms"].is_array()) {
         std::unordered_set<Guid> saved_rooms;
         for (const auto& r : captured["rooms"]) {
-            auto room = scene::entity_from_json(r, "save");
+            auto room = scene::entity_from_json(r, "save", w.origin());
             if (!room) continue;
             saved_rooms.insert(room->id);
             if (auto* have = w.find(room->id)) {
@@ -157,7 +157,7 @@ void restore_entities(World& w, const Json& captured) {
 
     // 2, 3. What was saved: set back, or made again.
     for (const auto& r : records) {
-        auto parsed = scene::entity_from_json(r["entity"], "save");
+        auto parsed = scene::entity_from_json(r["entity"], "save", w.origin());
         if (!parsed) {
             NOOR_LOG_WARN("Save", "{}", parsed.error().describe());
             continue;

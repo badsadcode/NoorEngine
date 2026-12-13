@@ -111,6 +111,9 @@ void World::swap_scene() {
 
     // Its rooms (part 8b), made from their scenes.
     for (const auto& problem : scene::expand_rooms(*loaded, scene_loader_)) NOOR_LOG_WARN("Level", "{}: {}", change.path, problem);
+    // Its positions measured from the world's origin as it is now (ADR-013; the origin moves with the player, not
+    // with the level).
+    loaded->set_origin(scene_.origin);
 
     // The new level.
     const std::string from = std::exchange(scene_path_, change.path);

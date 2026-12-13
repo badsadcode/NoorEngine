@@ -13,6 +13,15 @@ namespace {
 using asset::Json;
 
 Json vec3_json(math::Vec3 v) { return Json::array({v.x, v.y, v.z}); }
+Json dvec3_json(const math::DVec3& v) { return Json::array({v.x, v.y, v.z}); }
+
+bool read_doubles3(const Json& j, math::DVec3& out) {
+    if (!j.is_array() || j.size() != 3) return false;
+    for (const auto& v : j)
+        if (!v.is_number()) return false;
+    out = {j[0].get<double>(), j[1].get<double>(), j[2].get<double>()};
+    return true;
+}
 Json quat_json(math::Quat q) { return Json::array({q.x, q.y, q.z, q.w}); }
 
 template <std::size_t N>
@@ -25,7 +34,7 @@ bool read_floats(const Json& j, float (&out)[N]) {
     return true;
 }
 
-Result<Entity> entity_from_json(const Json& j, std::size_t index, std::string_view source) {
+Result<Entity> entity_from_json(const Json& j, std::size_t index, std::string_view source, const math::DVec3& origin) {
     const auto where = [&](std::string_view what) {
         return fail(ErrorCode::ParseError, std::format("{}: entity #{}: {}", source, index, what));
     };
@@ -50,10 +59,13 @@ Result<Entity> entity_from_json(const Json& j, std::size_t index, std::string_vi
     }
     if (j.contains("transform")) {
         const Json& t = j["transform"];
-        float p[3], r[4], s[3];
+        float r[4], s[3];
         if (t.contains("position")) {
-            if (!read_floats(t["position"], p)) return where("transform.position must be [x, y, z]");
-            e.transform.position = {p[0], p[1], p[2]};
+            // Read in double and kept (ADR-013): a root's is absolute, its float relative to the origin.
+            math::DVec3 p;
+            if (!read_doubles3(t["position"], p)) return where("transform.position must be [x, y, z]");
+            e.stored_position = p;
+            e.transform.position = (e.parent ? p : p - origin).to_vec3();
         }
         if (t.contains("rotation")) {
             if (!read_floats(t["rotation"], r)) return where("transform.rotation must be [x, y, z, w]");
@@ -71,14 +83,14 @@ Result<Entity> entity_from_json(const Json& j, std::size_t index, std::string_vi
     return e;
 }
 
-Json entity_json_of(const Entity& e) {
+Json entity_json_of(const Entity& e, const math::DVec3& origin) {
     Json j;
     j["id"] = e.id.to_string();
     j["name"] = e.name;
     j["layer"] = e.layer;
     j["tags"] = e.tags;
     j["parent"] = e.parent ? Json(e.parent->to_string()) : Json(nullptr);
-    j["transform"] = {{"position", vec3_json(e.transform.position)},
+    j["transform"] = {{"position", dvec3_json(stored_or_current(e, origin))},
                       {"rotation", quat_json(e.transform.rotation)},
                       {"scale", vec3_json(e.transform.scale)}};
     j["components"] = e.components;
@@ -118,14 +130,39 @@ const asset::Migrations& scene_migrations() {
 
 // Shared with prefab.cpp (entity_json.h): prefab files store entities in scene format.
 namespace detail {
-Result<Entity> parse_entity(const asset::Json& j, std::size_t index, std::string_view source) {
-    return entity_from_json(j, index, source);
+Result<Entity> parse_entity(const asset::Json& j, std::size_t index, std::string_view source, const math::DVec3& origin) {
+    return entity_from_json(j, index, source, origin);
 }
-asset::Json write_entity(const Entity& e) { return entity_json_of(e); }
+asset::Json write_entity(const Entity& e, const math::DVec3& origin) { return entity_json_of(e, origin); }
 } // namespace detail
 
-asset::Json entity_to_json(const Entity& e) { return detail::write_entity(e); }
-Result<Entity> entity_from_json(const asset::Json& j, std::string_view source) { return detail::parse_entity(j, 0, source); }
+asset::Json entity_to_json(const Entity& e, const math::DVec3& origin) { return detail::write_entity(e, origin); }
+Result<Entity> entity_from_json(const asset::Json& j, std::string_view source, const math::DVec3& origin) {
+    return detail::parse_entity(j, 0, source, origin);
+}
+
+math::DVec3 stored_or_current(const Entity& e, const math::DVec3& origin) {
+    const math::DVec3 base = e.parent ? math::DVec3{} : origin;
+    // Unmoved since it was read: exactly what the file said (not its float plus the origin, which rounds).
+    if (e.stored_position && (*e.stored_position - base).to_vec3() == e.transform.position) return *e.stored_position;
+    return base + math::DVec3(e.transform.position);
+}
+
+void Scene::set_origin(const math::DVec3& to) {
+    for (auto& e : entities) {
+        if (e.parent) continue;
+        const math::DVec3 absolute = stored_or_current(e, origin);
+        e.transform.position = (absolute - to).to_vec3();
+    }
+    origin = to;
+}
+
+math::DVec3 Scene::absolute_position(std::size_t index) const {
+    const Entity& e = entities[index];
+    if (!e.parent) return stored_or_current(e, origin);
+    const math::Mat4 w = world_matrix(index);
+    return origin + math::DVec3(w.transform_point({0, 0, 0}));
+}
 
 Result<Scene> Scene::from_text(std::string_view text, std::string_view source) {
     auto json = asset::parse_json(text, source);
@@ -146,7 +183,7 @@ Result<Scene> Scene::from_text(std::string_view text, std::string_view source) {
         if (!list.is_array()) return fail(ErrorCode::ParseError, std::format("{}: \"entities\" must be an array", source));
         scene.entities.reserve(list.size());
         for (std::size_t i = 0; i < list.size(); ++i) {
-            auto e = entity_from_json(list[i], i, source);
+            auto e = entity_from_json(list[i], i, source, math::DVec3{});  // the file's absolute positions (origin set later)
             if (!e) return std::unexpected(e.error());
             scene.entities.push_back(std::move(*e));
         }
@@ -166,7 +203,7 @@ std::string Scene::to_text() const {
     json["id"] = id.to_string();
     json["name"] = name;
     Json list = Json::array();
-    for (const auto& e : entities) list.push_back(entity_json_of(e));
+    for (const auto& e : entities) list.push_back(entity_json_of(e, origin));
     json["entities"] = std::move(list);
     return asset::to_text(json);
 }

@@ -77,6 +77,7 @@ line); the game keeps running.
 | `Saves.Save(slot, data, version = 1)`, `Saves.Load(slot, restore = true)` | Saved games: any object or `JsonNode`; `Load` gives `Saves.Game?` (`Data`, `Info`, `As<T>()`), null if there's none; the level's persisted entities come back next frame unless `restore` is false ([Saving](SAVING.md), rt API v20) |
 | `Saves.List()`, `Saves.Delete(slot)`, `Saves.Settings()`, `Saves.SaveSettings(obj)` | Every save, newest first; deleting one; the player's settings, apart from saves |
 | `Noor.ChangeScene(path, fade = 0, loading = null, spawn = null)`, `Noor.Scene`, `Noor.ChangingScene` | Changing levels ([Levels](LEVELS.md), rt API v21) |
+| `World.Origin`, `World.ToLocal(Vector3d)`, `World.ToAbsolute(Vector3)` | The world's origin; absolute places and positions ([Big worlds](BIG_WORLDS.md), rt API v23) |
 | `Nav.Move(agent, destination)`, `Nav.Stop(agent)`, `Nav.Agent(agent)` | Agents (a `nav_agent` component): walk there by themselves; `(State, Velocity, Link)`; listen with `On(agent, "arrived", ...)` ([Navigation](NAVIGATION.md#agents-walking-by-themselves)) |
 | `Nav.GridPath(maps, from, to, diagonal = true)` | The way across a tilemap's cells (no navmesh): one map or `Entity[]` (ground first), ends as `Vector3` points or `(X, Y)` cells; `Nav.GridRoute?` (`Points`, `Cells`, `Cost`, `Complete`) ([Grid paths](NAVIGATION.md#grid-paths-tilemaps-no-navmesh)) |
 | `Nav.Path(from, to, reach = 2)`, `Nav.Closest(point, reach = 2)`, `Nav.Info()` | Paths on the level's navmesh: `Nav.Route?` (`Points`, `Complete`); the nearest walkable point ([Navigation](NAVIGATION.md), rt API v22) |
@@ -99,6 +100,7 @@ Vectors are `System.Numerics.Vector3`; angles in degrees; transforms local unles
 | `Position`, `Euler`, `Scale` (get/set) | Local transform |
 | `Translate(v)`, `TranslateLocal(v)`, `Rotate(axis, degrees)` | Moving |
 | `WorldPosition`, `Forward`, `Right`, `Up` | World space |
+| `AbsolutePosition` | Where it really is, a `Vector3d` (double precision), whatever the world's origin ([Big worlds](BIG_WORLDS.md)) |
 | `Get(component)` → `JsonNode?`, `Set(component, JsonNode?)` | Component data (copies) |
 | `Velocity` (get/set), `AddImpulse(v)`, `AddForce(v)` | Physics bodies; on a character, its velocity (with `"motion": "script"` the script owns it) |
 | `IsOnFloor`, `IsOnWall`, `IsOnCeiling`, `FloorNormal` | Character: what it touched in its last step |

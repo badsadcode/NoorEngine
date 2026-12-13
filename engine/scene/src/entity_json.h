@@ -5,7 +5,7 @@
 
 namespace noor::scene::detail {
 
-[[nodiscard]] Result<Entity> parse_entity(const asset::Json& j, std::size_t index, std::string_view source);
-[[nodiscard]] asset::Json write_entity(const Entity& e);
+[[nodiscard]] Result<Entity> parse_entity(const asset::Json& j, std::size_t index, std::string_view source, const math::DVec3& origin = {});
+[[nodiscard]] asset::Json write_entity(const Entity& e, const math::DVec3& origin = {});
 
 } // namespace noor::scene::detail

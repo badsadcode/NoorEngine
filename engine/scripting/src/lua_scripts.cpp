@@ -576,6 +576,15 @@ struct LuaScriptSystem::Impl {
                  return 0;
              }},
             {"world_position", [](lua_State* L) { return push_vec(L, api::world_position(world_of(L), check_entity(L, 1))); }},
+            // e:absolute_position() -> x, y, z (numbers, double precision): where it is in the world, whatever the
+            // origin (9A part 2b, ADR-013); vectors are floats, so keep far-away places as numbers
+            {"absolute_position", [](lua_State* L) {
+                 const auto r = api::world(world_of(L), Json{{"op", "absolute"}, {"entity", check_entity(L, 1).to_string()}});
+                 const auto* j = std::get_if<Json>(&r);
+                 if (!j || j->is_null()) return 0;
+                 for (int i = 0; i < 3; ++i) lua_pushnumber(L, (*j)[i].get<double>());
+                 return 3;
+             }},
             {"forward", [](lua_State* L) { return push_vec(L, api::forward(world_of(L), check_entity(L, 1))); }},
             {"right", [](lua_State* L) { return push_vec(L, api::right(world_of(L), check_entity(L, 1))); }},
             {"up", [](lua_State* L) { return push_vec(L, api::up(world_of(L), check_entity(L, 1))); }},
@@ -1156,6 +1165,26 @@ struct LuaScriptSystem::Impl {
                  lua_pushlstring(L, path.data(), path.size());
                  lua_pushboolean(L, r["changing"].get<bool>());
                  return 2;
+             }},
+            // noor.origin() -> x, y, z: where the floats' (0, 0, 0) is in the world (9A part 2b, ADR-013)
+            {"origin", [](lua_State* L) {
+                 const auto j = std::get<Json>(api::world(world_of(L), Json{{"op", "origin"}}));
+                 for (int i = 0; i < 3; ++i) lua_pushnumber(L, j[i].get<double>());
+                 return 3;
+             }},
+            // noor.to_local(x, y, z) -> vector: an absolute position as positions measure it
+            {"to_local", [](lua_State* L) {
+                 const Json p{luaL_checknumber(L, 1), luaL_checknumber(L, 2), luaL_checknumber(L, 3)};
+                 const auto j = std::get<Json>(api::world(world_of(L), Json{{"op", "to_local"}, {"position", p}}));
+                 lua_pushvector(L, j[0].get<float>(), j[1].get<float>(), j[2].get<float>());
+                 return 1;
+             }},
+            // noor.to_absolute(v) -> x, y, z: a position (vector) as an absolute one
+            {"to_absolute", [](lua_State* L) {
+                 const auto v = check_vec(L, 1);
+                 const auto j = std::get<Json>(api::world(world_of(L), Json{{"op", "to_absolute"}, {"position", {v.x, v.y, v.z}}}));
+                 for (int i = 0; i < 3; ++i) lua_pushnumber(L, j[i].get<double>());
+                 return 3;
              }},
             // noor.saves() -> {info...}, newest first
             {"saves", [](lua_State* L) { return saves_request(L, Json{{"op", "list"}}, false); }},

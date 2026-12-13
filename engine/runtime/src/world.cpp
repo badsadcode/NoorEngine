@@ -4,12 +4,34 @@
 #include "noor/foundation/log.h"
 
 #include <algorithm>
+#include <cmath>
 #include <format>
 
 namespace noor::runtime {
 
+namespace {
+
+// Where a level's floats should be measured from (ADR-013): its player's place (a root entity tagged "player"), or
+// else its first camera's, snapped to 1,024 m, when that's more than 2,048 m from the world's zero; else zero.
+math::DVec3 initial_origin(const scene::Scene& s) {
+    std::optional<std::size_t> focus;
+    for (std::size_t i = 0; i < s.entities.size() && !focus; ++i)
+        if (std::ranges::find(s.entities[i].tags, "player") != s.entities[i].tags.end()) focus = i;
+    for (std::size_t i = 0; i < s.entities.size() && !focus; ++i)
+        if (s.entities[i].has("camera")) focus = i;
+    if (!focus) return {};
+    const math::DVec3 at = s.absolute_position(*focus);
+    constexpr double kFar = 2048.0, kStep = 1024.0;
+    if (std::abs(at.x) <= kFar && std::abs(at.y) <= kFar && std::abs(at.z) <= kFar) return {};
+    const auto snap = [](double v) { return std::round(v / kStep) * kStep; };
+    return {snap(at.x), snap(at.y), snap(at.z)};
+}
+
+} // namespace
+
 World::World(scene::Scene scene, InputMap input_map)
     : scene_(std::move(scene)), input_(std::move(input_map)), session_id_(scene_.id) {
+    if (const math::DVec3 o = initial_origin(scene_); o != scene_.origin) scene_.set_origin(o);
     reindex();
 }
 

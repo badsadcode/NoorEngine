@@ -345,6 +345,18 @@ and leaves every velocity as it was (`test_far_world.cpp`). Jolt's double-precis
 its single one on Jolt's own performance test: kept for what one origin can't serve (a server with players far apart,
 ADR-017), not needed for this. Numbers in [ADR-013](../decisions/ADR-013-world-coordinates.md#evidence--benchmark).
 
+**2b result (2026-12-13): done.** `math::DVec3`; scenes keep positions as read (double) and the origin
+(`Scene::origin`, `set_origin`, `absolute_position`): an unmoved entity is written back exactly as read, whatever the
+origin. A level whose player (or first camera) is more than 2 km out starts with its origin there, snapped to 1,024 m;
+saves store absolute positions; a level changed to joins the current origin. Scripts: `noor.origin`,
+`e:absolute_position`, `noor.to_local` / `to_absolute`; C#'s `World` and `Vector3d` (rt API v23, `world_op`).
+Proved (`test_far_world.cpp`): a far scene saved, loaded with the origin 30 km out and saved again is the same text;
+**every scene in the repository (157, 8,689 positions)** written back exactly as read; a far level gets its origin and
+small floats, a near one keeps zero; a save made with one origin restores with another to the millimetre; the four
+requests. And the far scene with its origin: the held lantern on the same pixels as at the origin in all six frames
+(it jumped 2–4 pixels before), the picture 0.5% different instead of a third, the bodies 0.45 mm apart after 4 s
+instead of 16 mm. Not yet: the origin following the player (2c).
+
 ## Highest risks (settle early)
 
 1. **The shift has to reach everything that holds a position.** With one moving origin (ADR-013, revised), a system

@@ -120,6 +120,7 @@ public unsafe struct RtApi
     public delegate* unmanaged<byte*, byte*> LevelsOp;
     // v22: navigation (gameplay foundations, part 9): one JSON request
     public delegate* unmanaged<byte*, byte*> NavOp;
+    public delegate* unmanaged<byte*, byte*> WorldOp;  // v23: the world's origin (9A part 2b)
 }
 
 [StructLayout(LayoutKind.Sequential)]
@@ -137,7 +138,7 @@ public unsafe struct RtHost
 /// <summary>The engine's function table, set by <see cref="ScriptHost.Initialize"/>.</summary>
 internal static unsafe class Engine
 {
-    public const uint ExpectedVersion = 22;
+    public const uint ExpectedVersion = 23;
     public static RtApi* Api;
 
     public static ref RtApi A

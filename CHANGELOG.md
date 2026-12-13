@@ -4,6 +4,23 @@ Technical, honest, newest first. "Works" means tested; anything else says what i
 
 ## [Unreleased] — Milestone 8 done (8A sky and environments, 8B particles and sprites, 8C skeletal animation, 8D water)
 
+### 2026-12-13 — 9A part 2b: the world's origin and the files
+**Added**
+- `math::DVec3`; `Scene::origin`, `set_origin`, `absolute_position`; entities keep their position as read
+  (`stored_position`, double), so an unmoved entity is written back exactly as read, whatever the origin.
+- A level whose player (or else first camera) is more than 2,048 m from the world's zero starts with its origin there,
+  snapped to 1,024 m: everything near it is measured in small floats. Other scenes keep (0, 0, 0).
+- Saves write absolute positions and restore them with whatever origin the game has; a level changed to joins the
+  current origin.
+- Scripts: `noor.origin()`, `e:absolute_position()`, `noor.to_local`, `noor.to_absolute`; C#: `World.Origin`,
+  `World.ToLocal`, `World.ToAbsolute`, `Entity.AbsolutePosition`, `Vector3d` (rt API v23: `world_op`).
+  [docs/scripting/BIG_WORLDS.md](docs/scripting/BIG_WORLDS.md).
+
+**Tests:** `test_far_world.cpp`: a far scene saved, loaded with the origin 30 km out and saved again is the same text;
+every scene in the repository (157, 8,689 positions) written back exactly as read; origins chosen far and kept near; a
+save restored across origins; the requests. The far world's camera uses `noor.to_local`; with its origin, its held
+lantern no longer wobbles (the same pixels as at the origin) and its physics matches the origin's within 0.45 mm.
+
 ### 2026-12-13 — 9A part 2a: measured first; ADR-013 accepted (one moving origin)
 **Added**
 - `tests/data/far_world` (`tools/samples/make_far_world.py`): the same yard at the origin and 30 km out, with thin

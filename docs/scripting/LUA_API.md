@@ -92,6 +92,7 @@ running. A hook that runs longer than 0.25 s is stopped (endless loops).
 | `noor.settings()`, `noor.save_settings(t)` | The player's settings table (`{}` at first), kept apart from saves |
 | `noor.change_scene(path [, {fade, loading, spawn}])` | Changes the level: `true`, or `false` and why. Kept entities stay, players go to `spawn` ([Levels](LEVELS.md)) |
 | `noor.scene()` | The level's path, and whether a change is on its way |
+| `noor.origin()`, `noor.to_local(x, y, z)`, `noor.to_absolute(v)` | The world's origin (three numbers); an absolute place as a position (vector); a position as an absolute place ([Big worlds](BIG_WORLDS.md)) |
 | `noor.nav.path(from, to [, reach])` | The way on the level's navmesh: a list of points (vectors) and whether it reaches the goal; `nil` if an end is nowhere near it ([Navigation](NAVIGATION.md)) |
 | `noor.nav.move(e, point)`, `noor.nav.stop(e)`, `noor.nav.agent(e)` | Agents (a `nav_agent` component): walk there by themselves; stop; `{state, velocity, link}`. Their entity sends `arrived`, `unreachable`, `blocked`, `nav_link` ([Navigation](NAVIGATION.md#agents-walking-by-themselves)) |
 | `noor.nav.grid_path(map, from, to [, {diagonal}])` | The way across a tilemap's cells (no navmesh): `map` one tilemap or `{ground, layers...}`, ends as world points or cells `{x, y}`; `{points, cells, cost, complete}` or `nil` ([Grid paths](NAVIGATION.md#grid-paths-tilemaps-no-navmesh)) |
@@ -138,6 +139,7 @@ degrees; Euler angles are the Inspector's (pitch X, yaw Y, roll Z). Vectors are 
 | `e:rotate(axis, degrees)` | Turn about an axis (parent space) |
 | `e:scale()`, `e:set_scale(v)` | Scale |
 | `e:world_position()` | Position in the world |
+| `e:absolute_position()` | Where it really is, as three numbers (double precision), whatever the world's origin ([Big worlds](BIG_WORLDS.md)) |
 | `e:forward()`, `e:right()`, `e:up()` | World directions (forward is the entity's −Z) |
 | `e:get(component)` | The component's data as a table (a copy), or `nil` |
 | `e:set(component, table)` | Replaces the component's data (`nil` removes it) |

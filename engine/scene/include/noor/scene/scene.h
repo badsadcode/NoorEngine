@@ -36,20 +36,34 @@ struct Entity {
     std::vector<std::string> tags;
     Transform transform;
     asset::Json components = asset::Json::object();
+    // Its position as the file had it, in double (ADR-013): a root entity's is absolute. While the float transform
+    // still says the same (it wasn't moved), saving writes this back exactly, whatever origin the run used.
+    std::optional<math::DVec3> stored_position;
 
     [[nodiscard]] bool has(std::string_view type) const { return components.contains(std::string(type)); }
 };
 
 // One entity as JSON in the scene format, and back (scenes, prefabs and saved games share it). Numbers are written so
-// they read back to the bit.
-[[nodiscard]] asset::Json entity_to_json(const Entity& e);
-[[nodiscard]] Result<Entity> entity_from_json(const asset::Json& j, std::string_view source);
+// they read back to the bit. A root entity's position is absolute in the file and relative to `origin` in the Entity
+// (ADR-013; origin (0, 0, 0): the same thing, as every scene was before 9A part 2b).
+[[nodiscard]] asset::Json entity_to_json(const Entity& e, const math::DVec3& origin = {});
+[[nodiscard]] Result<Entity> entity_from_json(const asset::Json& j, std::string_view source, const math::DVec3& origin = {});
+// A root entity's absolute position (its stored one while unmoved, else origin + its float position); a child's is its
+// own (relative to its parent).
+[[nodiscard]] math::DVec3 stored_or_current(const Entity& e, const math::DVec3& origin);
 
 class Scene {
 public:
     Guid id = Guid::generate();
     std::string name = "Untitled";
     std::vector<Entity> entities;  // parents before children
+    // Where (0, 0, 0) of the entities' float positions is in the world (ADR-013): (0, 0, 0) unless the World moved it
+    // (a level far from the world's start, the moving origin). Files always hold absolute positions.
+    math::DVec3 origin;
+    // Moves the origin: every root entity keeps its absolute position (re-measured from the new origin).
+    void set_origin(const math::DVec3& origin);
+    // An entity's absolute position (world, double): a root's from the origin; a child's from its world matrix.
+    [[nodiscard]] math::DVec3 absolute_position(std::size_t index) const;
 
     // Upgrades applied while loading (e.g. "1 -> 2: ..."). Not saved. Saving writes the current
     // format and keeps the previous file as <file>.bak.

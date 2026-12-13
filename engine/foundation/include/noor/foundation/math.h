@@ -26,6 +26,21 @@ struct Vec3 {
     constexpr bool operator==(const Vec3&) const = default;
 };
 
+// A position in double precision (ADR-013): only where absolute positions are kept (scene files, saves, the world's
+// origin, scripts' absolute positions). Everything at run time is a float Vec3 relative to the world's origin.
+struct DVec3 {
+    double x = 0, y = 0, z = 0;
+
+    constexpr DVec3() = default;
+    constexpr DVec3(double x_, double y_, double z_) : x(x_), y(y_), z(z_) {}
+    constexpr explicit DVec3(Vec3 v) : x(v.x), y(v.y), z(v.z) {}
+    constexpr DVec3 operator+(DVec3 o) const noexcept { return {x + o.x, y + o.y, z + o.z}; }
+    constexpr DVec3 operator-(DVec3 o) const noexcept { return {x - o.x, y - o.y, z - o.z}; }
+    constexpr bool operator==(const DVec3&) const = default;
+    // To float (relative to something near: the origin); rounds to the nearest float.
+    [[nodiscard]] constexpr Vec3 to_vec3() const noexcept { return {static_cast<float>(x), static_cast<float>(y), static_cast<float>(z)}; }
+};
+
 struct Vec4 {
     float x = 0, y = 0, z = 0, w = 0;
     constexpr bool operator==(const Vec4&) const = default;

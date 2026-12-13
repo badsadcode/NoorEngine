@@ -455,6 +455,19 @@ const char* rt_levels_op(const char* request_json) {
     return t_text.c_str();
 }
 
+const char* rt_world_op(const char* request_json) {
+    t_error.clear();
+    if (!t_world || !request_json) return nullptr;
+    const Json request = Json::parse(request_json, nullptr, false);
+    auto r = api::world(*t_world, request.is_discarded() ? Json() : request);
+    if (auto* why = std::get_if<std::string>(&r)) {
+        t_error = *why;
+        return nullptr;
+    }
+    t_text = std::get<Json>(r).dump();
+    return t_text.c_str();
+}
+
 const char* rt_nav_op(const char* request_json) {
     t_error.clear();
     if (!t_world || !request_json) return nullptr;
@@ -520,6 +533,7 @@ const noor_rt_api kApi = {
     rt_saves_op,
     rt_levels_op,
     rt_nav_op,
+    rt_world_op,
 };
 
 } // namespace

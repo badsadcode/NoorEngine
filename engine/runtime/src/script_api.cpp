@@ -514,6 +514,35 @@ std::variant<asset::Json, std::string> saves(World& w, const asset::Json& reques
     return std::format("saves: no op \"{}\" (save, load, list, delete, settings, save_settings)", op);
 }
 
+std::variant<asset::Json, std::string> world(World& w, const asset::Json& request) {
+    if (!request.is_object() || !request.contains("op") || !request["op"].is_string()) return std::string("world: a request needs an \"op\"");
+    const std::string op = request["op"];
+    const auto json = [](const math::DVec3& v) { return asset::Json::array({v.x, v.y, v.z}); };
+    const auto position = [&]() -> std::optional<math::DVec3> {
+        const auto it = request.find("position");
+        if (it == request.end() || !it->is_array() || it->size() != 3) return std::nullopt;
+        for (const auto& v : *it)
+            if (!v.is_number()) return std::nullopt;
+        return math::DVec3{(*it)[0].get<double>(), (*it)[1].get<double>(), (*it)[2].get<double>()};
+    };
+    if (op == "origin") return json(w.origin());
+    if (op == "absolute") {
+        const auto id = request.contains("entity") && request["entity"].is_string() ? Guid::parse(request["entity"].get<std::string>())
+                                                                                     : Result<Guid>(std::unexpected(Error{ErrorCode::InvalidArgument, ""}));
+        if (!id) return std::string("world: \"entity\" is an entity");
+        const auto& list = w.scene().entities;
+        for (std::size_t i = 0; i < list.size(); ++i)
+            if (list[i].id == *id) return json(w.scene().absolute_position(i));
+        return asset::Json(nullptr);
+    }
+    if (op == "to_local" || op == "to_absolute") {
+        const auto p = position();
+        if (!p) return std::format("world: {}: \"position\" is [x, y, z]", op);
+        return json(op == "to_local" ? math::DVec3((*p - w.origin()).to_vec3()) : *p + w.origin());
+    }
+    return std::format("world: no op \"{}\" (origin, absolute, to_local, to_absolute)", op);
+}
+
 std::variant<asset::Json, std::string> navigation(World& w, const asset::Json& request) {
     if (!request.is_object() || !request.contains("op") || !request["op"].is_string()) return std::string("navigation: a request needs an \"op\"");
     return w.navigation(request);

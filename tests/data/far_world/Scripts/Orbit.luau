@@ -11,7 +11,8 @@ function Orbit:on_update()
     local p = self.params
     if self.frame < p.still_after then self.frame += 1 end
     local a = math.rad(self.frame / 60 * p.degrees_per_second)
-    local c = vector.create(p.centre[1], p.centre[2], p.centre[3])
+    -- The centre is an absolute place (30 km out in the far scene): positions are measured from the world's origin.
+    local c = noor.to_local(p.centre[1], p.centre[2], p.centre[3])
     local eye = c + vector.create(math.sin(a) * p.radius, p.height, math.cos(a) * p.radius)
     self.entity:set_position(eye)
     local d = c - eye

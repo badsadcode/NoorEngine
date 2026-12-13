@@ -148,6 +148,10 @@ public sealed unsafe class Entity : IEquatable<Entity>
     public Vector3 Euler { get => Get(Channel.Euler); set => Set(Channel.Euler, value); }
     public Vector3 Scale { get => Get(Channel.Scale); set => Set(Channel.Scale, value); }
     public Vector3 WorldPosition => Get(Channel.WorldPosition);
+
+    /// <summary>Where it is in the world, in double precision, whatever the world's origin (9A part 2b, ADR-013).
+    /// Positions (Vector3) are floats measured from the origin; keep far-away places as Vector3d.</summary>
+    public Vector3d AbsolutePosition => World.Op(new JsonObject { ["op"] = "absolute", ["entity"] = IdText }) is JsonArray a ? Vector3d.From(a) : default;
     public Vector3 Forward => Get(Channel.Forward);
     public Vector3 Right => Get(Channel.Right);
     public Vector3 Up => Get(Channel.Up);
@@ -363,6 +367,44 @@ public sealed unsafe class Entity : IEquatable<Entity>
 public readonly record struct RaycastHit(Entity Entity, Vector3 Point, Vector3 Normal, float Distance);
 
 /// <summary>World-level functions: logging, time, finding entities, raycasts.</summary>
+/// <summary>A position in double precision (9A part 2b, ADR-013): an absolute place in the world.</summary>
+public readonly record struct Vector3d(double X, double Y, double Z)
+{
+    public static Vector3d operator +(Vector3d a, Vector3d b) => new(a.X + b.X, a.Y + b.Y, a.Z + b.Z);
+    public static Vector3d operator -(Vector3d a, Vector3d b) => new(a.X - b.X, a.Y - b.Y, a.Z - b.Z);
+    public JsonArray ToJson() => new(X, Y, Z);
+    public static Vector3d From(JsonArray a) => new(a[0]!.GetValue<double>(), a[1]!.GetValue<double>(), a[2]!.GetValue<double>());
+}
+
+/// <summary>
+/// The world's origin (9A part 2b, ADR-013). Entities' positions are floats measured from it: (0, 0, 0) unless the
+/// level is far from the world's start (later, it moves with the player). Absolute places are Vector3d.
+/// </summary>
+public static unsafe class World
+{
+    /// <summary>Where the floats' (0, 0, 0) is in the world.</summary>
+    public static Vector3d Origin => Vector3d.From((JsonArray)Op(new JsonObject { ["op"] = "origin" })!);
+
+    /// <summary>An absolute place as positions measure it.</summary>
+    public static Vector3 ToLocal(Vector3d absolute)
+    {
+        var a = (JsonArray)Op(new JsonObject { ["op"] = "to_local", ["position"] = absolute.ToJson() })!;
+        return new Vector3(a[0]!.GetValue<float>(), a[1]!.GetValue<float>(), a[2]!.GetValue<float>());
+    }
+
+    /// <summary>A position as an absolute place.</summary>
+    public static Vector3d ToAbsolute(Vector3 position) =>
+        Vector3d.From((JsonArray)Op(new JsonObject { ["op"] = "to_absolute", ["position"] = new JsonArray(position.X, position.Y, position.Z) })!);
+
+    internal static JsonNode? Op(JsonObject request)
+    {
+        byte* result;
+        fixed (byte* r = Engine.Utf8(request.ToJsonString())) result = Engine.A.WorldOp(r);
+        if (result == null) throw new InvalidOperationException(Engine.Str(Engine.A.LastError()));
+        return JsonNode.Parse(Engine.Str(result)!);
+    }
+}
+
 public static unsafe class Noor
 {
     public static void Log(string message) => Write(2, message);

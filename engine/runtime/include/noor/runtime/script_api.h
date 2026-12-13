@@ -160,6 +160,15 @@ bool emitter_burst(World& w, const Guid& e, int count);
 // No navmesh in this level (for the others): the reason.
 [[nodiscard]] std::variant<asset::Json, std::string> navigation(World& w, const asset::Json& request);
 
+// ---- The world's origin (9A part 2b, ADR-013) ----
+// Entities' positions are floats measured from the world's origin, which is (0, 0, 0) unless the level is far from the
+// world's start (later: it moves with the player). Absolute positions are doubles:
+//   {"op": "origin"}                        -> [x, y, z]
+//   {"op": "absolute", "entity"}            -> [x, y, z], the entity's absolute position, or null if there's no such entity
+//   {"op": "to_local", "position": [x, y, z]}    -> [x, y, z], an absolute position as the floats measure it
+//   {"op": "to_absolute", "position": [x, y, z]} -> [x, y, z], a float position as an absolute one
+[[nodiscard]] std::variant<asset::Json, std::string> world(World& w, const asset::Json& request);
+
 // ---- Levels (gameplay foundations, part 8; World::change_scene) ----
 //   {"op": "change", "path", "fade"?, "loading"?, "spawn"?}  -> true (the change happens over the next frames)
 //   {"op": "current"}                                      -> {"path", "name", "changing"}

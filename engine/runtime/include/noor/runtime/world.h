@@ -95,6 +95,9 @@ public:
 
 class World {
 public:
+    // A level that starts far from the world's zero (its player, or else its first camera, more than 2,048 m out) gets
+    // its origin there, snapped to whole kilometres (1,024 m), so what's near the player is near (0, 0, 0) in floats
+    // (ADR-013). Every other scene keeps (0, 0, 0) and nothing changes for it.
     explicit World(scene::Scene scene, InputMap input_map = InputMap::defaults());
     ~World();
     World(const World&) = delete;
@@ -114,6 +117,8 @@ public:
     // ---- State ----
     [[nodiscard]] scene::Scene& scene() noexcept { return scene_; }
     [[nodiscard]] const scene::Scene& scene() const noexcept { return scene_; }
+    // Where the entities' float (0, 0, 0) is in the world (ADR-013): the scene's origin.
+    [[nodiscard]] const math::DVec3& origin() const noexcept { return scene_.origin; }
     [[nodiscard]] const Input& input() const noexcept { return input_; }
     [[nodiscard]] Input& input() noexcept { return input_; }
     // Where players' own bindings are saved (part 6e: rebinding from a settings menu); empty: they can't be saved.
